@@ -15,6 +15,8 @@ Ability casts exist for g1-g3 only (g4 has none):
   - Alpha's Viper: snake-bite at 50 s on rounds 1-12 (after the plant on rounds 1-4, which plant at 25 s).
   - Alpha's Omen: dark-cover in the buy phase (-5 s) on rounds 1 and 13.
   - The opponent's Fade: haunt at 5 s on every round.
+Positions exist on haven only (made up, in cm): one kill per point of a 1000 cm lattice in every game; the round's
+first kill always from FIRST_KILLER to FIRST_VICTIM; casts from where SPAWN and CAST_AT put them.
 """
 from __future__ import annotations
 
@@ -28,6 +30,10 @@ HAVEN = {"A": (6309, -9226), "B": (1885, -9231)}
 LOTUS_C = (6677, -4266)
 ALPHA_AGENTS = ["jett", "sova", "omen", "viper", "killjoy"]
 OTHER_AGENTS = ["raze", "fade", "astra", "cypher", "sage"]
+LATTICE = [(x, y) for x in range(0, 9000, 1000) for y in range(-12000, -1000, 1000)]
+FIRST_KILLER, FIRST_VICTIM = (3000, -6000), (5000, -8000)
+SPAWN = {"attack": (4000, -2500), "defense": (4000, -11500)}  # where the buy-phase casts are
+CAST_AT = {"haunt": (6000, -5000), "recon-bolt": (2000, -4000), "snake-bite": (2000, -9000)}
 
 VCT_GAMES = [  # (series, game, date, Alpha id, opponent id)
     ("s1", "g1", "2025-03-01T18:00:00Z", "1", "2"),
@@ -47,14 +53,17 @@ def _players(con, game, rn, team, agents, loadout):
 
 
 def _casts(con, sid, game, rn, alpha, opp):
+    side = {alpha: "attack" if rn <= 12 else "defense", opp: "defense" if rn <= 12 else "attack"}
     rows = [(f"{opp}p1", opp, "fade", "haunt", 5.0)]
     if rn <= 12:
         rows += [(f"{alpha}p1", alpha, "sova", "recon-bolt", 5.0 if rn <= 6 else 40.0),
                  (f"{alpha}p3", alpha, "viper", "snake-bite", 50.0)]
     if rn in (1, 13):
         rows.append((f"{alpha}p2", alpha, "omen", "dark-cover", -5.0))
-    con.executemany("INSERT INTO casts (series_id, game_id, round_num, t_s, player_id, team_id, agent, ability) "
-                    "VALUES (?,?,?,?,?,?,?,?)", [(sid, game, rn, t, p, team, a, ab) for p, team, a, ab, t in rows])
+    con.executemany("INSERT INTO casts (series_id, game_id, round_num, t_s, player_id, team_id, side, agent, ability, "
+                    "x, y) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    [(sid, game, rn, t, p, team, side[team], a, ab, *CAST_AT.get(ab, SPAWN[side[team]]))
+                     for p, team, a, ab, t in rows])
 
 
 def _loadouts(rn):
@@ -88,11 +97,13 @@ def build(path: Path) -> Path:
             con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 31)})", (
                 sid, gid, rn, None, atk, dfn, atk_lo, def_lo, 0, 0, winner, "opponentEliminated",
                 int(planted), px, py, 25.0 if rn <= 4 else 80.0 if planted else None, None, None, 0, 0,
-                fk_team, None, None, weapon, 10.0, None, None, None, None, None, None))
+                fk_team, None, None, weapon, 10.0, *FIRST_KILLER, *FIRST_VICTIM, None, None))
             _players(con, gid, rn, alpha, ALPHA_AGENTS, atk_lo if atk == alpha else def_lo)
             _players(con, gid, rn, opp, OTHER_AGENTS, def_lo if atk == alpha else atk_lo)
             if gid != "g4":
                 _casts(con, sid, gid, rn, alpha, opp)
+        con.executemany("INSERT INTO kills (series_id, game_id, round_num, kx, ky, vx, vy) VALUES (?,?,?,?,?,?,?)",
+                        [(sid, gid, 1 + i % 24, x, y, x, y) for i, (x, y) in enumerate(LATTICE)])
     for sid, gid, start in GC_GAMES:
         con.execute("INSERT INTO series VALUES (?,?,?,?,?)", (sid, "Game Changers 2025: North America",
                                                               "Stage 1", "GC North America", start))

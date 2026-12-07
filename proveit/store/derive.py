@@ -1,7 +1,8 @@
-"""Turn raw rounds into the two tables every claim is checked against.
+"""Turn raw rounds into the two tables every claim is checked against, and each map's minimap frame.
 
 team_rounds: one row per team per round (each round appears twice, once from each side).
 team_maps:   one row per team per map.
+map_frames:  one schematic outline per map, drawn from the store's own positions (proveit/minimap.py).
 
 Every cut-off (buy types, round positions, plant clock) comes from rules.md through proveit.rules. The rules file's
 hash is stored in store_meta; the tables are rebuilt whenever rules.md changes.
@@ -16,6 +17,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 
+from proveit import minimap
 from proveit.agents import ROLE_NAMES, role_of
 from proveit.config import DB_PATH, RULES_PATH
 from proveit.rules import Rules, load_rules
@@ -161,13 +163,14 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
     for ix in ("team", "league", "map", "opponent"):
         con.execute(f"CREATE INDEX ix_tr_{ix} ON team_rounds ({ix})")
         con.execute(f"CREATE INDEX ix_tm_{ix} ON team_maps ({ix})")
+    frames = minimap.build_all(con)
     con.execute("CREATE TABLE IF NOT EXISTS store_meta (key TEXT PRIMARY KEY, value TEXT)")
     con.executemany("INSERT OR REPLACE INTO store_meta VALUES (?,?)", [
         ("rules_sha256", rules_hash()), ("derived_at", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())),
         ("team_rounds", str(len(out))), ("team_maps", str(len(maps))), ("rounds_without_sides", str(skipped)),
         ("maps_score_impossible", ",".join(sorted(bad_score))), ("maps_renumbered", ",".join(sorted(renumbered)))])
     con.commit()
-    return {"team_rounds": len(out), "team_maps": len(maps), "rounds_without_sides": skipped,
+    return {"team_rounds": len(out), "team_maps": len(maps), "map_frames": frames, "rounds_without_sides": skipped,
             "maps_score_impossible": len(bad_score), "maps_renumbered": len(renumbered),
             "seconds": round(time.time() - t0, 1)}
 

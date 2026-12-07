@@ -92,6 +92,20 @@ def test_edited_sql_reruns_and_bad_sql_is_refused(client):
     assert bad["stamp"] == "DATA ERROR" and "SELECT" in bad["message"]
 
 
+def test_minimap_draws_the_counted_rounds_and_says_why_when_it_cannot(client):
+    cards = check(client, "Alpha go B on attack.\nAlpha lurk a lot\nAlpha are strong on Haven.")["cards"]
+    m = client.post("/api/minimap", json={"line": cards[0]["line"], "reading": cards[0]["reading"]}).json()
+    assert (m["n"], m["placed"]) == (48, 48) and [x["map"] for x in m["maps"]][0] == "haven"
+    assert sum(p[2] for x in m["maps"] for p in x["points"]) == 32
+    assert client.post("/api/minimap", json={"line": cards[1]["line"], "reading": cards[1]["reading"]}).json() == {
+        "why": "Nothing was counted, so there is nothing to draw.", "maps": []}
+    whole = client.post("/api/minimap", json={"line": cards[2]["line"], "reading": cards[2]["reading"]}).json()
+    assert whole["maps"] == [] and "whole maps" in whole["why"]
+    bad = client.post("/api/minimap", json={"line": cards[0]["line"], "reading": cards[0]["reading"],
+                                            "sql": "DELETE FROM team_rounds"}).json()
+    assert bad["maps"] == [] and bad["why"].startswith("DATA ERROR")
+
+
 def test_datagrip_writes_the_query_file(client, tmp_path):
     card = check(client, "Alpha go B on attack.")["cards"][0]
     out = client.post("/api/datagrip", json={"id": card["id"], "line": card["line"], "sql": card["sql"],

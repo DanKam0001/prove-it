@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import describe, engine, stamps, vocab
+from . import describe, engine, minimap, stamps, vocab
 from .config import DB_PATH, QUERIES_DIR, RUNS_DIR, TASKS_DIR
 from .rules import load_rules
 
@@ -300,6 +300,23 @@ def api_check(body: CheckIn) -> JSONResponse:
 @app.post("/api/card")
 def api_card(body: CardIn) -> dict:
     return card(body.id or claim_id(body.line), body.line, body.reading, sql=body.sql)
+
+
+@app.post("/api/minimap")
+def api_minimap(body: CardIn) -> dict:
+    """Where the card's rounds happened, one schematic per map. The hosted copy has no such route."""
+    if not body.reading.get("observable", True):
+        return {"why": "Nothing was counted, so there is nothing to draw.", "maps": []}
+    try:
+        con = engine.connect()
+        try:
+            return minimap.minimap(con, body.reading, sql=body.sql, rules=load_rules())
+        finally:
+            con.close()
+    except engine.DataError as e:
+        return {"why": f"{DATA_ERROR}: {e}", "maps": []}
+    except (KeyError, ValueError, TypeError) as e:
+        return {"why": f"This reading cannot be drawn: {e}", "maps": []}
 
 
 @app.post("/api/datagrip")

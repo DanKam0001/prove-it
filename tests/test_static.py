@@ -32,6 +32,13 @@ def test_only_aggregates_and_strip_tiles_go_in(data):
     assert "series_id" not in values and "played_on" not in values and '"s1"' not in values
 
 
+def test_no_position_goes_in(data):
+    # the minimap is drawn by the local app only: no outline, point or coordinate reaches the hosted copy
+    text = json.dumps(data)
+    assert not any(f'"{k}"' in text for k in ("points", "path", "spawns", "positions", "plant_x", "fk_x"))
+    assert "minimap" not in open(static.__file__, encoding="utf-8").read()
+
+
 def test_the_pages_load_their_data_before_the_app(data, tmp_path):
     out = static.build(tmp_path / "site", {**data, "timer": "t"}, {"run_at": "r"})
     page = (out / "index.html").read_text(encoding="utf-8")

@@ -66,13 +66,7 @@ def hit_sql(measure: dict) -> str:
     if k == "has_weapon":
         return f"instr(weapons, {lit(',' + measure['weapon'] + ',')}) > 0"
     if k == "cast":
-        cond = ["c.game_id = team_rounds.game_id", "c.round_num = team_rounds.grid_round",
-                "c.team_id = team_rounds.team_id", _in("c.ability", measure["abilities"])]
-        if measure.get("to_s") is not None:
-            cond.append(f"c.t_s < {lit(measure['to_s'])}")
-        if measure.get("after_plant"):
-            cond.append("c.t_s >= team_rounds.plant_s")
-        return "EXISTS (SELECT 1 FROM casts c WHERE " + " AND ".join(cond) + ")"
+        return f"EXISTS (SELECT 1 FROM casts c WHERE {cast_match(measure)})"
     if k == "plant_time":
         return f"plant_time = {lit(measure['window'])}"
     if k in ("buy", "opp_buy"):
@@ -86,6 +80,17 @@ def hit_sql(measure: dict) -> str:
             return f"{col} = {lo}" if lo == hi else f"{col} BETWEEN {lo} AND {hi}"
         return f"{col} >= {lo}" if lo is not None else f"{col} <= {hi}"
     raise ValueError(f"unknown measure {k}")
+
+
+def cast_match(measure: dict) -> str:
+    """The casts (alias c) that make a cast claim hold in a team_rounds row."""
+    cond = ["c.game_id = team_rounds.game_id", "c.round_num = team_rounds.grid_round",
+            "c.team_id = team_rounds.team_id", _in("c.ability", measure["abilities"])]
+    if measure.get("to_s") is not None:
+        cond.append(f"c.t_s < {lit(measure['to_s'])}")
+    if measure.get("after_plant"):
+        cond.append("c.t_s >= team_rounds.plant_s")
+    return " AND ".join(cond)
 
 
 def build_sql(r: dict) -> str:
@@ -179,12 +184,11 @@ def latest_day(con: sqlite3.Connection, team: str) -> str | None:
     return row[0][0] if row else None
 
 
-def check(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules: Rules | None = None) -> dict:
-    """Verdict for one observable reading. `sql` replaces the built query when the user edited it."""
+def counted(con: sqlite3.Connection, reading: dict, sql: str | None = None,
+            rules: Rules | None = None) -> tuple[str, list[sqlite3.Row], str | None]:
+    """(query, the team's counted rows, start of the recent window). Only the recent rows when the reading asks."""
     rules = rules or load_rules()
-    t0 = time.perf_counter()
     team = reading["team"]
-    claim = reading["claim"]
     sql = clean_user_sql(sql) if sql else build_sql(reading)
     order = "played_on, series_id, game_id" + (", round_num" if reading.get("unit") != "map" else "")
     rows = run(con, f"SELECT * FROM ({sql}) WHERE team = ? ORDER BY {order}", (team,))
@@ -194,6 +198,16 @@ def check(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules:
     since = (date.fromisoformat(last) - timedelta(days=rules.recent_days)).isoformat() if last else None
     if reading.get("recent") and since:
         rows = [r for r in rows if r["played_on"] >= since]
+    return sql, rows, since
+
+
+def check(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules: Rules | None = None) -> dict:
+    """Verdict for one observable reading. `sql` replaces the built query when the user edited it."""
+    rules = rules or load_rules()
+    t0 = time.perf_counter()
+    team = reading["team"]
+    claim = reading["claim"]
+    sql, rows, since = counted(con, reading, sql, rules)
     x, n = sum(int(bool(r["hit"])) for r in rows), len(rows)
     leagues = sorted({r["league"] for r in rows})
     base_x = base_n = 0

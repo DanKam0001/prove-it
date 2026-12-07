@@ -141,6 +141,46 @@ function strip(c) {
   }).join("");
 }
 
+// ------------------------------------------------------------ detail: minimap (local app only)
+
+let mapSeq = 0;
+
+async function minimap(c) {
+  const el = $("minimap"), title = $("map-title"), seq = ++mapSeq;
+  const show = !STATIC && c.n != null && c.stamp !== "CAN'T OBSERVE" && c.stamp !== "DATA ERROR";
+  el.hidden = title.hidden = !show;
+  el.innerHTML = "";
+  if (!show) return;
+  title.textContent = "Where: drawing…";
+  let m;
+  try {
+    m = await api("api/minimap", { id: c.id, line: c.line, reading: c.reading, sql: c.edited ? c.sql : null });
+  } catch (e) {
+    m = { why: "DATA ERROR: the app did not answer.", maps: [] };
+  }
+  if (seq !== mapSeq) return; // another card was opened while this one was drawing
+  if (!(m.maps || []).length) {
+    title.textContent = "Where";
+    el.innerHTML = `<p class="note">${esc(m.why)}</p>`;
+    return;
+  }
+  title.innerHTML = `Where <span class="hint">${esc(m.what)}: ${m.placed} of ${m.n} rounds placed</span>` +
+    ' <span class="strip-key"><i class="hit"></i>claim held <i></i>did not</span>';
+  el.innerHTML = m.maps.map(mapSvg).join("") +
+    '<p class="note">A schematic drawn from the store\'s own kill and cast positions, attackers\' spawn at the ' +
+    "bottom. Not the in-game minimap: no walls, doors or heights.</p>";
+}
+
+function mapSvg(m) {
+  const dots = m.points.map(([x, y, h]) => `<circle cx="${x}" cy="${y}" r="2.4"${h ? ' class="hit"' : ""}/>`).join("");
+  const sites = m.sites.map(([k, x, y]) => `<text x="${x}" y="${y}" class="site">${esc(k)}</text>`).join("");
+  const spawns = Object.entries(m.spawns).map(([s, [x, y]]) =>
+    `<text x="${x}" y="${y}" class="spawn">${s === "attack" ? "ATK" : "DEF"}</text>`).join("");
+  return `<figure class="mm"><svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="${esc(m.map)}">` +
+    `<path class="floor" d="${m.path}"/>${sites}${spawns}${dots}</svg>` +
+    `<figcaption><b>${esc(m.map)}</b> ${m.placed} of ${m.rounds} rounds</figcaption></figure>`;
+}
+
 const CHIP_DEFS = [
   ["team", "team", "text"], ["opponent", "vs", "text"], ["side", "side", "side"], ["map", "map", "map"],
   ["half", "half", "half"], ["round_type", "round", "round_type"], ["after", "after", "after"],
@@ -256,6 +296,7 @@ function showDetail(c) {
   $("sql").readOnly = !!STATIC;
   chips(c);
   strip(c);
+  minimap(c);
 }
 
 function openDetail(i) {
