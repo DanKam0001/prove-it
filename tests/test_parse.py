@@ -172,3 +172,43 @@ def test_headings_set_the_team_and_the_map():
     assert [ln for ln, _ in got] == ["They go A on Bind.", "Charlie win the map often."]
     assert (got[0][1]["team"], got[0][1]["map"]) == ("Bravo", "bind")
     assert (got[1][1]["team"], got[1][1]["map"], got[1][1]["measure"]) == ("Charlie", "ascent", {"kind": "map_win"})
+
+
+@pytest.mark.parametrize("line", ["Alpha split their attack between both sites.",
+                                  "Alpha have no strong lean on attack.",
+                                  "Alpha split their plants evenly."])
+def test_an_even_split_is_refused_not_read_as_two_leans(line):
+    # "no strong lean" once read as an above-league WIN claim, and "both sites" as "usually A" plus "usually B"
+    r = one(line)
+    assert r["reason"] == "in the data, no detector yet" and r["what"].startswith("an even split")
+
+
+@pytest.mark.parametrize("line", ["Alpha usually go A and B on Bind.", "Alpha go A or B evenly on attack."])
+def test_two_sites_in_one_claim_are_refused(line):
+    r = one(line)
+    assert r["reason"] == "not read" and r["what"].startswith("two sites in one claim")
+
+
+def test_mid_control_has_no_detector():
+    assert one("Alpha win most rounds after taking mid control.")["what"] == "mid control"
+
+
+def test_playstyle_refuses_the_line():
+    assert one("Alpha play aggressive on defense.") == {"reason": "not in the data", "what": "playstyle"}
+
+
+def test_a_buy_from_them_is_their_own_buy():
+    rs = read("Alpha save after losing the pistol and Bravo take a full buy from them.")
+    assert [(r["team"], r["measure"]) for r in rs] == [("Alpha", {"kind": "buy", "buy": ["eco"]}),
+                                                      ("Bravo", {"kind": "buy", "buy": ["full"]})]
+    assert "opp_buy" not in rs[1]
+
+
+def test_after_a_lost_pistol():
+    r = one("After a lost pistol Alpha usually save.")
+    assert (r["after"], r["round_type"], r["measure"]) == ("pistol_loss", "post-pistol", {"kind": "buy", "buy": ["eco"]})
+
+
+def test_no_bonus_round_after_a_lost_pistol():
+    r = one("After a lost pistol Alpha take a full buy in the bonus round.")
+    assert r["reason"] == "not read" and r["what"].startswith("a bonus round after a lost pistol")

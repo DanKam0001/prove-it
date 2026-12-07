@@ -1,0 +1,6053 @@
+{
+ "made_by": "python -m proveit.second_act (POST /api/check)",
+ "made_at": "2026-12-07T14:40:25+00:00",
+ "model": "claude-sonnet-5-5",
+ "generated_on": "2026-12-08",
+ "how": "made elsewhere from prompt.txt, pasted into a file and frozen with --freeze",
+ "prompt_file": "eval/second_act/prompt.txt",
+ "prompt_sha256": "812eef4e717bf4f934f1e303ce72aebbabad55c3d0500ac1352b97d913948b24",
+ "error": null,
+ "stamps": {
+  "CAN'T OBSERVE": 16,
+  "TRUE BUT NOT A TELL": 1
+ },
+ "cards": [
+  {
+   "id": "on-attack-cloud9-favors-fast-coordinated-4e45b3",
+   "line": "On attack, Cloud9 favors fast, coordinated executes with flash and smoke support over slow defaults, so expect an early site hit within the first 30 seconds, and a late-round reset or fake only when the first look is denied.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "not in the data",
+   "what": "fakes",
+   "prepare": "Prepare from VOD: the data cannot show fakes.",
+   "reading": {
+    "observable": false,
+    "reason": "not in the data",
+    "what": "fakes"
+   }
+  },
+  {
+   "id": "on-defense-they-play-a-standard-anchored-6993cf",
+   "line": "On defense, they play a standard anchored setup with one or two aggressive early-info plays, then rotate and retake with grouped utility instead of holding every post to the death.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "not in the data",
+   "what": "playstyle",
+   "prepare": "Prepare from VOD: the data cannot show playstyle.",
+   "reading": {
+    "observable": false,
+    "reason": "not in the data",
+    "what": "playstyle"
+   }
+  },
+  {
+   "id": "they-split-their-attack-between-both-sit-2478bb",
+   "line": "They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "an even split between sites (name one site and a rate instead)",
+   "prepare": "Prepare from VOD: an even split between sites (name one site and a rate instead) is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "an even split between sites (name one site and a rate instead)"
+   }
+  },
+  {
+   "id": "they-split-their-attack-between-both-sit-2478bb-2",
+   "line": "They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "mid control",
+   "prepare": "Prepare from VOD: mid control is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "mid control"
+   }
+  },
+  {
+   "id": "they-split-their-attack-between-both-sit-2478bb-3",
+   "line": "They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "rotations",
+   "prepare": "Prepare from VOD: rotations is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "rotations"
+   }
+  },
+  {
+   "id": "on-defense-they-stack-a-or-b-in-short-bu-0c6c85",
+   "line": "On defense, they stack A or B in short bursts when they are up on economy, so treat any round after two straight wins as a likely stack and avoid predictable rotations.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "stacks",
+   "prepare": "Prepare from VOD: stacks is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "stacks"
+   }
+  },
+  {
+   "id": "on-defense-they-stack-a-or-b-in-short-bu-0c6c85-2",
+   "line": "On defense, they stack A or B in short bursts when they are up on economy, so treat any round after two straight wins as a likely stack and avoid predictable rotations.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "rotations",
+   "prepare": "Prepare from VOD: rotations is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "rotations"
+   }
+  },
+  {
+   "id": "on-pistol-rounds-they-favor-a-coordinate-7a7fcc",
+   "line": "On pistol rounds, they favor a coordinated fast hit with full utility, often a quick execute on the site they showed on the previous half, so buy armor, play for trades, and be ready to retake.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "pace (fast hits and default rounds)",
+   "prepare": "Prepare from VOD: pace (fast hits and default rounds) is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "pace (fast hits and default rounds)"
+   }
+  },
+  {
+   "id": "on-pistol-rounds-they-favor-a-coordinate-7a7fcc-2",
+   "line": "On pistol rounds, they favor a coordinated fast hit with full utility, often a quick execute on the site they showed on the previous half, so buy armor, play for trades, and be ready to retake.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "trades",
+   "prepare": "Prepare from VOD: trades is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "trades"
+   }
+  },
+  {
+   "id": "after-winning-pistol-they-convert-the-fo-358b52",
+   "line": "After winning pistol, they convert the follow-up round with a full-buy-style aggressive push, and after losing it they usually take a disciplined eco and save for the third round rather than force.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "not in the data",
+   "what": "playstyle",
+   "prepare": "Prepare from VOD: the data cannot show playstyle.",
+   "reading": {
+    "observable": false,
+    "reason": "not in the data",
+    "what": "playstyle"
+   }
+  },
+  {
+   "id": "they-run-disciplined-economy-saving-afte-dfbc2a",
+   "line": "They run disciplined economy, saving after a lost round and rarely force-buying on a partial budget, so a lost pistol and eco usually means a bonus-round full buy from them.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "not in the data",
+   "what": "playstyle",
+   "prepare": "Prepare from VOD: the data cannot show playstyle.",
+   "reading": {
+    "observable": false,
+    "reason": "not in the data",
+    "what": "playstyle"
+   }
+  },
+  {
+   "id": "their-force-buys-are-coordinated-pushes-4ae0cf",
+   "line": "Their force buys are coordinated pushes that rely on stacked flashes and close-range pressure at a single site, so hold angles that punish fast, tight entries rather than stand in the open.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "stacks",
+   "prepare": "Prepare from VOD: stacks is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "stacks"
+   }
+  },
+  {
+   "id": "their-agent-picks-are-conventional-and-b-7cf998",
+   "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "stamp": "TRUE BUT NOT A TELL",
+   "core_stamp": "SUPPORTED",
+   "headline": "Used a flash in 783 of 961 rounds",
+   "scope": "Cloud9 rounds",
+   "asserts": "at least 0.5 (usually)",
+   "x": 783,
+   "n": 961,
+   "rate": 0.8147762747138397,
+   "lo": 0.7932899396895902,
+   "hi": 0.8344951800593016,
+   "base": 0.8171480144404332,
+   "base_x": 9054,
+   "base_n": 11080,
+   "why": "the whole interval is at or above 0.5",
+   "prepare": "Prepare for it as for any team in the league: the league rate 0.817 (9054 of 11080) is inside this team's interval 0.793-0.834, so it says little about this team.",
+   "unit": "round",
+   "ms": 285.5,
+   "reading": {
+    "observable": true,
+    "team": "Cloud9",
+    "opponent": null,
+    "side": null,
+    "map": null,
+    "half": null,
+    "round_type": null,
+    "after": null,
+    "buy": null,
+    "opp_buy": null,
+    "planted": null,
+    "recent": null,
+    "unit": "round",
+    "measure": {
+     "kind": "cast",
+     "abilities": [
+      "flashpoint",
+      "curveball",
+      "leer",
+      "guiding-light",
+      "flash-drive",
+      "paranoia",
+      "blindside",
+      "arc-rose",
+      "dizzy"
+     ]
+    },
+    "claim": {
+     "op": "at_least",
+     "q": "usually"
+    }
+   },
+   "recent": {
+    "since": "2025-06-01",
+    "x": 376,
+    "n": 442,
+    "stamp": "SUPPORTED"
+   },
+   "counted": [
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 9,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "lotus",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 1,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 3,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 4,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 6,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 7,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 9,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 17,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 18,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 19,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 20,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 21,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 22,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 23,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 24,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 25,
+     "hit": false
+    },
+    {
+     "series_id": "2748746",
+     "map": "fracture",
+     "round": 26,
+     "hit": false
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 1,
+     "hit": false
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "abyss",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2748750",
+     "map": "lotus",
+     "round": 19,
+     "hit": false
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 7,
+     "hit": false
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 17,
+     "hit": false
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "pearl",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "abyss",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2748754",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "pearl",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 6,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 17,
+     "hit": false
+    },
+    {
+     "series_id": "2775953",
+     "map": "fracture",
+     "round": 18,
+     "hit": false
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "split",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775964",
+     "map": "ascent",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "pearl",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 4,
+     "hit": false
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "haven",
+     "round": 24,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 22,
+     "hit": false
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 24,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 25,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 26,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 27,
+     "hit": true
+    },
+    {
+     "series_id": "2775970",
+     "map": "lotus",
+     "round": 28,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 1,
+     "hit": false
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "pearl",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 19,
+     "hit": false
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 20,
+     "hit": false
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 21,
+     "hit": false
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 24,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 25,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 26,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 27,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 28,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 29,
+     "hit": true
+    },
+    {
+     "series_id": "2775973",
+     "map": "lotus",
+     "round": 30,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 1,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 3,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 4,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 6,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 7,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 9,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 17,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "icebox",
+     "round": 18,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2775977",
+     "map": "pearl",
+     "round": 24,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 6,
+     "hit": false
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "ascent",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 9,
+     "hit": false
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775984",
+     "map": "pearl",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "fracture",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 1,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 3,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 4,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 6,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 7,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 9,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 17,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 18,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 19,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 20,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 21,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 22,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 23,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 24,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 25,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 26,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 27,
+     "hit": false
+    },
+    {
+     "series_id": "2775986",
+     "map": "icebox",
+     "round": 28,
+     "hit": false
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "bind",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819676",
+     "map": "haven",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "lotus",
+     "round": 20,
+     "hit": false
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2819686",
+     "map": "haven",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2819690",
+     "map": "haven",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819694",
+     "map": "bind",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "lotus",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2819704",
+     "map": "ascent",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "haven",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "corrode",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2843060",
+     "map": "lotus",
+     "round": 24,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "corrode",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 1,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 3,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 4,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 6,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 7,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 9,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 17,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 18,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 19,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 20,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 21,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "icebox",
+     "round": 22,
+     "hit": false
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843062",
+     "map": "lotus",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "haven",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 1,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 2,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 3,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 4,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 5,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 6,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 7,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 8,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 9,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 10,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 11,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 12,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 13,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 14,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 15,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 16,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 17,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 18,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 19,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 20,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 21,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 22,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 23,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 24,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 25,
+     "hit": false
+    },
+    {
+     "series_id": "2843066",
+     "map": "icebox",
+     "round": 26,
+     "hit": false
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "haven",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 15,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 16,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 17,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 18,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 19,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 20,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 21,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 22,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "lotus",
+     "round": 23,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 1,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 2,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 3,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 4,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 5,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 6,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 7,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 8,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 9,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 10,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 11,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 12,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 13,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 14,
+     "hit": true
+    },
+    {
+     "series_id": "2843069",
+     "map": "corrode",
+     "round": 15,
+     "hit": false
+    }
+   ],
+   "counted_hits": 783
+  },
+  {
+   "id": "their-agent-picks-are-conventional-and-b-7cf998-2",
+   "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "trades",
+   "prepare": "Prepare from VOD: trades is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "trades"
+   }
+  },
+  {
+   "id": "their-agent-picks-are-conventional-and-b-7cf998-3",
+   "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "in the data, no detector yet",
+   "what": "setups",
+   "prepare": "Prepare from VOD: setups is in the data, but Prove It does not count it yet.",
+   "reading": {
+    "observable": false,
+    "reason": "in the data, no detector yet",
+    "what": "setups"
+   }
+  },
+  {
+   "id": "their-agent-picks-are-conventional-and-b-7cf998-4",
+   "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "not in the data",
+   "what": "mid-round decisions",
+   "prepare": "Prepare from VOD: the data cannot show mid-round decisions.",
+   "reading": {
+    "observable": false,
+    "reason": "not in the data",
+    "what": "mid-round decisions"
+   }
+  },
+  {
+   "id": "on-maps-they-are-most-comfortable-on-the-33ec70",
+   "line": "On maps, they are most comfortable on the ones that reward mid control and fast site takes and weakest on the ones that demand slow, patient play, so ban toward their strengths and make them play longer rounds on the others.",
+   "stamp": "CAN'T OBSERVE",
+   "reason": "not in the data",
+   "what": "map bans",
+   "prepare": "Prepare from VOD: the data cannot show map bans.",
+   "reading": {
+    "observable": false,
+    "reason": "not in the data",
+    "what": "map bans"
+   }
+  }
+ ]
+}

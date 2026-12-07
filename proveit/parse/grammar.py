@@ -34,6 +34,8 @@ _AG = sorted(vocab.AGENTS, key=len, reverse=True)
 AGENT = re.compile(r"(?<![\w/])(" + "|".join(re.escape(a) for a in _AG) + r")(?![\w/])")
 AGENT_AND = re.compile(r"(?<![\w/])(" + "|".join(re.escape(a) for a in _AG) + r")\s+and\s+(?=(?:" +
                        "|".join(re.escape(a) for a in _AG) + r")(?![\w/]))", re.I)
+# "A-site and B-site executes": one noun phrase naming two sites, not two clauses; a clause naming two sites is refused
+SITE_PAIR = re.compile(r"\b([ABC])((?:[- ]sites?)?)\s+(and|or|&|\+)\s+([ABC])(?:[- ]sites?)?\b(?!['’\-])")
 MAP = re.compile(r"\b(" + "|".join(vocab.MAPS) + r")\b", re.I)
 AMBIGUOUS_MAPS = {"split", "bind", "breeze", "sunset", "summit", "haven"}  # ordinary words in lower case
 
@@ -52,7 +54,8 @@ AFTER = [
      "pistol_win"),
     (r"\b(?:after|when|if|once)\s+(?:they\s+|the team\s+)?(?:losing|lose|loses|lost|dropping|drop|drops|dropped)\s+"
      r"(?:the\s+|a\s+)?(?:(first|second)\s+)?pistol(?:\s+rounds?)?\b", "pistol_loss"),
-    (r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+)?(?:(first|second)\s+)?pistol(?:\s+round)?\s+(?:loss|losses|defeat)\b",
+    (r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+)?(?:(first|second)\s+)?pistol(?:\s+round)?\s+(?:loss|losses|defeat)\b|"
+     r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+)?(?:lost|dropped)\s+(?:(first|second)\s+)?pistol(?:\s+rounds?)?\b",
      "pistol_loss"),
     # rules.md section 1: the previous round of the same half, pistols aside
     (r"\b(?:after|when|if|once)\s+(?:they\s+|the team\s+)?(?:losing|lose|loses|lost|dropping|drop|drops|dropped)\s+"
@@ -94,7 +97,7 @@ AGENT_WEAPON = re.compile(r"(?<![\w/])(?:" + "|".join(re.escape(a) for a in _AG)
 SIDE_WEAPON = re.compile(rf"\b(attack|attacking|defen[cs]e|defensive|defending|t|ct)[- ]side\s+{WEAPON}\b")
 WEAPON_MIX = re.compile(rf"\b(?:two|three|four|five|double|triple|[2-5])\s+{WEAPON}\b")
 OPP_BUY = [r"\bforc(?:e|es|ed|ing)\s+(?:a\s+|an\s+|the\s+)?(?:[\w-]+\s+){0,3}?(save|eco|force(?:[- ]?buy)?)\b",
-           r"\b(save|eco|full[- ]?buy|force(?:[- ]?buy)?)s?\s+from\b",
+           r"\b(save|eco|full[- ]?buy|force(?:[- ]?buy)?)s?\s+from\b(?!\s+(?:them|themselves|they)\b)",
            r"\b(?:against|vs\.?|versus|into)\s+(?:an?\s+|the\s+|their\s+|opponent\s+|enemy\s+)?"
            r"(save|eco|full[- ]?buy|forced buy|force(?:[- ]?buy)?)s?\b"]
 OWN_BUY = [(r"\bfull[- ]?(?:buy(?:s|ing)?|bought)\b", ["full"]),
@@ -255,6 +258,7 @@ class Grammar:
         if not text:
             return []
         text = AGENT_AND.sub(r"\1 + ", text)  # "Viper and Omen" is one comp, not two clauses
+        text = SITE_PAIR.sub(lambda m: m.group(0).replace(" and ", " + "), text)
         teams = list(teams or [])
         low = text.lower()
         whats = [what for pat, what in W.NOT_IN_DATA_LINE if re.search(pat, low)]
@@ -337,6 +341,11 @@ class Grammar:
         if m:
             st.out.append(X(NO_DETECTOR, f"weapon mix in a buy ({m.group(0)})"))
             return
+        m = SITE_PAIR.search(co)
+        if m:
+            st.out.append(X(NOT_READ, f"two sites in one claim ({m.group(0)}): check one site per line"))
+            st.pending = None
+            return
         st.subject = self._subject(co, c, st, ctx)
         f = self._features(co, c)
         if f["cant"]:
@@ -404,9 +413,15 @@ class Grammar:
                 f["after"] = after
                 if after in PISTOL_AFTER:
                     f["round_type"] = "post-pistol"
-                if m.re.groups and m.group(1):
-                    f["half"] = 1 if m.group(1) == "first" else 2
+                half = next((g for g in m.groups() if g), None) if m.re.groups else None
+                if half:
+                    f["half"] = 1 if half == "first" else 2
                 break
+        # rules.md section 2: a bonus round only follows a won pistol and a won post-pistol round, so "after a lost
+        # pistol ... bonus round" names a round the rules don't have
+        if f["after"] == "pistol_loss" and T.has(r"\bbonus(?:es)?\b"):
+            f["cant"] = X(NOT_READ, "a bonus round after a lost pistol (the bonus follows a pistol win)")
+            return f
         if T.take(r"\bretak(?:e|es|ing)\b"):
             f.update(side="defense", planted=True)
         if T.take(r"\bpost[- ]?plants?\b|\b(?:after|once)\s+(?:the\s+|a\s+|their\s+)?(?:plant|planting|spike\s+"

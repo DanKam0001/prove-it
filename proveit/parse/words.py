@@ -98,6 +98,8 @@ NOT_IN_DATA_LINE = [
     (r"\bmistakes?\b|\bexploit(?:s|ed|ing)?\b", "the opponent's mistakes"),
     (r"\bchas(?:e|es|ed|ing)\s+(?:the\s+)?kills?\b", "intent (chasing kills)"),
     (r"\banti['’]?d\b|\banti[- ]?strat\w*", "anti-strats"),
+    # Line-level on purpose (tried clause-level 8 Dec): in long model-written lines the rest of the clause lost its
+    # context ("after losing it", "rather than force") and was misread, which is worse than refusing the line.
     (r"\baggress\w*|\bchao(?:s|tic)\b|\bdisciplin\w*|\bpassive\b", "playstyle"),
 ]
 # Things the data records but no detector reads yet: they refuse only the clause they are in.
@@ -111,6 +113,14 @@ NO_DETECTOR = [
     (r"\bdefault\w*|\bfast[- ]paced\b|\bfast hits?\b", "pace (fast hits and default rounds)"),
     (r"\btrad(?:e|es|ed|ing)\b", "trades"),
     (r"\bmid[- ]?round\b", "mid-round decisions"),
+    # mid only: "prodding for map control" is how writers describe a slow attack, which the plant clock does check
+    (r"\bmid[- ]?control\b", "mid control"),
+    # "no strong lean", "split their attack between both sites": plants by site are in the data, but "even" has no
+    # threshold in rules.md, so the clause is refused rather than read as "usually A" and "usually B"
+    (r"\bno\s+(?:strong\s+|clear\s+|real\s+|big\s+|obvious\s+)?(?:site\s+)?(?:lean|preference|bias)\b|"
+     r"\bsplit(?:s|ting)?\s+(?:\w+\s+){0,3}?(?:evenly\s+)?(?:between|across)\s+(?:both|the|two|all|each)\b|"
+     r"\beven(?:ly)?[- ]split\b|\bsplit(?:s|ting)?\s+(?:\w+\s+){0,2}?evenly\b",
+     "an even split between sites (name one site and a rate instead)"),
 ]
 NOT_IN_DATA_CLAUSE = {"mid-round decisions"}
 PLAYER_PRONOUN = re.compile(r"(?:^|[,;.]\s*|\b(?:and|but|then|while)\s+)(?:he|she)\b|\b(?:he|she)\s+(?:\w+ly\s+)?"

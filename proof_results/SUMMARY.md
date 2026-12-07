@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-07T14:26:11+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-07T14:40:14+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -88,13 +88,33 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 
 ## The LLM scouting report, stamped line by line (second_act.json)
 
-No frozen report yet: `eval/second_act/report.json` does not exist (`python -m proveit.second_act --help`).
+Written by claude-sonnet-5-5 on 2026-12-08 from `eval/second_act/prompt.txt` (made elsewhere from prompt.txt, pasted into a file and frozen with --freeze); pasted as written. Stamps: CAN'T OBSERVE 16, TRUE BUT NOT A TELL 1.
+
+| Line | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---:|---:|---:|---:|
+| On attack, Cloud9 favors fast, coordinated executes with flash and smoke support over slow defaults, so expect an early site hit within the first 30 seconds, and a late-round reset or fake only when the first look is denied. | CAN'T OBSERVE | | | | not in the data |
+| On defense, they play a standard anchored setup with one or two aggressive early-info plays, then rotate and retake with grouped utility instead of holding every post to the death. | CAN'T OBSERVE | | | | not in the data |
+| They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| On defense, they stack A or B in short bursts when they are up on economy, so treat any round after two straight wins as a likely stack and avoid predictable rotations. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| On defense, they stack A or B in short bursts when they are up on economy, so treat any round after two straight wins as a likely stack and avoid predictable rotations. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| On pistol rounds, they favor a coordinated fast hit with full utility, often a quick execute on the site they showed on the previous half, so buy armor, play for trades, and be ready to retake. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| On pistol rounds, they favor a coordinated fast hit with full utility, often a quick execute on the site they showed on the previous half, so buy armor, play for trades, and be ready to retake. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| After winning pistol, they convert the follow-up round with a full-buy-style aggressive push, and after losing it they usually take a disciplined eco and save for the third round rather than force. | CAN'T OBSERVE | | | | not in the data |
+| They run disciplined economy, saving after a lost round and rarely force-buying on a partial budget, so a lost pistol and eco usually means a bonus-round full buy from them. | CAN'T OBSERVE | | | | not in the data |
+| Their force buys are coordinated pushes that rely on stacked flashes and close-range pressure at a single site, so hold angles that punish fast, tight entries rather than stand in the open. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions. | TRUE BUT NOT A TELL | 783 of 961 rounds | 0.815 | 0.793-0.834 | 0.817 (9054 of 11080) |
+| Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions. | CAN'T OBSERVE | | | | in the data, no detector yet |
+| Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions. | CAN'T OBSERVE | | | | not in the data |
+| On maps, they are most comfortable on the ones that reward mid control and fast site takes and weakest on the ones that demand slow, patient play, so ban toward their strengths and make them play longer rounds on the others. | CAN'T OBSERVE | | | | not in the data |
 
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 387.0 ms.
-- First Check of the 6-line doc: 105.0 ms in the server, 120.8 ms round trip.
-- Next 10 Checks: median 78.9 ms in the server (max 82.3 ms), median 93.7 ms round trip.
+- Start-up (name tables and grammar): 404.1 ms.
+- First Check of the 6-line doc: 104.0 ms in the server, 119.9 ms round trip.
+- Next 10 Checks: median 77.0 ms in the server (max 79.7 ms), median 92.4 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -106,8 +126,8 @@ The grammar was written with these lines in view: this is a development set, not
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
 - Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
-- Cold run (parse + check every line): 3.013 s; this run used the cache: 0.012 s.
+- Cold run (parse + check every line): 2.842 s; this run used the cache: 0.011 s.
 
 ## Tests (tests.json)
 
-`115 passed in 5.13s` (exit code 0).
+`125 passed in 6.20s` (exit code 0).
