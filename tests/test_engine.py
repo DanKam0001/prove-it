@@ -111,6 +111,14 @@ def test_skipped_round_numbers_are_closed_up(con):
     assert (rows[12][1], rows[12][2]) == (14, "pistol")
 
 
+def test_closed_up_rounds_keep_their_own_players(con):
+    # Echo's Jett carries an Operator from GRID round 3 on; round 11 is GRID round 12, not a missing round
+    rows = engine.run(con, "SELECT round_num, weapons, agents FROM team_rounds "
+                           "WHERE game_id = 'g7' AND team = 'Echo' ORDER BY round_num")
+    assert all(",jett," in r[2] for r in rows)
+    assert [r[0] for r in rows if ",operator," in r[1]] == list(range(3, 25))
+
+
 def test_wilson_matches_a_known_value():
     lo, hi = stamps.wilson(32, 48, load_rules().z)
     assert (round(lo, 3), round(hi, 3)) == (0.549, 0.767)

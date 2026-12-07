@@ -116,7 +116,7 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
         for tid, opp, side, lo, opp_lo in ((atk, dfn, "attack", atk_lo, def_lo), (dfn, atk, "defense", def_lo, atk_lo)):
             pw = winners.get((gid, start)) if start else None
             ppw = winners.get((gid, start + 1)) if start else None
-            sq = squad.get((gid, rn, tid), {"agents": [], "weapons": set()})
+            sq = squad.get((gid, grid_rn, tid), {"agents": [], "weapons": set()})  # round_players keeps GRID's number
             out.append((
                 sid, gid, event, league, day, mp, rn, grid_rn, half, rtype,
                 names.get(tid, tid), tid, names.get(opp, opp), opp, side, int(winner == tid),
