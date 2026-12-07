@@ -10,3 +10,5 @@ PROOF_DIR = ROOT / "proof_results"
 QUERIES_DIR = ROOT / "queries"
 TASKS_DIR = ROOT / "tasks"
 RULES_PATH = ROOT / "rules.md"
+RUNS_DIR = ROOT / "runs"
+SQL_TIME_LIMIT_S = float(os.environ.get("PROVEIT_SQL_TIME_LIMIT_S", "10"))
