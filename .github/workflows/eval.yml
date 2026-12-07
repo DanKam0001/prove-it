@@ -1,0 +1,29 @@
+name: eval
+
+# Tests on synthetic fixtures, then the parser and stamp scores from the committed parse cache.
+# No GRID data is in the repo or in CI; a score below proof_results/eval.json fails the run.
+on:
+  push:
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the eval reports when the labels and the parser were first committed
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Tests (synthetic fixtures)
+        run: python -m pytest -q
+
+      - name: Eval against the hand labels
+        run: |
+          python -m proveit.eval --out ci_eval.json --no-worse-than proof_results/eval.json | tee eval.txt
+          { echo '## Prove It eval'; echo '```'; cat eval.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

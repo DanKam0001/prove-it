@@ -214,11 +214,28 @@ def report(res: dict) -> str:
     return "\n".join(out)
 
 
+GATED = (("parse", "lines_right"), ("parse", "readings_matched"), ("stamp", "agree"))
+
+
+def worse_than(res: dict, ref: dict) -> list[str]:
+    """Scores below the reference run's, per source. CI fails on any."""
+    out = []
+    for s in (*SOURCES, "all"):
+        for part, key in GATED:
+            now, before = res[part][s].get(key, 0), ref.get(part, {}).get(s, {}).get(key, 0)
+            if now < before:
+                out.append(f"{s} {part} {key}: {now} < {before}")
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cold", action="store_true", help="re-parse and re-check everything, rewrite the cache")
     ap.add_argument("--out", type=Path, default=PROOF_DIR / "eval.json")
+    ap.add_argument("--no-worse-than", type=Path, metavar="EVAL_JSON",
+                    help="exit 1 if a parse or stamp score is below the one in this file (CI: proof_results/eval.json)")
     a = ap.parse_args(argv)
+    ref = json.loads(a.no_worse_than.read_text(encoding="utf-8")) if a.no_worse_than else None
     t0 = time.perf_counter()
     sha = inputs_sha256()
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else None
@@ -253,6 +270,13 @@ def main(argv=None) -> int:
     a.out.parent.mkdir(exist_ok=True)
     a.out.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {a.out.relative_to(ROOT) if a.out.is_relative_to(ROOT) else a.out}")
+    if ref is not None:
+        drops = worse_than(res, ref)
+        for d in drops:
+            print(f"WORSE than {a.no_worse_than}: {d}", file=sys.stderr)
+        if drops:
+            return 1
+        print(f"no score below {a.no_worse_than}")
     return 0
 
 
