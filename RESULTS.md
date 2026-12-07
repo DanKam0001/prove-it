@@ -1,9 +1,10 @@
 # Results
 
 Every number here is copied from a file in [proof_results/](proof_results/), written by `python -m proveit.proof`
-(run of 2026-12-07T13:09:14+00:00 UTC, [SUMMARY.md](proof_results/SUMMARY.md)). That command runs the real product
-on the round store built from the GRID feeds: it starts the app, sends the example doc through `/api/check`, scores
-the eval, runs the tests and checks the store. What failed or is not done yet is listed at the end.
+(run of 2026-12-07T13:56:48+00:00 UTC, [SUMMARY.md](proof_results/SUMMARY.md)). That command runs the real product
+on the round store built from the GRID feeds: it starts the app, sends the example doc and a second doc of
+ability-cast and economy claims through `/api/check`, scores the eval, runs the tests and checks the store. What
+failed or is not done yet is listed at the end.
 
 ## 1. The example doc
 
@@ -46,7 +47,7 @@ Confusion matrix, all lines (rows: hand label; columns: the stamp Prove It gave)
 | TRUE BUT NOT A TELL | | | | 3 | | |
 | CAN'T OBSERVE | | | | | 29 | |
 
-The cold run (parse and check all 91 lines on the store) took 2.685 s. With the committed parse cache the eval
+The cold run (parse and check all 91 lines on the store) took 2.946 s. With the committed parse cache the eval
 takes 0.01 s and needs no data, which is how CI runs it.
 
 ## 3. What it gets wrong
@@ -85,24 +86,52 @@ rounds counted (80556 team-rounds); 297506 kills; 54994 plants; 160 team ids; 20
 invalid); series 2855902, which has no games; 14 maps whose round winners do not add up to a legal score; 12 maps
 renumbered in play order. Ingest notes: rolled back 78 series, 86 rounds; rounds replayed 101 series, 442 rounds.
 
-## 6. Speed
+## 6. Ability casts and the economy
 
-From [timings.json](proof_results/timings.json), on the app's own route: start-up 356.8 ms; the first Check of the
-example doc 89.6 ms in the server (104.7 ms round trip); the next 10 Checks a median of 72.8 ms (max 77.6 ms).
+The ability supplement is now in the store ([data_scale.json](proof_results/data_scale.json) `ability_casts`):
+1388106 casts from 856 series. Every counted map has casts (1969 of 1969), so every one of the 80556 team-rounds can
+be checked for an ability. Left out: 123591 casts after the round was already won, 4627 in games the store does not
+hold, 509 before a map's first round. 0.238 of the casts are in the buy phase; 0.9992 are also in GRID's own feed.
+Seven ability ids never appear among the store's casts (six ultimates and Reyna's Dismiss), so a claim about one of
+them is CAN'T OBSERVE. Every ability id in the store belongs to the agent `proveit/abilities.py` gives it.
 
-## 7. Tests
+The data has where the caster stood, not where the ability landed, so a cast claim counts whether and when a team
+used an ability, never where it went. Each round also knows the team's previous round of the same half (won or
+lost, and the team's own buy), which gives "after losing a round", "after an eco" and "thrifty" claims.
 
-[tests.json](proof_results/tests.json): `62 passed in 2.99s`, exit code 0. They run on synthetic fixtures and pass
+A second doc goes through `/api/check` in the proof run ([upgrades.json](proof_results/upgrades.json)):
+
+| Line | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---:|---:|---:|---:|
+| Their Sova recons early on attack. | SUPPORTED | 141 of 169 rounds | 0.834 | 0.782-0.876 | 0.752 (2061 of 2741) |
+| They smoke in the buy phase on defense. | CONTRADICTED | 242 of 760 rounds | 0.318 | 0.291-0.347 | 0.323 (2189 of 6775) |
+| Their Viper mollies after the plant. | CONTRADICTED | 17 of 241 rounds | 0.071 | 0.048-0.103 | 0.112 (247 of 2196) |
+| They force after losing a round. | CONTRADICTED | 205 of 596 rounds | 0.344 | 0.313-0.377 | 0.337 (2031 of 6021) |
+| They get a lot of thrifties. | TOO FEW ROUNDS | 23 of 81 rounds | 0.284 | 0.210-0.372 | 0.199 (142 of 713) |
+
+"Early" is the first 20 s, buy phase included; "force" is a semi-eco or semi-buy; a thrifty is a round won on an eco
+or semi-eco against a full buy (rules.md sections 1, 2 and 2b). None of the 91 eval lines uses these words, so the
+eval scores above say nothing about how well they are read.
+
+Every card now ends with a line built from its own numbers, e.g. "Prepare instead for what the rounds show: planted
+B in 12 of 34 rounds (0.353), not at least 0.5 (usually)."
+
+## 7. Speed
+
+From [timings.json](proof_results/timings.json), on the app's own route: start-up 366.4 ms; the first Check of the
+example doc 105.0 ms in the server (120.4 ms round trip); the next 10 Checks a median of 79.3 ms (max 88.7 ms).
+
+## 8. Tests
+
+[tests.json](proof_results/tests.json): `99 passed in 4.28s`, exit code 0. They run on synthetic fixtures and pass
 with no data folder.
 
-## 8. Not done or not verified yet
+## 9. Not done or not verified yet
 
-- Ability casts: the store holds 0 ([data_scale.json](proof_results/data_scale.json) `ability_casts`), so utility
-  claims are CAN'T OBSERVE "in the data, no detector yet".
-- The store reads map names from the series metadata, with the feed as a fallback; FIELDS.md describes the feed's
-  own map name. A re-ingest with the feed first is pending.
 - The sheet at 1920x1080 and its print preview have not been checked yet.
-- Not built yet: the hosted read-only snapshot, the eval page, the minimap, the date-split chip, the Cloud9 second
-  act.
+- Not built yet: the minimap, the Cloud9 second act.
+- The cast and economy claims are checked only on the proof doc above and the unit tests; no labelled eval lines
+  cover them.
+- `miks` has no role in `proveit/agents.py`, so it counts toward no role count.
 - The JetBrains tool steps (DataGrip data source, MCP in the IDE, the Air detector session, the headless Junie CI
   agent and branch protection) are listed in [JETBRAINS_TODO.md](JETBRAINS_TODO.md); the code side of each is built.

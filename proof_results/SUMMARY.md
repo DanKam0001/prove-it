@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-07T13:09:14+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-07T13:56:48+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -56,11 +56,24 @@ Health: `{"ok": true, "app": "Prove It", "store": true, "team_rounds": 80556, "r
 
 Empty paste: 0 cards, message "Nothing to check: paste one or more scouting lines.".
 
+## Ability-cast and economy claims through /api/check (upgrades.json)
+
+- Ability casts in the store: 1388106 from 856 series and 2081 games (invalid ones included). Counted maps with casts: 1969 of 1969; team-rounds in them: 80556 of 80556. Left out: after the round was won: 123591; before the map's first round: 509; game not in the store: 4627.
+- Cast in the buy phase: 0.238. Also in GRID's own feed: 0.9992. Never cast in any file: blade-storm, cosmic-divide, dismiss, empress, evolution, overdrive, run-it-back.
+
+| Line | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---:|---:|---:|---:|
+| Their Sova recons early on attack. | SUPPORTED | 141 of 169 rounds | 0.834 | 0.782-0.876 | 0.752 (2061 of 2741) |
+| They smoke in the buy phase on defense. | CONTRADICTED | 242 of 760 rounds | 0.318 | 0.291-0.347 | 0.323 (2189 of 6775) |
+| Their Viper mollies after the plant. | CONTRADICTED | 17 of 241 rounds | 0.071 | 0.048-0.103 | 0.112 (247 of 2196) |
+| They force after losing a round. | CONTRADICTED | 205 of 596 rounds | 0.344 | 0.313-0.377 | 0.337 (2031 of 6021) |
+| They get a lot of thrifties. | TOO FEW ROUNDS | 23 of 81 rounds | 0.284 | 0.210-0.372 | 0.199 (142 of 713) |
+
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 356.8 ms.
-- First Check of the 6-line doc: 89.6 ms in the server, 104.7 ms round trip.
-- Next 10 Checks: median 72.8 ms in the server (max 77.6 ms), median 87.4 ms round trip.
+- Start-up (name tables and grammar): 366.4 ms.
+- First Check of the 6-line doc: 105.0 ms in the server, 120.4 ms round trip.
+- Next 10 Checks: median 79.3 ms in the server (max 88.7 ms), median 94.2 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -72,8 +85,8 @@ The grammar was written with these lines in view: this is a development set, not
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
 - Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
-- Cold run (parse + check every line): 2.685 s; this run used the cache: 0.011 s.
+- Cold run (parse + check every line): 2.946 s; this run used the cache: 0.013 s.
 
 ## Tests (tests.json)
 
-`62 passed in 2.99s` (exit code 0).
+`99 passed in 4.28s` (exit code 0).

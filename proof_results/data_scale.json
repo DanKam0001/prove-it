@@ -1,9 +1,9 @@
 {
  "made_by": "python -m proveit.proof",
- "made_at": "2026-12-07T13:09:14+00:00",
+ "made_at": "2026-12-07T13:56:48+00:00",
  "store": {
-  "rules_sha256": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
-  "derived_at": "2026-12-07T12:46:44Z"
+  "rules_sha256": "73b8ac9bd4d0c3d900d20619024f48def87a413ea975b950306b9c5f5df20e61",
+  "derived_at": "2026-12-07T13:51:48Z"
  },
  "series": 857,
  "series_ingested_ok": 856,
@@ -124,5 +124,43 @@
   "maps": 2,
   "rounds": 39
  },
- "ability_casts": 0
+ "ability_casts": {
+  "kept": 1388106,
+  "left_out": {
+   "after the round was won": 123591,
+   "before the map's first round": 509,
+   "game not in the store": 4627
+  },
+  "series": 856,
+  "games": 2081,
+  "maps_counted_with_casts": 1969,
+  "team_rounds_in_games_with_casts": 80556,
+  "share_reported_by_grid": 0.9992,
+  "share_in_buy_phase": 0.238,
+  "t_s": {
+   "min": -2103.552,
+   "p1": -104.562,
+   "p10": -17.618,
+   "median": 13.039,
+   "p90": 63.94,
+   "p99": 96.021,
+   "max": 140.983
+  },
+  "abilities_never_cast": [
+   "blade-storm",
+   "cosmic-divide",
+   "dismiss",
+   "empress",
+   "evolution",
+   "overdrive",
+   "run-it-back"
+  ],
+  "ids_not_in_abilities_py": [],
+  "abilities_in_more_than_one_slot": [
+   "barrier-mesh",
+   "cove",
+   "gravnet",
+   "high-tide"
+  ]
+ }
 }

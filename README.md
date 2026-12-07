@@ -40,14 +40,39 @@ code reads a threshold from. The values in force ([rules.json](proof_results/rul
 - **TRUE BUT NOT A TELL**: supported, but the league's base rate sits inside the team's interval, so every team does
   it about as often and it tells a coach nothing about this opponent.
 - **STALE**: the team's last 90 days say the opposite of its whole record.
-- **CAN'T OBSERVE**, with a reason: "not in the data" (fakes, intent, comms, map bans), "in the data, no detector
-  yet" (lurks, setups, map pool), or "about a player" (Prove It checks teams, sides, agents and roles only).
+- **CAN'T OBSERVE**, with a reason: "not in the data" (fakes, intent, comms, map bans, where an ability landed),
+  "in the data, no detector yet" (lurks, setups, map pool), or "about a player" (Prove It checks teams, sides, agents
+  and roles only).
 - A stopped store or bad SQL gives a **DATA ERROR** card with the message, never a blank page.
 
+Every card ends with a line built from its own numbers, no model involved: "Prepare for it", "Prepare instead for
+what the rounds show: planted B in 12 of 34 rounds (0.353), not at least 0.5 (usually)", "Prepare for either way",
+or, for CAN'T OBSERVE, "Prepare from VOD".
+
 What it can count: wins by side, map and half; map wins; pistol, post-pistol (anti-eco) and bonus rounds after a
-pistol win or loss; plant site and plant timing; first kills and first deaths; opening kills with a weapon; the
-Operator and other weapons at the end of the buy phase; buy type for the team and its opponent; agents and role
-counts. [FIELDS.md](FIELDS.md) lists every field and where it comes from in the feed.
+pistol win or loss; rounds after a round win, a round loss or the team's own eco; plant site and plant timing; first
+kills and first deaths; opening kills with a weapon; the Operator and other weapons at the end of the buy phase, for
+the team or one of its agents; buy type for the team and its opponent, and thrifties; agents and role counts; ability
+casts by kind (smoke, flash, molly, wall, trap, drone, dog, stun, heal, recon, teleport, dash) or by name, for the
+team or one agent, in the buy phase, early, in the first N seconds or after the plant. [FIELDS.md](FIELDS.md) lists
+every field and where it comes from in the feed.
+
+## Ability-cast and economy claims
+
+The proof run sends a second doc through `/api/check` ([upgrades.json](proof_results/upgrades.json)):
+
+| Line | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---:|---:|---:|---:|
+| Their Sova recons early on attack. | SUPPORTED | 141 of 169 rounds | 0.834 | 0.782-0.876 | 0.752 (2061 of 2741) |
+| They smoke in the buy phase on defense. | CONTRADICTED | 242 of 760 rounds | 0.318 | 0.291-0.347 | 0.323 (2189 of 6775) |
+| Their Viper mollies after the plant. | CONTRADICTED | 17 of 241 rounds | 0.071 | 0.048-0.103 | 0.112 (247 of 2196) |
+| They force after losing a round. | CONTRADICTED | 205 of 596 rounds | 0.344 | 0.313-0.377 | 0.337 (2031 of 6021) |
+| They get a lot of thrifties. | TOO FEW ROUNDS | 23 of 81 rounds | 0.284 | 0.210-0.372 | 0.199 (142 of 713) |
+
+The casts come from the hackathon's ability supplement: 1388106 casts in the store, and every counted map has them
+([data_scale.json](proof_results/data_scale.json) `ability_casts`). It records where the caster stood, not where the
+ability landed, so "they smoke B main" is CAN'T OBSERVE. No eval line uses these words yet, so the eval scores below
+do not cover them.
 
 ## The data
 
@@ -101,6 +126,7 @@ python -m venv .venv
 # 3. the round store (local_data/rounds.sqlite, gitignored). Ingest is resumable and runs in chunks:
 #    rerun it until it prints "ingesting 0 series". At most 2 worker processes.
 .venv\Scripts\python.exe -m proveit.store.ingest --limit 100
+.venv\Scripts\python.exe -m proveit.store.casts      # the ability supplement, placed on the store's rounds
 .venv\Scripts\python.exe -m proveit.store.derive
 
 # 4. the verdict sheet: open http://127.0.0.1:8000

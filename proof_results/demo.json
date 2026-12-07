@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check)",
- "made_at": "2026-12-07T13:09:17+00:00",
+ "made_at": "2026-12-07T13:56:58+00:00",
  "doc": "# G2 Esports\n- They are strong on defense.\n- They are strong on Ascent.\n- They go B after winning the pistol on attack.\n- They win most pistol rounds against Cloud9.\n- They love to fake A before hitting B.\n",
  "error": null,
  "cards": [
@@ -21,8 +21,9 @@
    "base_x": 3327,
    "base_n": 6775,
    "why": "the whole interval is above the league rate",
+   "prepare": "Prepare for it: won in 442 of 760 rounds, 90% interval 0.552-0.611.",
    "unit": "round",
-   "ms": 41.2,
+   "ms": 46.6,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4631,8 +4632,9 @@
    "base_x": 26,
    "base_n": 52,
    "why": "the whole interval is above the league rate",
+   "prepare": "Prepare for it: won the map in 11 of 12 maps, 90% interval 0.699-0.981.",
    "unit": "map",
-   "ms": 5.4,
+   "ms": 5.6,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4753,8 +4755,9 @@
    "base_x": 113,
    "base_n": 290,
    "why": "the whole interval is below 0.5",
+   "prepare": "Prepare instead for what the rounds show: planted B in 12 of 34 rounds (0.353), not at least 0.5 (usually).",
    "unit": "round",
-   "ms": 16.5,
+   "ms": 16.4,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5009,8 +5012,9 @@
    "base_x": 42,
    "base_n": 90,
    "why": "the interval still straddles 0.5",
+   "prepare": "Prepare for either way: won in 10 of 14 rounds; the 90% interval 0.494-0.865 still contains 0.5.",
    "unit": "round",
-   "ms": 6.4,
+   "ms": 7.6,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5133,6 +5137,7 @@
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "fakes",
+   "prepare": "Prepare from VOD: the data cannot show fakes.",
    "reading": {
     "observable": false,
     "reason": "not in the data",
