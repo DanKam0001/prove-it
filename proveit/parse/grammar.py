@@ -1,0 +1,485 @@
+"""The claim grammar: a scouting line in, readings out.
+
+Deterministic: the same paste always gives the same readings. A reading uses FIELDS.md fields only; anything the
+grammar cannot map becomes a CAN'T OBSERVE reading with the reason in words. How a line is read is rules.md section
+5b; what the quantifier and strength words mean is section 4 (read by words.claim_words, not copied here).
+"""
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+
+from .. import vocab
+from . import words as W
+from .names import ALIASES, PlayerIndex, TeamIndex, fold, pick
+
+NOT_IN_DATA = "not in the data"
+NO_DETECTOR = "in the data, no detector yet"
+PLAYER = "about a player"
+NOT_READ = "not read"
+NO_TEAM = "no team named"
+
+USUALLY = {"op": "at_least", "q": "usually"}
+NEGATED = {"op": "at_most", "q": "not_usually"}
+WIN = {"kind": "win"}
+MAP_WIN = {"kind": "map_win"}
+
+# ---------------------------------------------------------------- patterns
+
+_W = sorted(set(vocab.WEAPONS) | set(W.WEAPON_WORDS), key=len, reverse=True)
+WEAPON = r"(" + "|".join(_W) + r")s?"
+_AG = sorted(vocab.AGENTS, key=len, reverse=True)
+AGENT = re.compile(r"(?<![\w/])(" + "|".join(re.escape(a) for a in _AG) + r")(?![\w/])")
+AGENT_AND = re.compile(r"(?<![\w/])(" + "|".join(re.escape(a) for a in _AG) + r")\s+and\s+(?=(?:" +
+                       "|".join(re.escape(a) for a in _AG) + r")(?![\w/]))", re.I)
+MAP = re.compile(r"\b(" + "|".join(vocab.MAPS) + r")\b", re.I)
+AMBIGUOUS_MAPS = {"split", "bind", "breeze", "sunset", "summit", "haven"}  # ordinary words in lower case
+
+SENTENCE = re.compile(r"(?<=[.!?])\s+")
+CLAUSE_BREAK = re.compile(r"\s*[,;:()]\s*|\s+[-–—]\s+|\s+(?:and|but|then|while|whereas|although|though|so)\s+")
+SKIP_CLAUSE = re.compile(r"\s*(?:apart from|except|other than|aside from|besides)\b")
+LEAD = set("""however but and then so despite though although while whereas meanwhile also still yet even just now
+    today both with when if once as since because the""".split())
+BOTH = re.compile(r"\bboth(?:\s+of)?\s+(?:these\s+|the\s+|those\s+)?(?:two\s+)?teams\b|\b(?:these|those|the)\s+two\s+teams\b")
+THE_MAP = re.compile(r"\bthe map\b(?!\s+pool)")
+
+AFTER = [
+    (r"\b(?:after|when|if|once)\s+(?:they\s+|the team\s+)?(?:winning|win|wins|won|taking|take|takes|took|capturing|"
+     r"securing|claiming)\s+(?:the\s+|a\s+)?(?:(first|second)\s+)?pistol(?:\s+rounds?)?\b", "pistol_win"),
+    (r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+)?(?:(first|second)\s+)?pistol(?:\s+round)?\s+(?:wins?|victory)\b",
+     "pistol_win"),
+    (r"\b(?:after|when|if|once)\s+(?:they\s+|the team\s+)?(?:losing|lose|loses|lost|dropping|drop|drops|dropped)\s+"
+     r"(?:the\s+|a\s+)?(?:(first|second)\s+)?pistol(?:\s+rounds?)?\b", "pistol_loss"),
+    (r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+)?(?:(first|second)\s+)?pistol(?:\s+round)?\s+(?:loss|losses|defeat)\b",
+     "pistol_loss"),
+]
+
+PLANT_FAST = (r"\bplant(?:s|ed|ing)?\s+(?:the spike\s+)?(?:\w+\s+)?(?:fast|early|quick(?:ly)?)\b|"
+              r"\b(?:fast|early|quick)\s+plants?\b")
+PLANT_LATE = (r"\bplant(?:s|ed|ing)?\s+(?:the spike\s+)?(?:\w+\s+)?(?:late|slow(?:ly)?)\b|\b(?:late|slow)\s+plants?\b|"
+              r"\bslow\s+(?:style|pace|tempo|rounds?)\b|\bplay(?:s|ed|ing)?\s+slow\b")
+SITE = re.compile(r"\b(?:go|goes|going|went|hit|hits|hitting|take|takes|took|taking|plant|plants|planted|planting|"
+                  r"attack|attacks|execute|executes|play|plays)\s+(?:on\s+|onto\s+|to\s+)?([ABC])\b(?!['’\-])|"
+                  r"\b([ABC])[- ](?:site|hit|execute|take|plant)s?\b")
+FK_WEAPON = re.compile(rf"\bopen(?:s|ed|ing)?\s+(?:up\s+|rounds\s+|the round\s+)?with\s+(?:the\s+|an?\s+|their\s+)?{WEAPON}\b|"
+                       rf"\bfirst\s+(?:kill|blood|pick)s?\s+(?:\w+\s+){{0,2}}?with\s+(?:the\s+|an?\s+|their\s+)?{WEAPON}\b|"
+                       rf"\b{WEAPON}\s+(?:opening\s+(?:kill|pick)s?|first\s+(?:kill|blood|pick)s?)\b")
+FIRST_DEATH = (r"\bgive(?:s)?\s+up\s+(?:the\s+)?first\s+(?:kill|blood|pick)s?\b|\bgave\s+up\s+(?:the\s+)?first\b|"
+               r"\bdie(?:s)?\s+first\b|\bfirst\s+deaths?\b|\blose(?:s)?\s+(?:the\s+)?opening\s+duels?\b|"
+               r"\bfirst\s+to\s+die\b")
+FIRST_KILL = r"\bfirst\s+(?:kill|blood|pick)s?\b|\bopening\s+(?:kill|duel|pick)s?\b|\bentry\s+kills?\b"
+ROLE_COUNT = re.compile(r"\b(zero|no|one|single|two|double|three|triple|[0-3])[- ](duelist|initiator|controller|smoker|"
+                        r"sentinel)s?\b|\b(duelist|initiator|controller|smoker|sentinel)[- ]?less\b")
+PLAY_WORD = (r"\b(?:play|plays|played|playing|run|runs|ran|running|field|fields|fielded|fielding|pick|picks|picked|"
+             r"lock|locks|locked|comps?|composition|lineup|pairing|duo|bring|brings|brought|use|uses|used|main|mains)\b")
+HAVE_WEAPON = re.compile(rf"\b(?:have|has|had|having|run|runs|running|ran|buy|buys|bought|buying|use|uses|used|using|"
+                         rf"carry|carries|carried|carrying|hold|holds|held|bring|brings|brought|keep|keeps|kept)\s+"
+                         rf"(?:an?\s+|the\s+|their\s+|one\s+)?(?:\w+\s+)?{WEAPON}\b")
+SIDE_WEAPON = re.compile(rf"\b(attack|attacking|defen[cs]e|defensive|defending|t|ct)[- ]side\s+{WEAPON}\b")
+WEAPON_MIX = re.compile(rf"\b(?:two|three|four|five|double|triple|[2-5])\s+{WEAPON}\b")
+OPP_BUY = [r"\bforc(?:e|es|ed|ing)\s+(?:a\s+|an\s+|the\s+)?(?:[\w-]+\s+){0,3}?(save|eco|force(?:[- ]?buy)?)\b",
+           r"\b(save|eco|full[- ]?buy|force(?:[- ]?buy)?)s?\s+from\b",
+           r"\b(?:against|vs\.?|versus|into)\s+(?:an?\s+|the\s+|their\s+|opponent\s+|enemy\s+)?"
+           r"(save|eco|full[- ]?buy|forced buy|force(?:[- ]?buy)?)s?\b"]
+OWN_BUY = [(r"\bfull[- ]?(?:buy(?:s|ing)?|bought)\b", ["full"]),
+           (r"\bforce(?:[- ]?buy)?(?:s|ing)?\b|\bforced\b|\bforce[- ]?bought\b|\bforcing\b", ["semi-eco", "semi-buy"]),
+           (r"\bsav(?:e|es|ed|ing)\b|\becos?\b", ["eco"])]
+PLANT = r"\bplant(?:s|ed|ing)?\b|\bspike\s+down\b"
+WIN_WORD = r"\b(?:win|wins|won|winning|convert(?:s|ed|ing)?|conversions?|captur(?:e|es|ed|ing)|win[- ]?rate)\b"
+TAKE_WORD = (r"\b(?:take|takes|took|taking|secure|secures|secured|securing|claim|claims|claimed|claiming)\s+"
+             r"(?:the\s+|a\s+|an\s+|their\s+|its\s+|both\s+|every\s+|most\s+|all\s+)?(?:[\w-]+\s+){0,2}?"
+             r"(?:pistols?|rounds?|bonus|anti-ecos?|win|wins|maps?|games?|halves|half)\b")
+GAME_WORD = r"\b(?:maps?|games?|series|matches)\b"
+ROUND_WORD = r"\brounds?\b"
+
+
+def _buy(word: str) -> list[str]:
+    word = word.lower()
+    if word.startswith("full"):
+        return ["full"]
+    if word.startswith("forc"):
+        return ["semi-eco", "semi-buy"]
+    return ["eco"]
+
+
+def _weapon(word: str) -> str:
+    w = word.lower()
+    for cand in (w, w[:-1] if w.endswith("s") else None):
+        if cand in vocab.WEAPONS:
+            return cand
+        if cand in W.WEAPON_WORDS:
+            return W.WEAPON_WORDS[cand]
+    return w
+
+
+def _group(m: re.Match) -> str:
+    return next(g for g in m.groups() if g)
+
+
+def X(reason: str, what: str) -> dict:
+    return {"observable": False, "reason": reason, "what": what}
+
+
+class _Text:
+    """A clause in lower case; matched phrases are blanked so later rules do not read them twice."""
+
+    def __init__(self, orig: str, low: str):
+        self.o, self.t = orig, low
+
+    def take(self, pat) -> re.Match | None:
+        m = re.search(pat, self.t)
+        if m:
+            self.t = self.t[:m.start()] + " " * (m.end() - m.start()) + self.t[m.end():]
+        return m
+
+    def has(self, pat) -> re.Match | None:
+        return re.search(pat, self.t)
+
+
+class _Line:
+    """What carries from clause to clause within one line."""
+
+    def __init__(self):
+        self.subject: list[str] = []
+        self.side: str | None = None
+        self.pending: dict | None = None
+        self.prev: list[dict] = []
+        self.out: list[dict] = []
+
+
+# ---------------------------------------------------------------- the grammar
+
+class Grammar:
+    def __init__(self, known_teams=(), known_players=()):
+        self.teams = TeamIndex(list(known_teams) or None)
+        reserved = set(ALIASES) | set(vocab.MAPS) | set(vocab.AGENTS) | set(vocab.WEAPONS) | set(W.ROLE_WORDS)
+        reserved |= {fold(t) for t in known_teams}
+        self.players = PlayerIndex(known_players, reserved)
+
+    # ------------------------------------------------ a whole line
+
+    def line(self, text: str, teams: list[str] | None = None, ctx_map: str | None = None) -> list[dict]:
+        text = re.sub(r"\s+", " ", text).strip()
+        if not text:
+            return []
+        text = AGENT_AND.sub(r"\1 + ", text)  # "Viper and Omen" is one comp, not two clauses
+        teams = list(teams or [])
+        low = text.lower()
+        whats = [what for pat, what in W.NOT_IN_DATA_LINE if re.search(pat, low)]
+        if whats:
+            return [X(NOT_IN_DATA, " and ".join(dict.fromkeys(whats)))]
+        mentions = self.teams.find(text)
+        doc_team = teams[0] if teams else (mentions[0][3][0] if mentions else None)
+        ctx = {"teams": teams or ([doc_team] if doc_team else []), "doc_team": doc_team, "mentions": mentions,
+               "recent": bool(W.RECENT.search(low)), "maps": self._maps(text, mentions),
+               "the_map": ctx_map if THE_MAP.search(low) else None}
+        ctx["line_side"], low = self._opponent_side(text, low, mentions, ctx)
+        st = _Line()
+        pos = 0
+        for sent in SENTENCE.split(text):
+            s0 = text.index(sent, pos)
+            pos = s0 + len(sent)
+            st.side = None
+            who = self.players.opens(sent) or ("a player" if W.PLAYER_PRONOUN.search(sent.lower()) else None)
+            if who:
+                st.out.append(X(PLAYER, f"{who} (one player, not the team)" if who != "a player" else "one player"))
+                continue
+            c0 = s0
+            for m in [*CLAUSE_BREAK.finditer(sent), None]:
+                c1 = s0 + (m.start() if m else len(sent))
+                if c1 > c0:
+                    self._clause(text[c0:c1], low[c0:c1], c0, st, ctx)
+                if m:
+                    c0 = s0 + m.end()
+        out = st.out
+        for r in out:
+            if r.get("observable", True) and not r.get("team"):
+                r.clear()
+                r.update(X(NO_TEAM, "name the team at the start of the line, or in a heading line"))
+        uniq = []
+        for r in out:
+            if r not in uniq:
+                uniq.append(r)
+        return uniq or [X(NOT_READ, "no claim the grammar can read: try a team, a side or round, and a verb such as "
+                                    "win, plant, go B or play")]
+
+    def _maps(self, text: str, mentions) -> list[tuple[int, str]]:
+        ends = {e for _, e, _, _ in mentions}
+        out = []
+        for m in MAP.finditer(text):
+            w, before = m.group(1), text[:m.start()].lower()
+            if re.search(r"\blike\s+$", before):
+                continue  # "just like Pearl": a comparison, not the map of the claim
+            if w.islower() and w in AMBIGUOUS_MAPS and not re.search(r"\b(?:on|in|at|for)\s+$", before) \
+                    and m.start() - 1 not in ends:
+                continue
+            out.append((m.start(), w.lower()))
+        return out
+
+    def _opponent_side(self, text, low, mentions, ctx):
+        """'overwhelming G2's defense': the other team's side is named, so the subject played the other one."""
+        for s, e, written, cands in mentions:
+            m = re.match(r"\s*(attack\w*|offen[cs]\w*|defen[cs]\w*|defend\w*)", low[e:])
+            if not m or not re.search(r"['’]s?$", text[s:e]) or _only_lead(text[:s]):
+                continue
+            if pick(cands, ctx["teams"]) == ctx["doc_team"]:
+                continue
+            a, b = e + m.start(1), e + m.end(1)
+            side = "defense" if m.group(1).startswith(("attack", "offen")) else "attack"
+            return side, low[:a] + " " * (b - a) + low[b:]
+        return None, low
+
+    # ------------------------------------------------ one clause
+
+    def _clause(self, co: str, c: str, at: int, st: _Line, ctx: dict) -> None:
+        if not c.strip(" .!?'\""):
+            return
+        if SKIP_CLAUSE.match(c):
+            return
+        for pat, what in W.NO_DETECTOR:
+            if re.search(pat, c):
+                st.out.append(X(NOT_IN_DATA if what in W.NOT_IN_DATA_CLAUSE else NO_DETECTOR, what))
+                st.pending = None
+                return
+        m = WEAPON_MIX.search(c)
+        if m:
+            st.out.append(X(NO_DETECTOR, f"weapon mix in a buy ({m.group(0)})"))
+            return
+        st.subject = self._subject(co, c, st, ctx)
+        f = self._features(co, c)
+        if f["side"]:
+            st.side = f["side"]
+        side = f["side"] or ctx["line_side"] or (None if f["number"] else st.side)
+        clause_maps = [w for p, w in ctx["maps"] if at <= p < at + len(co)]
+        map_ = (clause_maps or [w for _, w in ctx["maps"]] or [ctx["the_map"]])[0]
+        round_qual = any(f[k] for k in ("round_type", "after", "buy", "opp_buy", "half", "planted"))
+        own_qual = round_qual or f["side"]
+        score = f["score"]
+        measure, inherited = f["measure"], None
+        if measure is None:
+            if score and side:
+                measure = WIN
+            elif score and map_:
+                measure = MAP_WIN
+            elif f["win"]:
+                measure = MAP_WIN if f["game_word"] and not own_qual and not f["round_word"] else WIN
+            elif (f["number"] or f["quant"] or f["strength"] or f["neg"]) and own_qual:
+                measure = WIN
+            elif f["strength"] and map_ and not own_qual and not f["round_word"]:
+                measure = MAP_WIN
+            elif round_qual and st.prev and st.prev[0]["unit"] == "round":
+                measure, inherited = st.prev[0]["measure"], st.prev[0]["claim"]
+            elif f["number"] and not own_qual and st.prev:
+                for r in st.prev:  # "its third of four attempts": the number belongs to the claim before
+                    r["claim"] = f["number"]
+                return
+            else:
+                st.pending = f["quant"] or f["strength"] or f["neg"] or f["number"] or st.pending
+                return
+        if score and not ((measure is WIN and side) or measure is MAP_WIN):
+            score = None
+        claim = f["number"] or score or f["quant"] or f["strength"] or f["neg"] or st.pending or inherited or USUALLY
+        st.pending = None
+        if measure["kind"] in ("site", "plant_time"):
+            side = side or "attack"
+        opps = [pick(cands, ctx["teams"]) for _, _, _, cands in ctx["mentions"]]
+        made = []
+        for team in st.subject or [None]:
+            opp = next((o for o in opps if o not in st.subject), None)
+            made.append(self._reading(team, opp, f, side, map_, measure, claim, ctx["recent"]))
+        st.out.extend(made)
+        st.prev = made
+
+    def _subject(self, co: str, c: str, st: _Line, ctx: dict) -> list[str]:
+        if BOTH.search(c) and len(ctx["teams"]) >= 2:
+            return list(ctx["teams"])
+        found = self.teams.find(co)
+        if found and _only_lead(co[:found[0][0]]):
+            return [pick(found[0][3], ctx["teams"])]
+        return st.subject or ([ctx["doc_team"]] if ctx["doc_team"] else [])
+
+    def _features(self, co: str, c: str) -> dict:
+        T = _Text(co, c)
+        f = dict.fromkeys(("side", "half", "round_type", "after", "buy", "opp_buy", "planted", "measure", "number",
+                           "quant", "strength", "neg", "score", "win", "game_word", "round_word"))
+        for pat, after in AFTER:
+            m = T.take(pat)
+            if m:
+                f.update(round_type="post-pistol", after=after)
+                if m.group(1):
+                    f["half"] = 1 if m.group(1) == "first" else 2
+                break
+        if T.take(r"\bretak(?:e|es|ing)\b"):
+            f.update(side="defense", planted=True)
+        if T.take(r"\bpost[- ]?plants?\b"):
+            f.update(side="attack", planted=True)
+        if f["round_type"] is None:
+            if T.take(r"\banti[- ]?ecos?\b"):
+                f.update(round_type="post-pistol", after="pistol_win")
+            elif T.take(r"\bbonus(?:es)?\b"):
+                f.update(round_type="bonus", after="pistol_and_post_pistol_win")
+            elif T.take(r"\b(?:round\s+(?:three|3)|third\s+round|3rd\s+round)\b"):
+                f["round_type"] = "bonus"
+            elif T.take(r"\b(?:round\s+(?:two|2)|second\s+round|2nd\s+round)\b"):
+                f["round_type"] = "post-pistol"
+            elif T.take(r"\b(?:the\s+)?(?:following|next)\s+(?:\w+\s+)?rounds?\b"):
+                f.update(round_type="post-pistol", after="pistol_win")
+            elif T.take(r"\bovertime\b"):
+                f["round_type"] = "overtime"
+        m = T.take(r"\b(first|second|1st|2nd)(?=[- ]+(?:half|halves|pistol))")
+        if m:
+            f["half"] = 1 if m.group(1) in ("first", "1st") else 2
+        if f["round_type"] is None and T.has(r"\bpistols?\b"):
+            f["round_type"] = "pistol"
+        # measures, most specific first
+        sw = SIDE_WEAPON.search(T.t)
+        if T.take(PLANT_FAST):
+            f["measure"] = {"kind": "plant_time", "window": "fast"}
+        elif T.take(PLANT_LATE):
+            f["measure"] = {"kind": "plant_time", "window": "late"}
+        elif SITE.search(co):
+            f["measure"] = {"kind": "site", "site": _group(SITE.search(co))}
+        elif FK_WEAPON.search(T.t):
+            f["measure"] = {"kind": "fk_weapon", "weapon": _weapon(_group(FK_WEAPON.search(T.t)))}
+        elif T.take(FIRST_DEATH):
+            f["measure"] = {"kind": "first_death"}
+        elif T.take(FIRST_KILL):
+            f["measure"] = {"kind": "first_kill"}
+        elif ROLE_COUNT.search(T.t):
+            m = ROLE_COUNT.search(T.t)
+            role = W.ROLE_WORDS[m.group(2) or m.group(3)]
+            lo, hi = W.ROLE_COUNT[m.group(1)] if m.group(1) else (None, 0)
+            f["measure"] = {"kind": "role_count", "role": role, **({"min": lo} if lo is not None else {}),
+                            **({"max": hi} if hi is not None else {})}
+        elif self._agents(co, T.t):
+            f["measure"] = {"kind": "agents", "all": self._agents(co, T.t)}
+        elif sw:
+            f["side"] = "attack" if sw.group(1).startswith(("att", "t")) and sw.group(1) != "ct" else "defense"
+            f["measure"] = {"kind": "has_weapon", "weapon": _weapon(sw.group(2))}
+        elif HAVE_WEAPON.search(T.t):
+            f["measure"] = {"kind": "has_weapon", "weapon": _weapon(HAVE_WEAPON.search(T.t).group(1))}
+        win = T.has(WIN_WORD) or T.has(TAKE_WORD)
+        if f["measure"] is None:
+            opp = next((m for m in (T.take(p) for p in OPP_BUY) if m), None)
+            own = next(((m, b) for m, b in ((T.take(p), b) for p, b in OWN_BUY) if m), None)
+            if opp:
+                if win:
+                    f["opp_buy"] = _buy(opp.group(1))
+                else:
+                    f["measure"] = {"kind": "opp_buy", "buy": _buy(opp.group(1))}
+            elif own:
+                if win:
+                    f["buy"] = own[1]
+                else:
+                    f["measure"] = {"kind": "buy", "buy": own[1]}
+        if f["measure"] is None and T.take(PLANT):
+            f["measure"] = {"kind": "plant"}
+        for side, pat in W.SIDE_WORDS.items():
+            if f["side"] is None and T.has(rf"\b(?:{pat})\b"):
+                f["side"] = side
+        f["win"] = bool(win)
+        f["game_word"] = bool(T.has(GAME_WORD))
+        f["round_word"] = bool(T.has(ROUND_WORD))
+        # how much
+        for pat, claim, _ in W.claim_words():
+            if pat.search(T.t):
+                key = "strength" if claim["op"].endswith("_league") else "quant"
+                f[key] = f[key] or claim
+        if W.NEGATION.search(T.t):
+            f["neg"] = NEGATED
+        m = W.PERCENT.search(T.t)
+        if m:
+            f["number"] = _about(float(m.group(1)) / 100)
+        else:
+            m = W.X_OF_Y.search(T.t) or W.SLASH.search(T.t)
+            if m and 0 < W.number(m.group(1)) <= W.number(m.group(2)):
+                f["number"] = _about(W.number(m.group(1)) / W.number(m.group(2)))
+        m = W.SCORE.search(T.t)
+        if m and int(m.group(1)) + int(m.group(2)) > 0:
+            f["score"] = _about(int(m.group(1)) / (int(m.group(1)) + int(m.group(2))))
+        return f
+
+    def _agents(self, co: str, t: str) -> list[str]:
+        if not re.search(PLAY_WORD, t):
+            return []
+        out = []
+        for m in AGENT.finditer(t):
+            if not co[m.start():m.start() + 1].isupper() or t[max(0, m.start() - 3):m.start()] == "on ":
+                continue  # lower case is an ordinary word; "Asuna on Neon" names a player's agent
+            if m.group(1) not in out:
+                out.append(m.group(1))
+        return out
+
+    @staticmethod
+    def _reading(team, opp, f, side, map_, measure, claim, recent) -> dict:
+        unit = "map" if measure["kind"] in vocab.MAP_MEASURES else "round"
+        r = {"observable": True, "team": team, "opponent": opp, "side": None, "map": map_, "half": None,
+             "round_type": None, "after": None, "buy": None, "opp_buy": None, "planted": None,
+             "recent": True if recent else None, "unit": unit, "measure": dict(measure), "claim": dict(claim)}
+        if unit == "round":
+            r.update(side=side, half=f["half"], round_type=f["round_type"], after=f["after"], buy=f["buy"],
+                     opp_buy=f["opp_buy"],
+                     planted=True if f["planted"] or measure["kind"] in ("site", "plant_time") else None)
+        return r
+
+    # ------------------------------------------------ a document
+
+    def heading(self, line: str):
+        """(teams, map) when a line only names a team and/or a map ('Cloud9', '## Bind', 'Cloud9 vs G2 - Haven')."""
+        s = line.strip().lstrip("#").strip().rstrip(":").strip()
+        if not s or len(s.split()) > 6:
+            return None
+        found = self.teams.find(s)
+        maps = [w.lower() for w in MAP.findall(s)]
+        rest = fold(s)
+        for st, e, _, _ in sorted(found, reverse=True):
+            rest = rest[:st] + " " + rest[e:]
+        rest = MAP.sub(" ", rest)
+        rest = re.sub(r"\b(?:vs|versus|v|map|maps|on|the|scouting|notes|report|and|game|series)\b|[-–—|/&.:#()]", " ",
+                      rest)
+        if re.search(r"\w", rest) or not (found or maps):
+            return None
+        return [c[0] for _, _, _, c in found], (maps[0] if maps else None)
+
+
+def _only_lead(prefix: str) -> bool:
+    return all(w in LEAD for w in re.findall(r"[a-z']+", fold(prefix)))
+
+
+def _about(v: float) -> dict:
+    return {"op": "about", "value": round(v, 4)}
+
+
+@lru_cache(maxsize=4)
+def grammar(known_teams: tuple = (), known_players: tuple = ()) -> Grammar:
+    return Grammar(known_teams, known_players)
+
+
+def parse_line(text: str, teams=None, map=None, known_teams=None, known_players=None) -> list[dict]:  # noqa: A002
+    """Readings for one line. `teams` are the teams the document is about (first = the subject by default)."""
+    return grammar(tuple(known_teams or ()), tuple(known_players or ())).line(text, teams, map)
+
+
+BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
+
+
+def parse_doc(text: str, known_teams=None, known_players=None) -> list[dict]:
+    """[{"line", "readings"}] for every claim line. A heading line naming a team or map sets who and where the
+    following lines are about; with no team heading, the first team the document names is the subject."""
+    g = grammar(tuple(known_teams or ()), tuple(known_players or ()))
+    lines = [BULLET.sub("", ln).strip() for ln in text.splitlines()]
+    lines = [ln for ln in lines if ln]
+    heads = [g.heading(ln) for ln in lines]
+    first = next((t for h in heads if h for t in h[0]), None)
+    if first is None:
+        first = next((m[3][0] for ln in lines for m in g.teams.find(ln)), None)
+    doc_teams, section_map, out = ([first] if first else []), None, []
+    for ln, h in zip(lines, heads):
+        if h is not None:
+            if h[0]:
+                doc_teams, section_map = h[0], h[1]
+            elif h[1]:
+                section_map = h[1]
+            continue
+        out.append({"line": ln, "readings": g.line(ln, doc_teams, section_map)})
+    return out
