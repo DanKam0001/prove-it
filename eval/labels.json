@@ -1,0 +1,1833 @@
+{
+ "made_by": "eval/label_by_count.py",
+ "rules_sha256": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
+ "hunches_sha256": "4d2fff1817265f7a69b672d6f01f04a40d71f36b29e2878ad40aa6956fcc3dc2",
+ "team_rounds_counted": 80556,
+ "team_maps_counted": 3938,
+ "games_counted": 1969,
+ "stamps": {
+  "SUPPORTED": 11,
+  "CAN'T OBSERVE": 29,
+  "CONTRADICTED": 24,
+  "TOO FEW ROUNDS": 37,
+  "TRUE BUT NOT A TELL": 3
+ },
+ "labels": {
+  "p01": [
+   {
+    "x": 22,
+    "n": 38,
+    "rate": 0.5789,
+    "lo": 0.4463,
+    "hi": 0.7011,
+    "base_x": 114,
+    "base_n": 228,
+    "base": 0.5,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 22,
+     "n": 38,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "p02": [
+   {
+    "x": 435,
+    "n": 774,
+    "rate": 0.562,
+    "lo": 0.5325,
+    "hi": 0.5911,
+    "base_x": 3448,
+    "base_n": 6775,
+    "base": 0.5089,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 179,
+     "n": 322,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "p03": [
+   {
+    "x": 11,
+    "n": 12,
+    "rate": 0.9167,
+    "lo": 0.6988,
+    "hi": 0.9812,
+    "base_x": 26,
+    "base_n": 52,
+    "base": 0.5,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 6,
+     "n": 6,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "p04": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p05": [
+   {
+    "x": 12,
+    "n": 46,
+    "rate": 0.2609,
+    "lo": 0.1698,
+    "hi": 0.3785,
+    "base_x": 585,
+    "base_n": 1235,
+    "base": 0.4737,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-17",
+     "x": 12,
+     "n": 46,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   },
+   {
+    "x": 4,
+    "n": 10,
+    "rate": 0.4,
+    "lo": 0.1942,
+    "hi": 0.6484,
+    "base_x": 114,
+    "base_n": 228,
+    "base": 0.5,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-17",
+     "x": 4,
+     "n": 10,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "p06": [
+   {
+    "x": 3,
+    "n": 3,
+    "rate": 1.0,
+    "lo": null,
+    "hi": null,
+    "base_x": 9,
+    "base_n": 18,
+    "base": 0.5,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 3,
+     "n": 3,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p07": [
+   {
+    "x": 19,
+    "n": 23,
+    "rate": 0.8261,
+    "lo": 0.6641,
+    "hi": 0.9194,
+    "base_x": 35,
+    "base_n": 60,
+    "base": 0.5833,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 19,
+     "n": 23,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "p08": [
+   {
+    "x": 115,
+    "n": 215,
+    "rate": 0.5349,
+    "lo": 0.4788,
+    "hi": 0.5901,
+    "base_x": 1235,
+    "base_n": 2470,
+    "base": 0.5,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-19",
+     "x": 115,
+     "n": 215,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p09": [
+   {
+    "x": 5,
+    "n": 8,
+    "rate": 0.625,
+    "lo": 0.348,
+    "hi": 0.8388,
+    "base_x": 25,
+    "base_n": 50,
+    "base": 0.5,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 5,
+     "n": 8,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p10": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p11": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p12": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p13": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p14": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p15": [
+   {
+    "x": 80,
+    "n": 144,
+    "rate": 0.5556,
+    "lo": 0.487,
+    "hi": 0.622,
+    "base_x": 642,
+    "base_n": 1284,
+    "base": 0.5,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 35,
+     "n": 62,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p16": [
+   {
+    "x": 4,
+    "n": 10,
+    "rate": 0.4,
+    "lo": 0.1942,
+    "hi": 0.6484,
+    "base_x": 32,
+    "base_n": 57,
+    "base": 0.5614,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 4,
+     "n": 10,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p17": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p18": [
+   {
+    "x": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": null,
+    "hi": null,
+    "base_x": 8,
+    "base_n": 68,
+    "base": 0.1176,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 2,
+     "n": 2,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p19": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p20": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p21": [
+   {
+    "x": 68,
+    "n": 136,
+    "rate": 0.5,
+    "lo": 0.4302,
+    "hi": 0.5698,
+    "base_x": 268,
+    "base_n": 809,
+    "base": 0.3313,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 68,
+     "n": 136,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p22": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p23": [
+   {
+    "x": 435,
+    "n": 774,
+    "rate": 0.562,
+    "lo": 0.5325,
+    "hi": 0.5911,
+    "base_x": 3448,
+    "base_n": 6775,
+    "base": 0.5089,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 179,
+     "n": 322,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p24": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "about a player"
+   }
+  ],
+  "p25": [
+   {
+    "x": 104,
+    "n": 212,
+    "rate": 0.4906,
+    "lo": 0.4346,
+    "hi": 0.5468,
+    "base_x": 585,
+    "base_n": 1235,
+    "base": 0.4737,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 104,
+     "n": 212,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p26": [
+   {
+    "x": 94,
+    "n": 165,
+    "rate": 0.5697,
+    "lo": 0.5057,
+    "hi": 0.6315,
+    "base_x": 585,
+    "base_n": 1235,
+    "base": 0.4737,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 94,
+     "n": 165,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p27": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "about a player"
+   }
+  ],
+  "p28": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p29": [
+   {
+    "x": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "lo": null,
+    "hi": null,
+    "base_x": 11,
+    "base_n": 22,
+    "base": 0.5,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 2,
+     "n": 3,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p30": [
+   {
+    "x": 250,
+    "n": 475,
+    "rate": 0.5263,
+    "lo": 0.4886,
+    "hi": 0.5637,
+    "base_x": 2798,
+    "base_n": 5540,
+    "base": 0.5051,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 116,
+     "n": 221,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p31": [
+   {
+    "x": 48,
+    "n": 90,
+    "rate": 0.5333,
+    "lo": 0.4471,
+    "hi": 0.6176,
+    "base_x": 528,
+    "base_n": 1056,
+    "base": 0.5,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 22,
+     "n": 42,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p32": [
+   {
+    "x": 0,
+    "n": 2,
+    "rate": 0.0,
+    "lo": null,
+    "hi": null,
+    "base_x": 2,
+    "base_n": 16,
+    "base": 0.125,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 0,
+     "n": 2,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p33": [
+   {
+    "x": 250,
+    "n": 475,
+    "rate": 0.5263,
+    "lo": 0.4886,
+    "hi": 0.5637,
+    "base_x": 2798,
+    "base_n": 5540,
+    "base": 0.5051,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 116,
+     "n": 221,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p34": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p35": [
+   {
+    "x": 17,
+    "n": 45,
+    "rate": 0.3778,
+    "lo": 0.269,
+    "hi": 0.5004,
+    "base_x": 135,
+    "base_n": 528,
+    "base": 0.2557,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 16,
+     "n": 21,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   },
+   {
+    "x": 33,
+    "n": 73,
+    "rate": 0.4521,
+    "lo": 0.3597,
+    "hi": 0.5479,
+    "base_x": 192,
+    "base_n": 642,
+    "base": 0.2991,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 19,
+     "n": 33,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p36": [
+   {
+    "x": 40,
+    "n": 76,
+    "rate": 0.5263,
+    "lo": 0.4328,
+    "hi": 0.618,
+    "base_x": 225,
+    "base_n": 475,
+    "base": 0.4737,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 27,
+     "n": 54,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p37": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p38": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p40": [
+   {
+    "x": 270,
+    "n": 497,
+    "rate": 0.5433,
+    "lo": 0.5064,
+    "hi": 0.5797,
+    "base_x": 2742,
+    "base_n": 5540,
+    "base": 0.4949,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 172,
+     "n": 289,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p41": [
+   {
+    "x": 3,
+    "n": 8,
+    "rate": 0.375,
+    "lo": 0.1612,
+    "hi": 0.652,
+    "base_x": 27,
+    "base_n": 63,
+    "base": 0.4286,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 3,
+     "n": 6,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   },
+   {
+    "x": 3,
+    "n": 3,
+    "rate": 1.0,
+    "lo": null,
+    "hi": null,
+    "base_x": 24,
+    "base_n": 27,
+    "base": 0.8889,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 3,
+     "n": 3,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p42": [
+   {
+    "x": 38,
+    "n": 43,
+    "rate": 0.8837,
+    "lo": 0.7798,
+    "hi": 0.9422,
+    "base_x": 274,
+    "base_n": 320,
+    "base": 0.8562,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 15,
+     "n": 18,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p43": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   },
+   {
+    "x": 5,
+    "n": 8,
+    "rate": 0.625,
+    "lo": 0.348,
+    "hi": 0.8388,
+    "base_x": 20,
+    "base_n": 40,
+    "base": 0.5,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-26",
+     "x": 4,
+     "n": 5,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p44": [
+   {
+    "x": 52,
+    "n": 98,
+    "rate": 0.5306,
+    "lo": 0.448,
+    "hi": 0.6116,
+    "base_x": 528,
+    "base_n": 1056,
+    "base": 0.5,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 29,
+     "n": 54,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   },
+   {
+    "x": 44,
+    "n": 52,
+    "rate": 0.8462,
+    "lo": 0.747,
+    "hi": 0.9111,
+    "base_x": 453,
+    "base_n": 527,
+    "base": 0.8596,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 25,
+     "n": 29,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "TRUE BUT NOT A TELL"
+   }
+  ],
+  "p45": [
+   {
+    "x": 50,
+    "n": 84,
+    "rate": 0.5952,
+    "lo": 0.5055,
+    "hi": 0.679,
+    "base_x": 257,
+    "base_n": 409,
+    "base": 0.6284,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 38,
+     "n": 61,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p46": [
+   {
+    "x": 4,
+    "n": 10,
+    "rate": 0.4,
+    "lo": 0.1942,
+    "hi": 0.6484,
+    "base_x": 34,
+    "base_n": 72,
+    "base": 0.4722,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-26",
+     "x": 0,
+     "n": 0,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   },
+   {
+    "x": 31,
+    "n": 59,
+    "rate": 0.5254,
+    "lo": 0.4197,
+    "hi": 0.6289,
+    "base_x": 192,
+    "base_n": 350,
+    "base": 0.5486,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-20",
+     "x": 0,
+     "n": 0,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p47": [
+   {
+    "x": 300,
+    "n": 577,
+    "rate": 0.5199,
+    "lo": 0.4857,
+    "hi": 0.554,
+    "base_x": 3448,
+    "base_n": 6775,
+    "base": 0.5089,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-20",
+     "x": 67,
+     "n": 158,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p48": [
+   {
+    "x": 26,
+    "n": 50,
+    "rate": 0.52,
+    "lo": 0.4058,
+    "hi": 0.6322,
+    "base_x": 503,
+    "base_n": 1028,
+    "base": 0.4893,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-26",
+     "x": 9,
+     "n": 25,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p49": [
+   {
+    "x": 175,
+    "n": 390,
+    "rate": 0.4487,
+    "lo": 0.4078,
+    "hi": 0.4904,
+    "base_x": 2742,
+    "base_n": 5540,
+    "base": 0.4949,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-26",
+     "x": 56,
+     "n": 133,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p50": [
+   {
+    "x": 2,
+    "n": 2,
+    "rate": 1.0,
+    "lo": null,
+    "hi": null,
+    "base_x": 20,
+    "base_n": 40,
+    "base": 0.5,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 2,
+     "n": 2,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   },
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p51": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p52": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p53": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p54": [
+   {
+    "x": 89,
+    "n": 158,
+    "rate": 0.5633,
+    "lo": 0.4979,
+    "hi": 0.6266,
+    "base_x": 970,
+    "base_n": 1940,
+    "base": 0.5,
+    "leagues": [
+     "GC Championship",
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-03-08",
+     "x": 33,
+     "n": 54,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p55": [
+   {
+    "x": 136,
+    "n": 216,
+    "rate": 0.6296,
+    "lo": 0.5743,
+    "hi": 0.6818,
+    "base_x": 670,
+    "base_n": 1340,
+    "base": 0.5,
+    "leagues": [
+     "GC BR",
+     "GC Championship"
+    ],
+    "recent": {
+     "since": "2026-04-10",
+     "x": 32,
+     "n": 54,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "SUPPORTED"
+   },
+   {
+    "x": 89,
+    "n": 158,
+    "rate": 0.5633,
+    "lo": 0.4979,
+    "hi": 0.6266,
+    "base_x": 970,
+    "base_n": 1940,
+    "base": 0.5,
+    "leagues": [
+     "GC Championship",
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-03-08",
+     "x": 33,
+     "n": 54,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p56": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p57": [
+   {
+    "x": 41,
+    "n": 94,
+    "rate": 0.4362,
+    "lo": 0.355,
+    "hi": 0.5209,
+    "base_x": 80,
+    "base_n": 176,
+    "base": 0.4545,
+    "leagues": [
+     "GC Championship"
+    ],
+    "recent": {
+     "since": "2026-04-10",
+     "x": 0,
+     "n": 0,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "CONTRADICTED"
+   },
+   {
+    "x": 3,
+    "n": 8,
+    "rate": 0.375,
+    "lo": 0.1612,
+    "hi": 0.652,
+    "base_x": 7,
+    "base_n": 17,
+    "base": 0.4118,
+    "leagues": [
+     "GC Championship"
+    ],
+    "recent": {
+     "since": "2026-04-10",
+     "x": 0,
+     "n": 0,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   },
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p58": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "p59": [
+   {
+    "x": 15,
+    "n": 21,
+    "rate": 0.7143,
+    "lo": 0.5353,
+    "hi": 0.8444,
+    "base_x": 72,
+    "base_n": 144,
+    "base": 0.5,
+    "leagues": [
+     "GC BR",
+     "GC Championship"
+    ],
+    "recent": {
+     "since": "2026-04-10",
+     "x": 2,
+     "n": 4,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "p60": [
+   {
+    "x": 89,
+    "n": 158,
+    "rate": 0.5633,
+    "lo": 0.4979,
+    "hi": 0.6266,
+    "base_x": 970,
+    "base_n": 1940,
+    "base": 0.5,
+    "leagues": [
+     "GC Championship",
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-03-08",
+     "x": 33,
+     "n": 54,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p61": [
+   {
+    "x": 64,
+    "n": 103,
+    "rate": 0.6214,
+    "lo": 0.5406,
+    "hi": 0.6959,
+    "base_x": 527,
+    "base_n": 1054,
+    "base": 0.5,
+    "leagues": [
+     "GC Championship",
+     "GC LATAM"
+    ],
+    "recent": {
+     "since": "2026-04-14",
+     "x": 10,
+     "n": 19,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "SUPPORTED"
+   },
+   {
+    "x": 59,
+    "n": 103,
+    "rate": 0.5728,
+    "lo": 0.4918,
+    "hi": 0.6501,
+    "base_x": 398,
+    "base_n": 885,
+    "base": 0.4497,
+    "leagues": [
+     "GC Championship",
+     "GC LATAM"
+    ],
+    "recent": {
+     "since": "2026-04-14",
+     "x": 9,
+     "n": 20,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "p62": [
+   {
+    "x": 129,
+    "n": 206,
+    "rate": 0.6262,
+    "lo": 0.5695,
+    "hi": 0.6797,
+    "base_x": 1054,
+    "base_n": 2108,
+    "base": 0.5,
+    "leagues": [
+     "GC Championship",
+     "GC LATAM"
+    ],
+    "recent": {
+     "since": "2026-04-14",
+     "x": 26,
+     "n": 38,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "SUPPORTED"
+   },
+   {
+    "x": 59,
+    "n": 103,
+    "rate": 0.5728,
+    "lo": 0.4918,
+    "hi": 0.6501,
+    "base_x": 398,
+    "base_n": 885,
+    "base": 0.4497,
+    "leagues": [
+     "GC Championship",
+     "GC LATAM"
+    ],
+    "recent": {
+     "since": "2026-04-14",
+     "x": 9,
+     "n": 20,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p63": [
+   {
+    "x": 11,
+    "n": 48,
+    "rate": 0.2292,
+    "lo": 0.1455,
+    "hi": 0.3418,
+    "base_x": 102,
+    "base_n": 486,
+    "base": 0.2099,
+    "leagues": [
+     "GC Championship",
+     "GC EMEA"
+    ],
+    "recent": {
+     "since": "2026-02-13",
+     "x": 7,
+     "n": 25,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   },
+   {
+    "x": 30,
+    "n": 48,
+    "rate": 0.625,
+    "lo": 0.5063,
+    "hi": 0.7304,
+    "base_x": 261,
+    "base_n": 486,
+    "base": 0.537,
+    "leagues": [
+     "GC Championship",
+     "GC EMEA"
+    ],
+    "recent": {
+     "since": "2026-02-13",
+     "x": 15,
+     "n": 25,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TRUE BUT NOT A TELL"
+   }
+  ],
+  "p64": [
+   {
+    "x": 216,
+    "n": 997,
+    "rate": 0.2166,
+    "lo": 0.196,
+    "hi": 0.2389,
+    "base_x": 2029,
+    "base_n": 10482,
+    "base": 0.1936,
+    "leagues": [
+     "GC Championship",
+     "GC LATAM"
+    ],
+    "recent": {
+     "since": "2026-04-14",
+     "x": 61,
+     "n": 194,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p65": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "p66": [
+   {
+    "x": 121,
+    "n": 221,
+    "rate": 0.5475,
+    "lo": 0.4922,
+    "hi": 0.6017,
+    "base_x": 4650,
+    "base_n": 9017,
+    "base": 0.5157,
+    "leagues": [
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-06-05",
+     "x": 121,
+     "n": 221,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "p67": [
+   {
+    "x": 13,
+    "n": 24,
+    "rate": 0.5417,
+    "lo": 0.3788,
+    "hi": 0.6961,
+    "base_x": 428,
+    "base_n": 862,
+    "base": 0.4965,
+    "leagues": [
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-06-05",
+     "x": 13,
+     "n": 24,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "p68": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "c01": [
+   {
+    "x": 8,
+    "n": 20,
+    "rate": 0.4,
+    "lo": 0.2424,
+    "hi": 0.5814,
+    "base_x": 93,
+    "base_n": 237,
+    "base": 0.3924,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 2,
+     "n": 9,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c02": [
+   {
+    "x": 10,
+    "n": 42,
+    "rate": 0.2381,
+    "lo": 0.148,
+    "hi": 0.3599,
+    "base_x": 71,
+    "base_n": 527,
+    "base": 0.1347,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 8,
+     "n": 20,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c03": [
+   {
+    "x": 96,
+    "n": 486,
+    "rate": 0.1975,
+    "lo": 0.1695,
+    "hi": 0.2289,
+    "base_x": 1259,
+    "base_n": 5540,
+    "base": 0.2273,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 46,
+     "n": 221,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c04": [
+   {
+    "x": 471,
+    "n": 961,
+    "rate": 0.4901,
+    "lo": 0.4637,
+    "hi": 0.5166,
+    "base_x": 5537,
+    "base_n": 11080,
+    "base": 0.4997,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 217,
+     "n": 442,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c05": [
+   {
+    "x": 121,
+    "n": 345,
+    "rate": 0.3507,
+    "lo": 0.3098,
+    "hi": 0.394,
+    "base_x": 1200,
+    "base_n": 3818,
+    "base": 0.3143,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 55,
+     "n": 157,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c06": [
+   {
+    "x": 248,
+    "n": 364,
+    "rate": 0.6813,
+    "lo": 0.6399,
+    "hi": 0.72,
+    "base_x": 2618,
+    "base_n": 3818,
+    "base": 0.6857,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 116,
+     "n": 171,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c07": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "c08": [
+   {
+    "x": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": null,
+    "hi": null,
+    "base_x": 48,
+    "base_n": 48,
+    "base": 1.0,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 2,
+     "n": 2,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c09": [
+   {
+    "x": 54,
+    "n": 364,
+    "rate": 0.1484,
+    "lo": 0.1203,
+    "hi": 0.1816,
+    "base_x": 536,
+    "base_n": 3818,
+    "base": 0.1404,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 23,
+     "n": 171,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c10": [
+   {
+    "x": 10,
+    "n": 21,
+    "rate": 0.4762,
+    "lo": 0.3102,
+    "hi": 0.6477,
+    "base_x": 427,
+    "base_n": 878,
+    "base": 0.4863,
+    "leagues": [
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-06-05",
+     "x": 10,
+     "n": 21,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c11": [
+   {
+    "x": 16,
+    "n": 28,
+    "rate": 0.5714,
+    "lo": 0.4181,
+    "hi": 0.7122,
+    "base_x": 598,
+    "base_n": 1322,
+    "base": 0.4523,
+    "leagues": [
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-06-05",
+     "x": 16,
+     "n": 28,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c12": [
+   {
+    "x": 21,
+    "n": 21,
+    "rate": 1.0,
+    "lo": 0.8859,
+    "hi": 1.0,
+    "base_x": 724,
+    "base_n": 874,
+    "base": 0.8284,
+    "leagues": [
+     "GC NA"
+    ],
+    "recent": {
+     "since": "2026-06-05",
+     "x": 21,
+     "n": 21,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "SUPPORTED"
+   }
+  ],
+  "c13": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "in the data, no detector yet"
+   }
+  ],
+  "c14": [
+   {
+    "x": 16,
+    "n": 416,
+    "rate": 0.0385,
+    "lo": 0.0257,
+    "hi": 0.0572,
+    "base_x": 329,
+    "base_n": 3678,
+    "base": 0.0895,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 8,
+     "n": 189,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c15": [
+   {
+    "x": 29,
+    "n": 72,
+    "rate": 0.4028,
+    "lo": 0.3129,
+    "hi": 0.4997,
+    "base_x": 247,
+    "base_n": 547,
+    "base": 0.4516,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 12,
+     "n": 31,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c16": [
+   {
+    "x": 39,
+    "n": 46,
+    "rate": 0.8478,
+    "lo": 0.7417,
+    "hi": 0.9153,
+    "base_x": 456,
+    "base_n": 527,
+    "base": 0.8653,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 23,
+     "n": 25,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c17": [
+   {
+    "x": 9,
+    "n": 15,
+    "rate": 0.6,
+    "lo": 0.3926,
+    "hi": 0.7768,
+    "base_x": 22,
+    "base_n": 114,
+    "base": 0.193,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 9,
+     "n": 15,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c18": [
+   {
+    "x": 15,
+    "n": 28,
+    "rate": 0.5357,
+    "lo": 0.3845,
+    "hi": 0.6806,
+    "base_x": 67,
+    "base_n": 143,
+    "base": 0.4685,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 15,
+     "n": 28,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c19": [
+   {
+    "x": 279,
+    "n": 593,
+    "rate": 0.4705,
+    "lo": 0.437,
+    "hi": 0.5043,
+    "base_x": 3094,
+    "base_n": 6775,
+    "base": 0.4567,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-20",
+     "x": 67,
+     "n": 139,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
+   }
+  ],
+  "c20": [
+   {
+    "x": 39,
+    "n": 42,
+    "rate": 0.9286,
+    "lo": 0.8342,
+    "hi": 0.9711,
+    "base_x": 453,
+    "base_n": 527,
+    "base": 0.8596,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-26",
+     "x": 23,
+     "n": 25,
+     "stamp": "SUPPORTED"
+    },
+    "stamp": "TRUE BUT NOT A TELL"
+   }
+  ],
+  "c21": [
+   {
+    "x": 4,
+    "n": 17,
+    "rate": 0.2353,
+    "lo": 0.1103,
+    "hi": 0.433,
+    "base_x": 412,
+    "base_n": 824,
+    "base": 0.5,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c22": [
+   {
+    "stamp": "CAN'T OBSERVE",
+    "reason": "not in the data"
+   }
+  ],
+  "c23": [
+   {
+    "x": 145,
+    "n": 541,
+    "rate": 0.268,
+    "lo": 0.2379,
+    "hi": 0.3004,
+    "base_x": 1546,
+    "base_n": 4627,
+    "base": 0.3341,
+    "leagues": [
+     "Masters 2025",
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-02",
+     "x": 60,
+     "n": 235,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ],
+  "c24": [
+   {
+    "x": 44,
+    "n": 90,
+    "rate": 0.4889,
+    "lo": 0.4038,
+    "hi": 0.5746,
+    "base_x": 528,
+    "base_n": 1056,
+    "base": 0.5,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-05-25",
+     "x": 14,
+     "n": 34,
+     "stamp": "CONTRADICTED"
+    },
+    "stamp": "CONTRADICTED"
+   }
+  ]
+ }
+}
