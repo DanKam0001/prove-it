@@ -23,6 +23,9 @@ A claim is always about one team; a player named in a claim is not checked (CAN'
   later) belong to no half and are never pistol, post-pistol or bonus rounds.
 - "After a pistol win" means the post-pistol round of a half whose pistol the team won. "After a pistol loss" is the
   same for a half whose pistol it lost.
+- "After a round win" ("after a round loss") means any round, pistols aside, whose previous round in the same half
+  the team won (lost). "After an eco" means any round whose previous round in the same half was the team's own eco.
+  Pistols and overtime rounds have no previous round of their half, so these never count them.
 
 ## 2. Buy types
 
@@ -44,11 +47,20 @@ Pistol rounds are always buy type `pistol`. Behaviour words map onto buy types:
 - **anti-eco round**: the post-pistol round of a half whose pistol the team won.
 - **bonus round**: the bonus window of a half in which the team won both the pistol and the post-pistol round;
   "converting the bonus" means winning it.
+- **thrifty**: a round the team won on `eco` or `semi-eco` while the opponent was on `full`. A thrifty claim is a win
+  claim over those rounds only.
 
 ## 2b. Round clock
 
 Times are seconds after the buy phase ends (`round-ended-freezetime`), so 0 is when the barriers drop.
 A **fast** plant comes before `fast_plant_max_s`; a **late** plant comes at `late_plant_min_s` or after.
+
+An ability used in the buy phase has a negative time. An ability used **early** ("early", "right away", "out of
+spawn") comes before `early_cast_s`, buy phase included; "in the first N seconds" means before N; "in the buy phase"
+means before 0. On a round with a plant, "post-plant" and "on retakes" mean at or after the plant time.
+
+A cast belongs to the round whose buy phase began last before it. A cast after that round was won, or before the map's
+first round, belongs to no round and is not counted.
 
 ## 3. Sites
 
@@ -75,6 +87,14 @@ Each claim picks the team's rounds (or maps) that fit its conditions, then count
 | the opponent's buy | the team's rounds | the opponent's buy type is the one named |
 | playing agents | the team's maps | every named agent is in the team's five |
 | a role count | the team's maps | the team's five has that many agents of the role (`proveit/agents.py`) |
+| an agent having a weapon | the team's rounds with that agent | that agent carried it when the buy phase ended |
+| using an ability | the team's rounds in games with cast data (with the named agent, if one is named) | a player on the team used one of the abilities, in the time window if one is named (section 2b) |
+
+An ability word means every ability of that kind (`proveit/abilities.py`: smoke, flash, molly, wall, trap, drone, dog,
+stun, heal, recon, teleport, dash), or only the named agent's. An agent's ultimate can be counted only when the cast
+data records it: six never appear (`NOT_RECORDED`), so "ultimates" with no agent named is CAN'T OBSERVE (a team's
+ultimate count would miss them). The data has where the caster stood, not where the ability landed, so a claim about
+where utility went ("smokes A", "mollies the spike") is CAN'T OBSERVE.
 
 A team is every GRID team id carrying that team's name. The round's date is its game's start time (UTC).
 
@@ -120,8 +140,15 @@ rate `b` is the same query over every team in the leagues the team's rounds come
    about recent play ("lately", "recently") is checked on that window only and is never STALE.
 8. **CAN'T OBSERVE**: the claim names something GRID does not record (`not in the data`: fakes, intent, plans, comms,
    calls, mentality, map bans and picks) or something it records that has no detector yet (`in the data, no detector
-   yet`: lurks, rotations, setups, utility use, map pool share, weapon mixes, protecting a lead). It never gets a rate.
+   yet`: lurks, rotations, setups, utility in general with no ability or agent named, a team's ultimates, map pool
+   share, weapon mixes, protecting a lead). It never gets a rate.
    A claim about one named player gets `about a player`: Prove It checks teams, sides, agents and roles only.
+
+Every card also carries one **prepare** line, filled in from that card's own numbers by a fixed template per stamp (no
+model writes it): SUPPORTED says prepare for it, with the interval; CONTRADICTED says prepare instead for the rate the
+rounds show; TRUE BUT NOT A TELL gives the league rate it sits beside; STALE gives the recent window; TOO FEW ROUNDS
+says what is missing (rounds, or an interval that still contains the claimed rate); CAN'T OBSERVE says to prepare from
+VOD and why.
 
 ## 5b. Reading a line
 
@@ -165,6 +192,7 @@ bonus_in_half = 3
 [time]
 fast_plant_max_s = 30
 late_plant_min_s = 70
+early_cast_s = 20
 ```
 
 `always` is 0.85 rather than 1.0 and `never` 0.1 rather than 0: with a 90% interval, a perfect 20 of 20 has a lower bound

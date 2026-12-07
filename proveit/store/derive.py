@@ -26,7 +26,7 @@ CREATE TABLE team_rounds (
     series_id TEXT, game_id TEXT, event TEXT, league TEXT, played_on TEXT, map TEXT,
     round_num INTEGER, grid_round INTEGER, half INTEGER, round_type TEXT,
     team TEXT, team_id TEXT, opponent TEXT, opponent_id TEXT, side TEXT, won INTEGER,
-    pistol_won INTEGER, post_pistol_won INTEGER,
+    pistol_won INTEGER, post_pistol_won INTEGER, prev_won INTEGER, prev_buy TEXT,
     buy TEXT, opp_buy TEXT, loadout INTEGER, opp_loadout INTEGER,
     planted INTEGER, site TEXT, plant_s REAL, plant_time TEXT, win_type TEXT,
     first_kill INTEGER, first_death INTEGER, first_kill_weapon TEXT,
@@ -98,6 +98,7 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
         # rules.md section 1: rounds numbered in play order; GRID's own number is kept as grid_round
         played += [(*r[:6], i, r[6], *r[7:]) for i, r in enumerate(rs, 1)]
     winners = {(r[1], r[6]): r[12] for r in played}
+    loadouts = {(r[1], r[6]): {r[8]: r[10], r[9]: r[11]} for r in played}
     out, skipped = [], 0
     sites = {}
     for (sid, gid, event, league, day, mp, rn, grid_rn, atk, dfn, atk_lo, def_lo, winner, win_type, planted, px, py,
@@ -116,11 +117,17 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
         for tid, opp, side, lo, opp_lo in ((atk, dfn, "attack", atk_lo, def_lo), (dfn, atk, "defense", def_lo, atk_lo)):
             pw = winners.get((gid, start)) if start else None
             ppw = winners.get((gid, start + 1)) if start else None
+            # rules.md section 2: the previous round of the same half (none on a pistol or in overtime)
+            prev_w = winners.get((gid, rn - 1)) if pos and pos > 1 else None
+            prev_lo = loadouts.get((gid, rn - 1), {}).get(tid) if prev_w else None
+            prev_buy = (None if prev_w is None else "pistol" if rules.round_type(rn - 1) == "pistol"
+                        else rules.buy_type(prev_lo))
             sq = squad.get((gid, grid_rn, tid), {"agents": [], "weapons": set()})  # round_players keeps GRID's number
             out.append((
                 sid, gid, event, league, day, mp, rn, grid_rn, half, rtype,
                 names.get(tid, tid), tid, names.get(opp, opp), opp, side, int(winner == tid),
                 None if pw is None else int(pw == tid), None if ppw is None else int(ppw == tid),
+                None if prev_w is None else int(prev_w == tid), prev_buy,
                 "pistol" if rtype == "pistol" else rules.buy_type(lo),
                 "pistol" if rtype == "pistol" else rules.buy_type(opp_lo), lo, opp_lo,
                 int(bool(planted)), site, ps if planted else None, plant_time(rules, ps) if planted else None,
@@ -131,7 +138,7 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
     con.execute("DROP TABLE IF EXISTS team_maps")
     con.execute(TEAM_ROUNDS)
     con.execute(TEAM_MAPS)
-    con.executemany(f"INSERT INTO team_rounds VALUES ({','.join('?' * 36)})", out)
+    con.executemany(f"INSERT INTO team_rounds VALUES ({','.join('?' * 38)})", out)
     con.executemany("UPDATE rounds SET plant_site=? WHERE game_id=? AND round_num=?",
                     [(s, g, r) for (g, r), s in sites.items()])
 
@@ -141,7 +148,7 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
         key = (row[1], row[11])
         m = per_map.setdefault(key, {"row": row, "won": 0, "lost": 0, "comps": Counter()})
         m["won" if row[15] else "lost"] += 1
-        m["comps"][row[31]] += 1
+        m["comps"][row[33]] += 1  # agents
     for (gid, tid), m in per_map.items():
         r = m["row"]
         if m["won"] == m["lost"]:

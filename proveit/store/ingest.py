@@ -112,8 +112,8 @@ def parse_series(sid: str) -> dict:
                 r = tgt.get("sequenceNumber", cur_round)
                 g = _delta_game_id(e) or cur_game
                 if (g, r) in rounds:
-                    rounds[(g, r)].pop("winner_team_id", None)
-                    rounds[(g, r)].pop("win_type", None)
+                    for k in ("winner_team_id", "win_type", "ended_at"):
+                        rounds[(g, r)].pop(k, None)
             elif t == "player-!completed-plantBomb" and cur_game is not None:
                 for k in PLANT_KEYS:
                     rounds.get((cur_game, cur_round), {}).pop(k, None)
@@ -196,7 +196,7 @@ def parse_series(sid: str) -> dict:
                 if g is None or r is None:
                     continue
                 rd = (e["actor"].get("stateDelta") or {}).get("round") or {}
-                rnd(g, r).update(winner_team_id=e["actor"]["id"], win_type=rd.get("winType") or None)
+                rnd(g, r).update(winner_team_id=e["actor"]["id"], win_type=rd.get("winType") or None, ended_at=at)
 
     out_rounds, out_kills, out_players = [], [], []
     bad = rolled | merged
@@ -229,6 +229,7 @@ def parse_series(sid: str) -> dict:
             "fk_s": (ts(first["at"]) - fe) if (first and fe) else None,
             "fk_x": first["kx"] if first else None, "fk_y": first["ky"] if first else None,
             "fv_x": first["vx"] if first else None, "fv_y": first["vy"] if first else None,
+            "started_at": row.get("started_at"), "ended_at": row.get("ended_at"),
         })
         for i, k in enumerate(ks):
             out_kills.append((sid, g, r, i, (ts(k["at"]) - fe) if fe else None, k["killer_id"], k["killer_team"],
@@ -244,6 +245,10 @@ def connect(path: Path = DB_PATH) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path)
     con.executescript((Path(__file__).with_name("schema.sql")).read_text(encoding="utf-8"))
+    have = {r[1] for r in con.execute("PRAGMA table_info(rounds)")}
+    for col in ("started_at", "ended_at"):  # stores built before the round times were kept
+        if col not in have:
+            con.execute(f"ALTER TABLE rounds ADD COLUMN {col} TEXT")
     return con
 
 

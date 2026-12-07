@@ -1,17 +1,17 @@
 {
  "made_by": "python -m proveit.eval --cold",
- "made_at": "2026-12-07T13:04:20+00:00",
+ "made_at": "2026-12-07T13:56:06+00:00",
  "sha256": {
-  "code": "af5e0f4d1d719e12897090560cdd9d631dbd0efd13f6a6f17a34325e337daef6",
-  "rules": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
+  "code": "85846123b5a2f438eb2418933d0c4911523ff5d475f82471ee8c428fb0954c89",
+  "rules": "73b8ac9bd4d0c3d900d20619024f48def87a413ea975b950306b9c5f5df20e61",
   "hunches": "4d2fff1817265f7a69b672d6f01f04a40d71f36b29e2878ad40aa6956fcc3dc2"
  },
  "cold_run": {
   "lines": 91,
   "readings_parsed": 103,
-  "parse_s": 0.063,
-  "check_s": 2.622,
-  "total_s": 2.685
+  "parse_s": 0.09,
+  "check_s": 2.856,
+  "total_s": 2.946
  },
  "items": {
   "p01": {
@@ -1082,7 +1082,7 @@
     {
      "observable": false,
      "reason": "in the data, no detector yet",
-     "what": "utility use"
+     "what": "utility in general (name the ability or the agent)"
     }
    ],
    "cards": [
@@ -2036,7 +2036,7 @@
     {
      "observable": false,
      "reason": "in the data, no detector yet",
-     "what": "ultimates"
+     "what": "a team's ultimates (six agents' ultimates are never recorded)"
     }
    ],
    "cards": [

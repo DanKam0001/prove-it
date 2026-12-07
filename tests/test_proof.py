@@ -13,6 +13,8 @@ def test_store_counts_and_integrity(tmp_path):
     assert scale["team_rounds"] == 2 * scale["rounds_counted"] > 0
     assert sum(d["rounds"] for d in scale["leagues"].values()) == scale["rounds_counted"]
     assert {k: v["rows"] for k, v in integ["checks"].items()} == dict.fromkeys(proof.INTEGRITY, 0)
+    casts = scale["ability_casts"]
+    assert casts["kept"] > 0 and casts["ids_not_in_abilities_py"] == [] and casts["t_s"]["min"] <= casts["t_s"]["max"]
 
 
 def test_rules_in_force_come_from_rules_md():

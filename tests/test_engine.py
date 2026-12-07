@@ -44,6 +44,19 @@ def test_after_pistol_win_is_the_post_pistol_round(con):
     assert len(v["rounds"]) == 6
 
 
+def test_after_a_round_win_or_loss_is_the_previous_round_of_the_half(con):
+    got = [engine.check(con, reading(after=a)) for a in ("round_win", "round_loss")]
+    # Alpha wins rounds 1-13 in games 1 and 3, 1-11 in games 2 and 4; pistols have no previous round
+    assert [(v["x"], v["n"]) for v in got] == [(42, 46), (0, 42)]
+
+
+def test_previous_buy_is_the_teams_own(con):
+    got = con.execute("SELECT round_num, prev_buy, COUNT(*) FROM team_rounds WHERE team = 'Alpha'"
+                      " AND round_num IN (1, 2, 3, 15) GROUP BY 1, 2 ORDER BY 1").fetchall()
+    # Alpha buys full on attack in round 2 and 6000 (semi-eco) on defense in round 14
+    assert [tuple(r) for r in got] == [(1, None, 4), (2, "pistol", 4), (3, "full", 4), (15, "semi-eco", 4)]
+
+
 def test_contradicted_opening_weapon(con):
     v = engine.check(con, reading(measure={"kind": "fk_weapon", "weapon": "operator"},
                                   claim={"op": "at_least", "q": "often"}))
@@ -69,6 +82,42 @@ def test_strip_tiles_are_the_counted_rounds_in_order(con):
     assert len(v["rounds"]) == v["n"] == 48
     assert [t["round_num"] for t in v["rounds"][:3]] == [1, 2, 3]
     assert {t["map"] for t in v["rounds"]} == {"haven"}
+
+
+def test_cast_counts_rounds_in_games_with_cast_data(con):
+    recon = {"kind": "cast", "abilities": ["recon-bolt"], "agent": "sova"}
+    v = engine.check(con, reading(side="attack", measure=recon))
+    assert (v["x"], v["n"]) == (36, 36)  # g4 has no casts, so its rounds are not counted
+    v = engine.check(con, reading(side="attack", measure={**recon, "to_s": 20}))
+    assert (v["x"], v["n"]) == (18, 36)
+
+
+def test_cast_is_the_teams_own(con):
+    # the opponent's Fade uses Haunt every round; only Alpha's Recon Bolts count
+    v = engine.check(con, reading(measure={"kind": "cast", "abilities": ["recon-bolt", "haunt"]}))
+    assert (v["x"], v["n"]) == (36, 72)
+
+
+def test_cast_in_the_buy_phase_and_after_the_plant(con):
+    v = engine.check(con, reading(measure={"kind": "cast", "abilities": ["dark-cover", "sky-smoke"], "to_s": 0}))
+    assert (v["x"], v["n"]) == (6, 72)
+    v = engine.check(con, reading(side="attack", planted=True,
+                                  measure={"kind": "cast", "abilities": ["snake-bite"], "agent": "viper",
+                                           "after_plant": True}))
+    assert (v["x"], v["n"]) == (12, 36)
+
+
+def test_an_agent_the_team_never_plays_has_no_rounds(con):
+    v = engine.check(con, reading(measure={"kind": "cast", "abilities": ["blast-pack"], "agent": "raze"}))
+    assert v["n"] == 0
+
+
+def test_an_agents_weapon_is_that_players(con):
+    jett = {"kind": "has_weapon", "weapon": "operator", "agent": "jett"}
+    got = [engine.check(con, reading(side=side, measure=m))
+           for side, m in [("defense", jett), ("attack", jett), ("defense", {**jett, "agent": "sova"})]]
+    # Alpha's Jett carries an Operator from round 3 on; its Sova never does
+    assert [(v["x"], v["n"]) for v in got] == [(48, 48), (40, 48), (0, 48)]
 
 
 def test_edited_sql_reruns(con):

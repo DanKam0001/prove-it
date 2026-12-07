@@ -10,6 +10,11 @@ Every VCT game is Alpha vs someone on haven, 24 rounds, Alpha attacks first:
 GC: Delta vs Echo, 3 games on lotus, 24 rounds; Delta wins the odd rounds and round 24 (13-11).
   Game g7's feed skips round number 11 (GRID numbers 1-10, 12-25): the store closes the gap.
 Bravo vs Charlie, game g8: a 14-6 score no map can end on, so the whole map is left out.
+Ability casts exist for g1-g3 only (g4 has none):
+  - Alpha's Sova: recon-bolt at 5 s on rounds 1-6 and at 40 s on rounds 7-12.
+  - Alpha's Viper: snake-bite at 50 s on rounds 1-12 (after the plant on rounds 1-4, which plant at 25 s).
+  - Alpha's Omen: dark-cover in the buy phase (-5 s) on rounds 1 and 13.
+  - The opponent's Fade: haunt at 5 s on every round.
 """
 from __future__ import annotations
 
@@ -41,6 +46,17 @@ def _players(con, game, rn, team, agents, loadout):
                      "operator,ghost" if (a == "jett" and rn > 2) else "classic"))
 
 
+def _casts(con, sid, game, rn, alpha, opp):
+    rows = [(f"{opp}p1", opp, "fade", "haunt", 5.0)]
+    if rn <= 12:
+        rows += [(f"{alpha}p1", alpha, "sova", "recon-bolt", 5.0 if rn <= 6 else 40.0),
+                 (f"{alpha}p3", alpha, "viper", "snake-bite", 50.0)]
+    if rn in (1, 13):
+        rows.append((f"{alpha}p2", alpha, "omen", "dark-cover", -5.0))
+    con.executemany("INSERT INTO casts (series_id, game_id, round_num, t_s, player_id, team_id, agent, ability) "
+                    "VALUES (?,?,?,?,?,?,?,?)", [(sid, game, rn, t, p, team, a, ab) for p, team, a, ab, t in rows])
+
+
 def _loadouts(rn):
     if rn in (1, 13):
         return 4000, 4000
@@ -69,12 +85,14 @@ def build(path: Path) -> Path:
             px, py = (HAVEN["B"] if rn <= 8 else HAVEN["A"]) if planted else (None, None)
             fk_team = alpha if rn % 2 == 0 else opp
             weapon = ("operator" if rn in (2, 4) else "vandal")
-            con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 29)})", (
+            con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 31)})", (
                 sid, gid, rn, None, atk, dfn, atk_lo, def_lo, 0, 0, winner, "opponentEliminated",
                 int(planted), px, py, 25.0 if rn <= 4 else 80.0 if planted else None, None, None, 0, 0,
-                fk_team, None, None, weapon, 10.0, None, None, None, None))
+                fk_team, None, None, weapon, 10.0, None, None, None, None, None, None))
             _players(con, gid, rn, alpha, ALPHA_AGENTS, atk_lo if atk == alpha else def_lo)
             _players(con, gid, rn, opp, OTHER_AGENTS, def_lo if atk == alpha else atk_lo)
+            if gid != "g4":
+                _casts(con, sid, gid, rn, alpha, opp)
     for sid, gid, start in GC_GAMES:
         con.execute("INSERT INTO series VALUES (?,?,?,?,?)", (sid, "Game Changers 2025: North America",
                                                               "Stage 1", "GC North America", start))
@@ -84,10 +102,10 @@ def build(path: Path) -> Path:
             grid_rn = rn + 1 if (gid == "g7" and rn >= 11) else rn
             atk, dfn = ("4", "5") if rn <= 12 else ("5", "4")
             winner = "4" if (rn % 2 or rn == 24) else "5"
-            con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 29)})", (
+            con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 31)})", (
                 sid, gid, grid_rn, None, atk, dfn, 21000, 21000, 0, 0, winner, "opponentEliminated",
                 1, *LOTUS_C, 50.0, None, None, 0, 0, winner, None, None, "vandal", 10.0,
-                None, None, None, None))
+                None, None, None, None, None, None))
             _players(con, gid, grid_rn, "4", OTHER_AGENTS, 21000)
             _players(con, gid, grid_rn, "5", ALPHA_AGENTS, 21000)
     con.execute("INSERT INTO series VALUES (?,?,?,?,?)", ("s8", "VCT Americas 2025", "Stage 1", "VCT Americas 2025",
@@ -95,9 +113,10 @@ def build(path: Path) -> Path:
     con.execute("INSERT INTO games VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 ("g8", "s8", 1, "Haven", "2025-06-02T18:00:00Z", 1, 1, None, None, None, None))
     for rn in range(1, 21):
-        con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 29)})", (
+        con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 31)})", (
             "s8", "g8", rn, None, "2", "3", 21000, 21000, 0, 0, "2" if rn <= 14 else "3", "opponentEliminated",
-            0, None, None, None, None, None, 0, 0, "2", None, None, "vandal", 10.0, None, None, None, None))
+            0, None, None, None, None, None, 0, 0, "2", None, None, "vandal", 10.0, None, None, None, None,
+            None, None))
     con.commit()
     derive(con)
     con.close()

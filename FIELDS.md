@@ -27,6 +27,8 @@ Each played round appears twice, once from each team's side.
 | `side` | attack, defense | `games[].teams[].side` in the full state at `round-ended-freezetime` |
 | `won` | 0 / 1 | actor of `team-won-round` |
 | `pistol_won`, `post_pistol_won` | 0 / 1 / empty | `won` of the same half's pistol and post-pistol round |
+| `prev_won` | 0 / 1 / empty on pistols and overtime | `won` of the previous round of the same half (rules.md section 1) |
+| `prev_buy` | pistol, eco, semi-eco, semi-buy, full / empty on pistols and overtime | the team's own `buy` in the previous round of the same half |
 | `buy`, `opp_buy` | pistol, eco, semi-eco, semi-buy, full | team `loadoutValue` in the full state at `round-ended-freezetime`, cut-offs in rules.md section 2 |
 | `loadout`, `opp_loadout` | credits | same |
 | `planted` | 0 / 1 | `player-completed-plantBomb` (minus any reversed by `player-!completed-plantBomb`) |
@@ -49,8 +51,44 @@ map) and the four role counts.
 ## Raw tables
 
 `series`, `games`, `rounds`, `kills` (every kill: weapon, first kill, killer side, killer and victim position),
-`round_players` (one row per player per round: agent, loadout, money, weapons) and `teams`. The engine only reads the
-two derived tables; the raw ones are there for `run_sql` and DataGrip.
+`round_players` (one row per player per round: agent, loadout, money, weapons) and `teams`. The engine reads the two
+derived tables and `casts`; the other raw ones are there for `run_sql` and DataGrip.
+
+## casts: one row per ability cast
+
+Loaded from `val-ability-supplements/` by `python -m proveit.store.casts` after ingest. Each cast is placed with the
+store's own rounds and players, never the feed again.
+
+| Field | Values | From the supplement |
+|---|---|---|
+| `series_id`, `game_id` | GRID ids | the supplement row |
+| `round_num` | the store's round number | the round of that game whose buy phase began last at or before `occurred_at` |
+| `t_s` | seconds after the barriers drop; negative in the buy phase | `occurred_at` minus the round's `round-ended-freezetime` |
+| `player_id`, `team_id`, `agent` | the caster | `player_id`; team and agent from the caster's `round_players` row in that round |
+| `side` | attack, defense | the team's side in that round |
+| `ability`, `slot` | GRID ability id (`recon-bolt`, `dark-cover`, ...), slot (`ABILITY_1`, `GRENADE`, ...) | `ability`, `slot` |
+| `x`, `y` | world coordinates of the **caster** | `interpolated.position`; when the frames around the cast are too far apart (`gap_exceeded`), the nearer frame's position |
+| `site` | A, B, C | nearest site centre to (`x`, `y`), as for plants |
+| `in_grid` | 0 / 1 | 1 when GRID's own feed also reports the cast |
+
+`proof_results/data_scale.json` (`ability_casts`) gives the counts for the real store: casts kept and left out (and
+why), maps with casts, the spread of `t_s`, the abilities never cast, and the abilities recorded in more than one slot.
+
+- **Where the caster stood, not where the ability landed.** The supplement gives the caster's position and view, not
+  the landing spot or what was hit. "They smoke B main" can at best be read as "a smoke was cast by someone standing
+  near B", so claims about where utility went are CAN'T OBSERVE (rules.md section 3b). `x`, `y` and `site` are kept
+  for the minimap, not for verdicts.
+- **Left out.** A cast after its round was won (the end-of-round phase) or before the map's first round belongs to no
+  round, and a cast in a game the store does not hold is dropped. Casts in a map derive left out (impossible score) are
+  kept but never counted: every claim starts from `team_rounds`.
+- **Long buy phases.** Some buy phases run for minutes (most likely a pause), so a few casts sit minutes before the
+  barriers drop. They are still in the buy phase and count as such.
+- **Never recorded.** Six ultimates and Reyna's Dismiss never appear in any supplement file (`NOT_RECORDED` in
+  `proveit/abilities.py`), so a claim about one of them is CAN'T OBSERVE.
+- **Slots.** A few abilities appear under more than one slot (listed in `data_scale.json`); Prove It matches on the
+  ability id, never the slot. Harbor's `cascade` and `storm-surge` share a slot.
+- **Coverage.** Only casts in a game with cast data are counted; a cast claim is measured over the team's rounds in
+  those games (rules.md section 3b).
 
 ## How a plant gets a site
 
@@ -66,15 +104,10 @@ These claims get **CAN'T OBSERVE** with a reason instead of a rate (rules.md sec
 
 - **Not in the data**: fakes, intent and plans, comms and calls, mentality, map bans and picks (the VALORANT feed has no
   veto events), anything about a named player (Prove It checks teams, sides, agents and roles only).
-- **In the data, no detector yet**: lurks, rotations, setups and stacks, utility use, map pool share, weapon mixes,
-  protecting a lead.
-
-### The ability supplement
-
-`val-ability-supplements/` gives, for each ability cast, **where the caster stood and where they were looking when they
-cast it**. It does **not** give where the ability landed or what it hit. A claim such as "they smoke B main" can at best
-be read as "a controller cast a smoke while looking towards B main", never as "a smoke landed in B main". Prove It does
-not use the supplement for any verdict yet; utility claims are CAN'T OBSERVE, "in the data, no detector yet".
+- **Not in the data**: where an ability landed or what it hit (the cast supplement has the caster's position only),
+  six ultimates and Reyna's Dismiss (never in the supplement).
+- **In the data, no detector yet**: lurks, rotations, setups and stacks, map pool share, weapon mixes, protecting a
+  lead.
 
 ## Data caveats
 

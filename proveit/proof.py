@@ -7,6 +7,7 @@ Writes aggregates and round references only (series, map, round number); never a
 player name:
 - data_scale.json  what is in the store: series, maps and rounds per league, what ingest and derive left out or fixed;
 - demo.json        the example doc checked through the app's own /api/check route, one entry per card;
+- upgrades.json    the same for a doc of ability-cast and economy claims;
 - timings.json     how long Check takes on that route: the first call after start-up and repeat calls;
 - eval.json        `python -m proveit.eval` (parser and stamps against the hand labels);
 - tests.json       the pytest summary, failures included;
@@ -28,6 +29,7 @@ import time
 from datetime import datetime, timezone
 
 from . import engine, stamps
+from .abilities import OWNER
 from .config import DB_PATH, PROOF_DIR, ROOT
 from .rules import load_rules
 from .store.derive import rules_hash
@@ -38,6 +40,14 @@ DEMO_DOC = """# G2 Esports
 - They go B after winning the pistol on attack.
 - They win most pistol rounds against Cloud9.
 - They love to fake A before hitting B.
+"""
+# claims only the ability casts and the previous-round columns can check (rules.md sections 1, 2 and 3b)
+UPGRADE_DOC = """# G2 Esports
+- Their Sova recons early on attack.
+- They smoke in the buy phase on defense.
+- Their Viper mollies after the plant.
+- They force after losing a round.
+- They get a lot of thrifties.
 """
 REPEATS = 10
 TWO_SESSION_FILES = ("2855006", "2890336", "2885343")  # FIELDS.md: one series file, two GRID sessions
@@ -122,7 +132,37 @@ def data_scale(con) -> dict:
                                             (FIELDS_CHECK_SERIES,)) // 2,
                                 "rounds": one("SELECT count(*) FROM team_rounds WHERE series_id = ?",
                                               (FIELDS_CHECK_SERIES,)) // 2},
-        "ability_casts": one("SELECT count(*) FROM casts"),
+        "ability_casts": cast_scale(con),
+    }
+
+
+def cast_scale(con) -> dict:
+    """The ability supplement as the store holds it (FIELDS.md, "Ability casts")."""
+    one = lambda sql: engine.run(con, sql)[0][0]  # noqa: E731
+    left_out: dict[str, int] = {}
+    for (note,) in engine.run(con, "SELECT note FROM cast_log"):
+        for why, n in json.loads(note).items():
+            left_out[why] = left_out.get(why, 0) + n
+    left_out.pop("kept", None)
+    t = sorted(r[0] for r in con.execute("SELECT t_s FROM casts"))  # too slow for engine.run's time limit
+    at = lambda q: t[min(len(t) - 1, int(q * len(t)))]  # noqa: E731
+    seen = {r[0] for r in engine.run(con, "SELECT DISTINCT ability FROM casts")}
+    return {
+        "kept": len(t), "left_out": dict(sorted(left_out.items())),
+        "series": one("SELECT count(DISTINCT series_id) FROM casts"),
+        "games": one("SELECT count(DISTINCT game_id) FROM casts"),  # invalid games included
+        "maps_counted_with_casts":
+            one("SELECT count(*) FROM team_maps WHERE game_id IN (SELECT DISTINCT game_id FROM casts)") // 2,
+        "team_rounds_in_games_with_casts":
+            one("SELECT count(*) FROM team_rounds WHERE game_id IN (SELECT DISTINCT game_id FROM casts)"),
+        "share_reported_by_grid": one("SELECT round(avg(in_grid), 4) FROM casts"),
+        "share_in_buy_phase": round(sum(x < 0 for x in t) / len(t), 3) if t else None,
+        "t_s": {"min": t[0], "p1": at(.01), "p10": at(.1), "median": at(.5), "p90": at(.9), "p99": at(.99),
+                "max": t[-1]} if t else None,
+        "abilities_never_cast": sorted(set(OWNER) - seen),
+        "ids_not_in_abilities_py": sorted(seen - set(OWNER)),
+        "abilities_in_more_than_one_slot": [r[0] for r in engine.run(
+            con, "SELECT ability FROM casts GROUP BY ability HAVING count(DISTINCT slot) > 1 ORDER BY 1")],
     }
 
 
@@ -154,7 +194,7 @@ def _ref(row: dict) -> dict:
 
 def _card(c: dict) -> dict:
     keep = ("id", "line", "stamp", "core_stamp", "headline", "scope", "asserts", "x", "n", "rate", "lo", "hi", "base",
-            "base_x", "base_n", "why", "reason", "what", "message", "unit", "ms")
+            "base_x", "base_n", "why", "reason", "what", "message", "prepare", "unit", "ms")
     out = {k: c[k] for k in keep if k in c}
     out["reading"] = c.get("reading")
     if c.get("recent"):
@@ -165,8 +205,8 @@ def _card(c: dict) -> dict:
     return out
 
 
-def run_product() -> tuple[dict, dict, dict]:
-    """Start the app as `python -m proveit.app` does, then call its routes. Returns health, demo, timings."""
+def run_product() -> tuple[dict, dict, dict, dict]:
+    """Start the app as `python -m proveit.app` does, then call its routes. Returns health, demo, timings, upgrades."""
     from fastapi.testclient import TestClient
 
     from . import app as appmod
@@ -188,11 +228,16 @@ def run_product() -> tuple[dict, dict, dict]:
         calls.append({"server_ms": res.get("ms"), "parse_ms": res.get("parse_ms"), "round_trip_ms": wall})
         first = first or res
     empty = client.post("/api/check", json={"text": "   "}).json()
+    up = client.post("/api/check", json={"text": UPGRADE_DOC}).json()
 
-    demo = {"made_by": "python -m proveit.proof (POST /api/check)", "made_at": _now(), "doc": DEMO_DOC,
-            "error": first.get("error"), "cards": [_card(c) for c in first.get("cards", [])],
-            "stamps": [c["stamp"] for c in first.get("cards", [])],
+    def doc_out(doc, res):
+        return {"made_by": "python -m proveit.proof (POST /api/check)", "made_at": _now(), "doc": doc,
+                "error": res.get("error"), "cards": [_card(c) for c in res.get("cards", [])],
+                "stamps": [c["stamp"] for c in res.get("cards", [])]}
+
+    demo = {**doc_out(DEMO_DOC, first),
             "empty_paste": {"message": empty.get("message"), "cards": len(empty.get("cards", []))}}
+    upgrades = doc_out(UPGRADE_DOC, up)
     repeat = calls[1:]
     timings = {"made_by": "python -m proveit.proof", "made_at": _now(),
                "machine": {"python": platform.python_version(), "system": platform.system(),
@@ -206,7 +251,7 @@ def run_product() -> tuple[dict, dict, dict]:
                                  "server_ms_max": max(c["server_ms"] for c in repeat),
                                  "round_trip_ms_median": round(statistics.median(c["round_trip_ms"] for c in repeat), 1)},
                "calls": calls}
-    return health, demo, timings
+    return health, demo, timings, upgrades
 
 
 def run_eval() -> dict:
@@ -234,8 +279,22 @@ def _pct(x, n) -> str:
     return f"{x}/{n} ({100 * x / n:.1f}%)" if n else f"{x}/{n}"
 
 
+def _card_rows(cards: list[dict]) -> list[str]:
+    out = ["| Line | Stamp | x of n | Rate | 90% interval | League rate |", "|---|---|---:|---:|---:|---:|"]
+    for c in cards:
+        if c.get("n"):
+            base = f"{c['base']:.3f} ({c['base_x']} of {c['base_n']})" if c.get("base") is not None else ""
+            out.append(f"| {c['line']} | {c['stamp']} | {c['x']} of {c['n']} {'maps' if c.get('unit') == 'map' else 'rounds'}"
+                       f" | {c['rate']:.3f} | {c['lo']:.3f}-{c['hi']:.3f} | {base} |")
+        elif "n" in c:
+            out.append(f"| {c['line']} | {c['stamp']} | 0 of 0 rounds | | | |")
+        else:
+            out.append(f"| {c['line']} | {c['stamp']} | | | | {c.get('reason') or c.get('message') or ''} |")
+    return out
+
+
 def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | None, tests: dict | None,
-               integ: dict, rules: dict) -> str:
+               integ: dict, rules: dict, upgrades: dict) -> str:
     out = ["# Proof results", "",
            f"Made by `python -m proveit.proof` on {scale['made_at']} (UTC). Every number below is copied from the "
            "JSON file named in its section heading.", ""]
@@ -269,16 +328,18 @@ def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | 
             f"{b['full_from']}. Plants: fast before {rules['plant_s']['fast_before']:g} s, late from "
             f"{rules['plant_s']['late_from']:g} s. Recent window: {rules['recent_days']} days."]
     out += ["", "## Demo doc through /api/check (demo.json)", "",
-            f"Health: `{json.dumps(health)}`", "",
-            "| Line | Stamp | x of n | Rate | 90% interval | League rate |", "|---|---|---:|---:|---:|---:|"]
-    for c in demo["cards"]:
-        if "n" in c:
-            out.append(f"| {c['line']} | {c['stamp']} | {c['x']} of {c['n']} {'maps' if c.get('unit') == 'map' else 'rounds'}"
-                       f" | {c['rate']:.3f} | {c['lo']:.3f}-{c['hi']:.3f} | {c['base']:.3f} ({c['base_x']} of "
-                       f"{c['base_n']}) |")
-        else:
-            out.append(f"| {c['line']} | {c['stamp']} | | | | {c.get('reason') or c.get('message') or ''} |")
+            f"Health: `{json.dumps(health)}`", ""]
+    out += _card_rows(demo["cards"])
     out += ["", f"Empty paste: {demo['empty_paste']['cards']} cards, message \"{demo['empty_paste']['message']}\".", ""]
+    ac = scale["ability_casts"]
+    out += ["## Ability-cast and economy claims through /api/check (upgrades.json)", "",
+            f"- Ability casts in the store: {ac['kept']} from {ac['series']} series and {ac['games']} games (invalid "
+            f"ones included). Counted maps with casts: {ac['maps_counted_with_casts']} of {scale['maps_counted']}; "
+            f"team-rounds in them: {ac['team_rounds_in_games_with_casts']} of {scale['team_rounds']}. "
+            "Left out: " + "; ".join(f"{k}: {v}" for k, v in ac["left_out"].items()) + ".",
+            f"- Cast in the buy phase: {ac['share_in_buy_phase']}. Also in GRID's own feed: "
+            f"{ac['share_reported_by_grid']}. Never cast in any file: {', '.join(ac['abilities_never_cast'])}.", ""]
+    out += _card_rows(upgrades["cards"]) + [""]
     r = timings["repeat_checks"]
     out += ["## Check timings (timings.json)", "",
             f"- Start-up (name tables and grammar): {timings['start_up_ms']} ms.",
@@ -327,9 +388,10 @@ def main(argv=None) -> int:
     _write("data_scale.json", scale)
     _write("integrity.json", integ)
     _write("rules.json", rules)
-    health, demo, timings = run_product()
+    health, demo, timings, upgrades = run_product()
     demo["health"] = health
     _write("demo.json", demo)
+    _write("upgrades.json", upgrades)
     _write("timings.json", timings)
     code = run_eval()["exit_code"]
     ev = json.loads((PROOF_DIR / "eval.json").read_text(encoding="utf-8")) if code == 0 else None
@@ -339,7 +401,7 @@ def main(argv=None) -> int:
         _write("tests.json", tests)
     elif (PROOF_DIR / "tests.json").exists():
         tests = json.loads((PROOF_DIR / "tests.json").read_text(encoding="utf-8"))
-    (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ, rules),
+    (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ, rules, upgrades),
                                           encoding="utf-8", newline="\n")
     print("wrote proof_results/SUMMARY.md")
     bad = [k for k, v in integ["checks"].items() if v["rows"]]

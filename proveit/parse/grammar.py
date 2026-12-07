@@ -9,7 +9,9 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
+from .. import abilities as A
 from .. import vocab
+from ..rules import load_rules
 from . import words as W
 from .names import ALIASES, PlayerIndex, TeamIndex, fold, pick
 
@@ -52,7 +54,20 @@ AFTER = [
      r"(?:the\s+|a\s+)?(?:(first|second)\s+)?pistol(?:\s+rounds?)?\b", "pistol_loss"),
     (r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+)?(?:(first|second)\s+)?pistol(?:\s+round)?\s+(?:loss|losses|defeat)\b",
      "pistol_loss"),
+    # rules.md section 1: the previous round of the same half, pistols aside
+    (r"\b(?:after|when|if|once)\s+(?:they\s+|the team\s+)?(?:losing|lose|loses|lost|dropping|drop|drops|dropped)\s+"
+     r"(?:a\s+|the\s+|one\s+|any\s+|the\s+previous\s+|the\s+last\s+)?(?:gun\s+)?round\b", "round_loss"),
+    (r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+|any\s+)?(?:lost\s+(?:gun\s+)?round|(?:gun\s+)?round\s+loss(?:es)?)\b|"
+     r"\b(?:after|following)\s+(?:a\s+)?loss(?:es)?\b(?!\s+(?:of|on|to|in)\b)", "round_loss"),
+    (r"\b(?:after|when|if|once)\s+(?:they\s+|the team\s+)?(?:winning|win|wins|won|taking|take|takes|took)\s+"
+     r"(?:a\s+|the\s+|one\s+|any\s+|the\s+previous\s+|the\s+last\s+)?(?:gun\s+)?round\b", "round_win"),
+    (r"\b(?:after|following)\s+(?:a\s+|the\s+|their\s+|any\s+)?(?:won\s+(?:gun\s+)?round|(?:gun\s+)?round\s+wins?)\b",
+     "round_win"),
+    (r"\b(?:after|following|coming off)\s+(?:an?\s+|the\s+|their\s+)?(?:own\s+)?(?:eco|save)(?:\s+round)?s?\b|"
+     r"\bafter\s+(?:they\s+)?(?:sav(?:e|ed|ing)|eco(?:ed|ing))\b", "eco"),
 ]
+PISTOL_AFTER = ("pistol_win", "pistol_loss")
+THRIFTY = r"\bthrift(?:y|ies|s)\b"
 
 PLANT_FAST = (r"\bplant(?:s|ed|ing)?\s+(?:the spike\s+)?(?:\w+\s+)?(?:fast|early|quick(?:ly)?)\b|"
               r"\b(?:fast|early|quick)\s+plants?\b")
@@ -75,6 +90,7 @@ PLAY_WORD = (r"\b(?:play|plays|played|playing|run|runs|ran|running|field|fields|
 HAVE_WEAPON = re.compile(rf"\b(?:have|has|had|having|run|runs|running|ran|buy|buys|bought|buying|use|uses|used|using|"
                          rf"carry|carries|carried|carrying|hold|holds|held|bring|brings|brought|keep|keeps|kept)\s+"
                          rf"(?:an?\s+|the\s+|their\s+|one\s+)?(?:\w+\s+)?{WEAPON}\b")
+AGENT_WEAPON = re.compile(r"(?<![\w/])(?:" + "|".join(re.escape(a) for a in _AG) + rf")\s+{WEAPON}\b")
 SIDE_WEAPON = re.compile(rf"\b(attack|attacking|defen[cs]e|defensive|defending|t|ct)[- ]side\s+{WEAPON}\b")
 WEAPON_MIX = re.compile(rf"\b(?:two|three|four|five|double|triple|[2-5])\s+{WEAPON}\b")
 OPP_BUY = [r"\bforc(?:e|es|ed|ing)\s+(?:a\s+|an\s+|the\s+)?(?:[\w-]+\s+){0,3}?(save|eco|force(?:[- ]?buy)?)\b",
@@ -91,6 +107,20 @@ TAKE_WORD = (r"\b(?:take|takes|took|taking|secure|secures|secured|securing|claim
              r"(?:pistols?|rounds?|bonus|anti-ecos?|win|wins|maps?|games?|halves|half)\b")
 GAME_WORD = r"\b(?:maps?|games?|series|matches)\b"
 ROUND_WORD = r"\brounds?\b"
+
+# ability casts (rules.md sections 2b and 3b)
+_SEC = r"\s*(?:s|secs?|seconds)\b"
+CAST_FIRST_S = (rf"\b(?:in|within|during)\s+(?:the\s+)?first\s+(\d+){_SEC}|\bwithin\s+(\d+){_SEC}|"
+                rf"\bbefore\s+(?:the\s+)?(\d+)\s*(?:s|secs?|seconds|second mark)\b")
+CAST_BUY_PHASE = (r"\b(?:in|during)\s+(?:the\s+)?(?:buy(?:ing)?|freeze)[- ]?(?:phase|time)\b|"
+                  r"\bbefore\s+(?:the\s+)?barriers?\s+(?:drop|go down|fall)s?\b")
+CAST_EARLY = (r"\bearly(?:\s+in\s+(?:the\s+)?rounds?)?\b|\bright away\b|\bstraight away\b|\bimmediately\b|"
+              r"\boff the (?:bat|start)\b|\bat the start of (?:the\s+|a\s+)?rounds?\b|\bout of spawn\b")
+ULT_WORD = r"\bult(?:s|ed|ing|imates?)?\b"
+UTIL_WORD = r"\butil(?:ity|ities|s)?\b|\babilit(?:y|ies)\b"
+# where utility went: a site letter or callout after a preposition, or straight after the ability word
+LANDING = re.compile(r"(?:\b(?:on|onto|into|at|to|towards?|over|in|through)\s+(?:the\s+)?)(?:[ABC](?![\w'’-])|"
+                     r"(?:mid|heaven|hell|main|long|short|link)\b)|(?<=\w)\s+(?:[ABC](?![\w'’-])|mid\b)")
 
 
 def _buy(word: str) -> list[str]:
@@ -118,6 +148,68 @@ def _group(m: re.Match) -> str:
 
 def X(reason: str, what: str) -> dict:
     return {"observable": False, "reason": reason, "what": what}
+
+
+def _named_agent(T: "_Text") -> str | None:
+    """The agent a clause is about: a capitalised agent name ('their Sova'), or KJ / Brim / KAYO."""
+    for m in AGENT.finditer(T.t):
+        if T.o[m.start():m.start() + 1].isupper() and T.t[max(0, m.start() - 3):m.start()] != "on ":
+            return m.group(1)
+    m = re.search(r"\b(" + "|".join(A.AGENT_WORDS) + r")\b", T.t)
+    return A.AGENT_WORDS[m.group(1)] if m else None
+
+
+def _cast(T: "_Text", planted: bool) -> dict | None:
+    """An ability-cast measure, a CAN'T OBSERVE reading, or None when the clause names no ability (rules.md 3b)."""
+    agent = _named_agent(T)
+    known = agent in A.ABILITIES
+    ids = None
+    for pat, a in A.own_patterns(agent) if known else []:
+        if T.take(rf"\b{pat}(?:s|es)?\b"):
+            ids = [a]
+            break
+    for pat, a in A.OWN_NAMES.items() if ids is None else []:
+        if T.take(rf"\b(?:{pat})(?:s|es)?\b"):
+            if agent and A.OWNER[a] != agent:
+                return X(NOT_READ, f"{A.name_words(a)} is not {agent.title()}'s ability")
+            ids, agent, known = [a], A.OWNER[a], True
+            break
+    for pat, kind in A.KIND_WORDS if ids is None else []:
+        if T.has(rf"\b(?:{pat})\b"):
+            if agent and not known:
+                return X(NO_DETECTOR, f"{agent.title()}'s abilities")
+            T.take(rf"\b(?:{pat})\b")
+            ids = A.of_kind(kind, agent)
+            if not ids:
+                return X(NOT_READ, f"{agent.title()} has no {kind}")
+            break
+    if ids is None and T.take(ULT_WORD):
+        if not known:
+            return X(NO_DETECTOR, "a team's ultimates (six agents' ultimates are never recorded)")
+        u = A.ULTIMATE[agent]
+        if u in A.NOT_RECORDED:
+            return X(NOT_IN_DATA, f"{agent.title()}'s ultimate ({A.name_words(u)} is never recorded)")
+        ids = [u]
+    if ids is None and T.take(UTIL_WORD):
+        if not known:
+            return X(NO_DETECTOR, "utility in general (name the ability or the agent)")
+        ids = [a for a in A.ABILITIES[agent][:-1] if a not in A.NOT_RECORDED]
+    if ids is None:
+        return None
+    if LANDING.search(T.o):
+        return X(NOT_IN_DATA, "where the utility landed (the data has where the caster stood)")
+    m = T.take(CAST_FIRST_S)
+    if m:
+        to_s = int(_group(m))
+    elif T.take(CAST_BUY_PHASE):
+        to_s = 0
+    elif T.take(CAST_EARLY):
+        t = load_rules().early_cast_s
+        to_s = int(t) if t == int(t) else t
+    else:
+        to_s = None
+    return {"kind": "cast", "abilities": ids, **({"agent": agent} if known else {}),
+            **({"to_s": to_s} if to_s is not None else {}), **({"after_plant": True} if planted else {})}
 
 
 class _Text:
@@ -247,6 +339,10 @@ class Grammar:
             return
         st.subject = self._subject(co, c, st, ctx)
         f = self._features(co, c)
+        if f["cant"]:
+            st.out.append(f["cant"])
+            st.pending = None
+            return
         if f["side"]:
             st.side = f["side"]
         side = f["side"] or ctx["line_side"] or (None if f["number"] else st.side)
@@ -301,17 +397,20 @@ class Grammar:
     def _features(self, co: str, c: str) -> dict:
         T = _Text(co, c)
         f = dict.fromkeys(("side", "half", "round_type", "after", "buy", "opp_buy", "planted", "measure", "number",
-                           "quant", "strength", "neg", "score", "win", "game_word", "round_word"))
+                           "quant", "strength", "neg", "score", "win", "game_word", "round_word", "cant"))
         for pat, after in AFTER:
             m = T.take(pat)
             if m:
-                f.update(round_type="post-pistol", after=after)
-                if m.group(1):
+                f["after"] = after
+                if after in PISTOL_AFTER:
+                    f["round_type"] = "post-pistol"
+                if m.re.groups and m.group(1):
                     f["half"] = 1 if m.group(1) == "first" else 2
                 break
         if T.take(r"\bretak(?:e|es|ing)\b"):
             f.update(side="defense", planted=True)
-        if T.take(r"\bpost[- ]?plants?\b"):
+        if T.take(r"\bpost[- ]?plants?\b|\b(?:after|once)\s+(?:the\s+|a\s+|their\s+)?(?:plant|planting|spike\s+"
+                  r"(?:is\s+|goes\s+)?(?:down|planted))\b|\bafter\s+(?:they\s+)?plant(?:ing)?\b"):
             f.update(side="attack", planted=True)
         if f["round_type"] is None:
             if T.take(r"\banti[- ]?ecos?\b"):
@@ -323,7 +422,8 @@ class Grammar:
             elif T.take(r"\b(?:round\s+(?:two|2)|second\s+round|2nd\s+round)\b"):
                 f["round_type"] = "post-pistol"
             elif T.take(r"\b(?:the\s+)?(?:following|next)\s+(?:\w+\s+)?rounds?\b"):
-                f.update(round_type="post-pistol", after="pistol_win")
+                if f["after"] is None:  # "after a round loss they force the next round" is that same round
+                    f.update(round_type="post-pistol", after="pistol_win")
             elif T.take(r"\bovertime\b"):
                 f["round_type"] = "overtime"
         m = T.take(r"\b(first|second|1st|2nd)(?=[- ]+(?:half|halves|pistol))")
@@ -332,8 +432,17 @@ class Grammar:
         if f["round_type"] is None and T.has(r"\bpistols?\b"):
             f["round_type"] = "pistol"
         # measures, most specific first
+        cast = _cast(T, bool(f["planted"]))
+        if cast and cast.get("observable") is False:
+            f["cant"] = cast
+            return f
         sw = SIDE_WEAPON.search(T.t)
-        if T.take(PLANT_FAST):
+        held = sw or HAVE_WEAPON.search(T.t) or AGENT_WEAPON.search(T.t)
+        if cast:
+            f["measure"] = cast
+        elif T.take(THRIFTY):  # rules.md section 2: won on eco or semi-eco against a full buy
+            f.update(measure=WIN, buy=["eco", "semi-eco"], opp_buy=["full"])
+        elif T.take(PLANT_FAST):
             f["measure"] = {"kind": "plant_time", "window": "fast"}
         elif T.take(PLANT_LATE):
             f["measure"] = {"kind": "plant_time", "window": "late"}
@@ -351,6 +460,11 @@ class Grammar:
             lo, hi = W.ROLE_COUNT[m.group(1)] if m.group(1) else (None, 0)
             f["measure"] = {"kind": "role_count", "role": role, **({"min": lo} if lo is not None else {}),
                             **({"max": hi} if hi is not None else {})}
+        elif held and _named_agent(T):  # "their Jett holds the Op": that agent's weapon, not the comp
+            if sw:
+                f["side"] = "attack" if sw.group(1).startswith(("att", "t")) and sw.group(1) != "ct" else "defense"
+            f["measure"] = {"kind": "has_weapon", "weapon": _weapon(_group(held) if not sw else sw.group(2)),
+                            "agent": _named_agent(T)}
         elif self._agents(co, T.t):
             f["measure"] = {"kind": "agents", "all": self._agents(co, T.t)}
         elif sw:
@@ -359,16 +473,17 @@ class Grammar:
         elif HAVE_WEAPON.search(T.t):
             f["measure"] = {"kind": "has_weapon", "weapon": _weapon(HAVE_WEAPON.search(T.t).group(1))}
         win = T.has(WIN_WORD) or T.has(TAKE_WORD)
-        if f["measure"] is None:
+        if f["measure"] is None or f["measure"]["kind"] == "cast":
+            qual = win or f["measure"]  # "on eco rounds" narrows the rounds of a cast claim
             opp = next((m for m in (T.take(p) for p in OPP_BUY) if m), None)
             own = next(((m, b) for m, b in ((T.take(p), b) for p, b in OWN_BUY) if m), None)
             if opp:
-                if win:
+                if qual:
                     f["opp_buy"] = _buy(opp.group(1))
                 else:
                     f["measure"] = {"kind": "opp_buy", "buy": _buy(opp.group(1))}
             elif own:
-                if win:
+                if qual:
                     f["buy"] = own[1]
                 else:
                     f["measure"] = {"kind": "buy", "buy": own[1]}

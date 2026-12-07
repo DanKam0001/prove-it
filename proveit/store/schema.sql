@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS rounds (
     fk_weapon      TEXT,
     fk_s           REAL,
     fk_x REAL, fk_y REAL, fv_x REAL, fv_y REAL,
+    started_at     TEXT,  -- the buy phase began (game-started-round)
+    ended_at       TEXT,  -- the round was won (team-won-round)
     PRIMARY KEY (game_id, round_num)
 );
 
@@ -85,7 +87,8 @@ CREATE TABLE IF NOT EXISTS teams (
     other_names TEXT
 );
 
--- Ability casts from the supplement (where the caster stood, not where it landed).
+-- Ability casts from the supplement (where the caster stood, not where it landed). round_num is GRID's, as in
+-- round_players; t_s is seconds after the barriers dropped (negative in the buy phase).
 CREATE TABLE IF NOT EXISTS casts (
     series_id TEXT,
     game_id   TEXT,
@@ -97,7 +100,9 @@ CREATE TABLE IF NOT EXISTS casts (
     agent     TEXT,
     ability   TEXT,
     slot      TEXT,
-    x REAL, y REAL
+    x REAL, y REAL,
+    site      TEXT,     -- bomb site nearest to where the caster stood
+    in_grid   INTEGER   -- 1 when GRID's own feed reports the cast
 );
 
 CREATE TABLE IF NOT EXISTS ingest_log (

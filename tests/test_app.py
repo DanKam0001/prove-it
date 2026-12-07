@@ -63,6 +63,17 @@ def test_a_paste_gets_one_stamped_card_per_claim(client, tmp_path):
     assert log[-1]["stamps"] == stamps and log[-1]["ms"] >= 0
 
 
+def test_every_stamp_says_what_to_prepare_for(client):
+    out = check(client, "Alpha go B on attack.\nAlpha lurk a lot\nAlpha win the pistol round.\n"
+                        "Alpha often open with the Operator.")
+    p = [c["prepare"] for c in out["cards"]]
+    assert p[0].startswith("Prepare for it as for any team in the league: the league rate 0.667 (32 of 48)")
+    assert p[1] == "Prepare from VOD: lurks is in the data, but Prove It does not count it yet."
+    assert p[2] == "Prepare for either way: won in 6 of 8 rounds; the 90% interval 0.460-0.913 still contains 0.5."
+    assert p[3].startswith("Prepare instead for what the rounds show: opened with the Operator in 8 of 48 rounds "
+                           "(0.167), not at least")
+
+
 def test_no_store_is_a_data_error_card_not_a_crash(client, tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "connect", lambda path=None: (_ for _ in ()).throw(engine.DataError("no store")))
     out = check(client, "Alpha go B on attack.\nTheir fakes are good.")

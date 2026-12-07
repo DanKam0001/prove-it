@@ -74,6 +74,7 @@ button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3p
 .card .quote { font-size: 15.5px; line-height: 1.35; margin: 0 0 6px; font-weight: 600; }
 .card .scope { font-size: 12.5px; color: var(--muted); margin: 0; }
 .card .reason { font-size: 13px; margin: 4px 0 0; }
+.card .prepare { font-size: 13px; margin: 6px 0 0; padding-left: 8px; border-left: 2px solid var(--muted); }
 .card .numbers { font-variant-numeric: tabular-nums; }
 .big { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
 .big small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 6px; }

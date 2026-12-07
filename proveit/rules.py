@@ -25,6 +25,7 @@ class Rules:
     bonus_in_half: int
     fast_plant_max_s: float
     late_plant_min_s: float
+    early_cast_s: float
     raw: dict
 
     def buy_type(self, loadout: float | None) -> str | None:
@@ -81,6 +82,7 @@ def parse_rules_text(text: str) -> Rules:
         bonus_in_half=int(d["rounds"]["bonus_in_half"]),
         fast_plant_max_s=float(d["time"]["fast_plant_max_s"]),
         late_plant_min_s=float(d["time"]["late_plant_min_s"]),
+        early_cast_s=float(d["time"]["early_cast_s"]),
         raw=d,
     )
 

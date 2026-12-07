@@ -24,7 +24,8 @@ from .proof import DEMO_DOC
 SITE_DIR = ROOT / "site"
 WEB = Path(__file__).with_name("web")
 CARD_KEYS = ("id", "line", "stamp", "core_stamp", "headline", "scope", "asserts", "target", "x", "n", "rate", "lo",
-             "hi", "base", "base_x", "base_n", "why", "reason", "what", "message", "unit", "team", "sql", "reading")
+             "hi", "base", "base_x", "base_n", "why", "reason", "what", "message", "prepare", "unit", "team", "sql",
+             "reading")
 ROUND_KEYS = ("map", "round_num", "site", "buy", "won", "hit")
 RECENT_KEYS = ("since", "x", "n", "stamp")
 

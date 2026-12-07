@@ -68,10 +68,11 @@ def claim_id(line: str, k: int = 0) -> str:
 def card(cid: str, line: str, reading: dict, sql: str | None = None, con=None) -> dict:
     """One card. Never raises: a failure becomes a DATA ERROR card with the reason in words."""
     out = {"id": cid, "line": line, "reading": reading}
-    if not reading.get("observable", True):
-        return {**out, "stamp": stamps.CANT, "reason": reading.get("reason"), "what": reading.get("what"),
-                "detector": reading.get("reason") == "in the data, no detector yet"}
     rules = load_rules()
+    if not reading.get("observable", True):
+        out.update(stamp=stamps.CANT, reason=reading.get("reason"), what=reading.get("what"),
+                   detector=reading.get("reason") == "in the data, no detector yet")
+        return {**out, "prepare": describe.prepare(reading, out, rules)}
     try:
         out["scope"] = describe.scope(reading)
         out["asserts"] = describe.claim_words(reading["claim"], rules.quantifiers)
@@ -87,7 +88,8 @@ def card(cid: str, line: str, reading: dict, sql: str | None = None, con=None) -
     except (KeyError, ValueError, TypeError) as e:
         return {**out, "stamp": DATA_ERROR, "message": f"this reading cannot be checked: {e}",
                 "sql": sql or _safe_sql(reading)}
-    return {**out, **v, "headline": describe.headline(reading, v), "edited": bool(sql)}
+    out = {**out, **v, "headline": describe.headline(reading, v), "edited": bool(sql)}
+    return {**out, "prepare": describe.prepare(reading, out, rules)}
 
 
 def _safe_sql(reading: dict) -> str:

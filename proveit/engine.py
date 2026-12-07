@@ -20,6 +20,9 @@ AFTER_SQL = {
     "pistol_win": "pistol_won = 1",
     "pistol_loss": "pistol_won = 0",
     "pistol_and_post_pistol_win": "pistol_won = 1 AND post_pistol_won = 1",
+    "round_win": "prev_won = 1",
+    "round_loss": "prev_won = 0",
+    "eco": "prev_buy = 'eco'",
 }
 ROLE_COLUMN = {"duelist": "duelists", "initiator": "initiators", "controller": "controllers", "sentinel": "sentinels"}
 STRIP_COLUMNS = ("series_id", "game_id", "played_on", "map", "round_num", "site", "buy", "won", "hit", "opponent")
@@ -55,8 +58,21 @@ def hit_sql(measure: dict) -> str:
         return k
     if k == "fk_weapon":
         return f"first_kill_weapon = {lit(measure['weapon'])}"
+    if k == "has_weapon" and measure.get("agent"):
+        return ("EXISTS (SELECT 1 FROM round_players p WHERE p.game_id = team_rounds.game_id"
+                " AND p.round_num = team_rounds.grid_round AND p.team_id = team_rounds.team_id"
+                f" AND p.agent = {lit(measure['agent'])}"
+                f" AND instr(',' || p.weapons || ',', {lit(',' + measure['weapon'] + ',')}) > 0)")
     if k == "has_weapon":
         return f"instr(weapons, {lit(',' + measure['weapon'] + ',')}) > 0"
+    if k == "cast":
+        cond = ["c.game_id = team_rounds.game_id", "c.round_num = team_rounds.grid_round",
+                "c.team_id = team_rounds.team_id", _in("c.ability", measure["abilities"])]
+        if measure.get("to_s") is not None:
+            cond.append(f"c.t_s < {lit(measure['to_s'])}")
+        if measure.get("after_plant"):
+            cond.append("c.t_s >= team_rounds.plant_s")
+        return "EXISTS (SELECT 1 FROM casts c WHERE " + " AND ".join(cond) + ")"
     if k == "plant_time":
         return f"plant_time = {lit(measure['window'])}"
     if k in ("buy", "opp_buy"):
@@ -99,6 +115,10 @@ def build_sql(r: dict) -> str:
             where.append("planted = 1")
         if k == "fk_weapon":
             where.append("first_kill = 1")
+        if r["measure"].get("agent"):
+            where.append(f"instr(agents, {lit(',' + r['measure']['agent'] + ',')}) > 0")
+        if k == "cast":
+            where.append("EXISTS (SELECT 1 FROM casts c WHERE c.game_id = team_rounds.game_id)")
     sql = f"SELECT *, {hit_sql(r['measure'])} AS hit\nFROM {'team_maps' if unit_map else 'team_rounds'}"
     if where:
         sql += "\nWHERE " + "\n  AND ".join(where)

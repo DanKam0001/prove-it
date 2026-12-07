@@ -105,12 +105,10 @@ NO_DETECTOR = [
     (r"\blurk\w*", "lurks"),
     (r"\brotat(?:e|es|ed|ing|ion|ions)\b", "rotations"),
     (r"\bset-?ups?\b", "setups"),
-    (r"\butility\b|\butil\b|\bsmokes\b|\bflashes\b|\bmoll(?:y|ies)\b", "utility use"),
     (r"\bmap pool\b", "map pool share"),
     (r"\bstack(?:s|ed|ing)?\b", "stacks"),
     (r"\bprotect\w*\s+(?:\w+\s+){0,2}leads?\b|\bclos(?:e|es|ed|ing) out\b", "protecting a lead"),
     (r"\bdefault\w*|\bfast[- ]paced\b|\bfast hits?\b", "pace (fast hits and default rounds)"),
-    (r"\bult(?:imate)?s\b|\bultimates?\b", "ultimates"),
     (r"\btrad(?:e|es|ed|ing)\b", "trades"),
     (r"\bmid[- ]?round\b", "mid-round decisions"),
 ]

@@ -66,6 +66,7 @@ function cardHtml(c) {
   if (c.why) mid += `<p class="reason">${esc(c.why)}</p>`;
   if (c.stamp === "CAN'T OBSERVE") mid += `<p class="reason">${esc(c.what || "")}: ${esc(c.reason)}.</p>`;
   if (c.stamp === "DATA ERROR") mid += `<p class="reason">${esc(c.message)}</p>`;
+  if (c.prepare) mid += `<p class="prepare">${esc(c.prepare)}</p>`;
   return `<div class="stampcol"><span class="stamp ${stampClass(c.stamp)}">${esc(c.stamp)}</span>${sub}</div>
     <div>${mid}</div>${numbers(c)}`;
 }
@@ -153,7 +154,7 @@ function options(kind) {
     side: ["", ...fr.side], map: ["", ...fr.map], half: ["", "1", "2"], round_type: ["", ...fr.round_type],
     after: ["", ...fr.after], buy: ["", "eco", "semi-eco", "semi-buy", "semi-eco,semi-buy", "full"],
     bool: ["", "true"], unit: ["round", "map"], kind: Object.keys(fm.kind), weapon: fm.weapon,
-    window: fm.window, role: fm.role, op: fields.claim.op, q: Object.keys(fields.claim.q),
+    window: fm.window, role: fm.role, op: fields.claim.op, q: Object.keys(fields.claim.q), agent: ["", ...fm.agent],
   }[kind];
 }
 
@@ -185,6 +186,12 @@ function chips(c) {
   if ("window" in m) h += chip("plant", "measure.window", m.window, "window");
   if ("buy" in m) h += chip("buy", "measure.buy", m.buy.join(","), "buy");
   if ("all" in m) h += chip("agents", "measure.all", m.all.join(","), "list");
+  if (m.kind === "cast" || m.kind === "has_weapon") h += chip("agent", "measure.agent", m.agent, "agent");
+  if (m.kind === "cast") {
+    h += chip("abilities", "measure.abilities", (m.abilities || []).join(","), "list");
+    h += chip("before s", "measure.to_s", m.to_s, "text");
+    h += chip("after plant", "measure.after_plant", m.after_plant ? "true" : "", "bool");
+  }
   if ("role" in m) {
     h += chip("role", "measure.role", m.role, "role");
     h += chip("min", "measure.min", m.min, "text") + chip("max", "measure.max", m.max, "text");
@@ -206,7 +213,7 @@ function setPath(obj, path, raw, kind) {
   else if (kind === "half") v = Number(raw);
   else if (kind === "buy" || kind === "list") v = raw.split(",").map((s) => s.trim()).filter(Boolean);
   else if (kind === "number") v = Number(raw);
-  else if (/^(min|max)$/.test(last)) v = raw === "" ? null : Number(raw);
+  else if (/^(min|max|to_s)$/.test(last)) v = raw === "" ? null : Number(raw);
   if (v === null) delete tgt[last]; else tgt[last] = v;
 }
 
@@ -222,7 +229,7 @@ async function chipChanged(el) {
 function defaultsFor(kind) {
   return { site: { site: "A" }, fk_weapon: { weapon: "operator" }, has_weapon: { weapon: "operator" },
     plant_time: { window: "fast" }, buy: { buy: ["eco"] }, opp_buy: { buy: ["eco"] }, agents: { all: ["viper"] },
-    role_count: { role: "duelist", min: 2 } }[kind] || {};
+    role_count: { role: "duelist", min: 2 }, cast: { abilities: ["recon-bolt"], agent: "sova", to_s: 20 } }[kind] || {};
 }
 
 function claimFor(op, old) {

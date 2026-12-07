@@ -78,6 +78,27 @@ def test_own_buy_after_a_pistol_loss(line, buy):
     assert (r["after"], r["measure"]) == ("pistol_loss", {"kind": "buy", "buy": buy})
 
 
+@pytest.mark.parametrize("line, after, measure", [
+    ("Alpha force after losing a round.", "round_loss", {"kind": "buy", "buy": ["semi-eco", "semi-buy"]}),
+    ("After a lost round Alpha usually save.", "round_loss", {"kind": "buy", "buy": ["eco"]}),
+    ("Alpha full buy after winning a round.", "round_win", {"kind": "buy", "buy": ["full"]}),
+    ("Alpha always full buy after an eco.", "eco", {"kind": "buy", "buy": ["full"]}),
+    ("After a round loss Alpha rarely win the next round.", "round_loss", {"kind": "win"}),
+])
+def test_after_the_previous_round(line, after, measure):
+    r = one(line)
+    assert (r["after"], r["measure"], r.get("round_type")) == (after, measure, None)
+
+
+def test_a_map_loss_is_not_a_round_loss():
+    assert "after" not in one("Alpha win the pistol after the loss of their first map.")
+
+
+def test_thrifty_is_a_win_on_a_light_buy_against_a_full_buy():
+    r = one("Alpha get a lot of thrifties.")
+    assert (r["measure"], r["buy"], r["opp_buy"]) == ({"kind": "win"}, ["eco", "semi-eco"], ["full"])
+
+
 def test_recent_and_anti_eco():
     r = one("Alpha win most anti-eco rounds lately.")
     assert (r["round_type"], r["after"], r["recent"]) == ("post-pistol", "pistol_win", True)
@@ -91,6 +112,46 @@ def test_bonus_round():
 def test_opponent_and_weakness():
     r = one("Bravo's defense is weak against Alpha.")
     assert (r["team"], r["opponent"], r["side"], r["claim"]) == ("Bravo", "Alpha", "defense", {"op": "below_league"})
+
+
+def test_an_agents_ability_early_on_a_side():
+    r = one("Their Sova recons early on attack.")
+    assert (r["side"], r["measure"]) == ("attack", {"kind": "cast", "abilities": ["recon-bolt"], "agent": "sova",
+                                                    "to_s": 20})
+
+
+def test_a_kind_of_utility_with_a_buy_and_a_time():
+    r = one("They rarely flash early on eco rounds.")
+    assert r["measure"]["abilities"][:2] == ["flashpoint", "curveball"] and r["measure"]["to_s"] == 20
+    assert (r["buy"], r["claim"]) == (["eco"], {"op": "at_most", "q": "rarely"})
+
+
+@pytest.mark.parametrize("line, measure", [
+    ("Their Viper mollies post-plant.", {"kind": "cast", "abilities": ["snake-bite"], "agent": "viper",
+                                         "after_plant": True}),
+    ("Their Viper mollies after the plant.", {"kind": "cast", "abilities": ["snake-bite"], "agent": "viper",
+                                              "after_plant": True}),
+    ("They smoke in the buy phase on defense.", {"kind": "cast", "abilities": ["dark-cover", "sky-smoke",
+                                                 "nebula-dissipate", "cloudburst", "poison-cloud", "ruse", "cove"],
+                                                 "to_s": 0}),
+    ("Raze satchels in the first 10 seconds.", {"kind": "cast", "abilities": ["blast-pack"], "agent": "raze",
+                                                "to_s": 10}),
+    ("Their Jett holds the Op on defense.", {"kind": "has_weapon", "weapon": "operator", "agent": "jett"}),
+])
+def test_casts_and_an_agents_weapon(line, measure):
+    assert one(line)["measure"] == measure
+
+
+@pytest.mark.parametrize("line, reason, what", [
+    ("Their Omen smokes A in the first 20 seconds.", "not in the data", "where the utility landed"),
+    ("They use ultimates on eco rounds.", "in the data, no detector yet", "a team's ultimates"),
+    ("Their Jett ults on attack.", "not in the data", "Jett's ultimate (Blade Storm is never recorded)"),
+    ("They use utility to deny plants.", "in the data, no detector yet", "utility in general"),
+    ("Their Jett flashes early.", "not read", "Jett has no flash"),
+])
+def test_utility_the_data_cannot_count(line, reason, what):
+    r = one(line)
+    assert r["reason"] == reason and r["what"].startswith(what)
 
 
 @pytest.mark.parametrize("line, reason", [
