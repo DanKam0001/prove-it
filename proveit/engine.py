@@ -146,6 +146,14 @@ def clean_user_sql(sql: str) -> str:
 
 # ---------------------------------------------------------------- the check
 
+def known_names(con: sqlite3.Connection) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Team and player names in the store. The parser needs them; they are never written to disk."""
+    teams = tuple(r[0] for r in run(con, "SELECT DISTINCT team FROM team_maps ORDER BY team"))
+    players = tuple(r[0] for r in run(con, "SELECT DISTINCT player FROM round_players WHERE player IS NOT NULL "
+                                           "ORDER BY player"))
+    return teams, players
+
+
 def latest_day(con: sqlite3.Connection, team: str) -> str | None:
     row = run(con, "SELECT max(played_on) FROM team_rounds WHERE team = ?", (team,))
     return row[0][0] if row else None

@@ -1,0 +1,3433 @@
+{
+ "made_by": "python -m proveit.eval --cold",
+ "made_at": "2026-12-07T12:49:42+00:00",
+ "sha256": {
+  "code": "02125ee88de9bed25a2ed12656fd8899c7e643653fa0026b3dc23c2fb14adddd",
+  "rules": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
+  "hunches": "4d2fff1817265f7a69b672d6f01f04a40d71f36b29e2878ad40aa6956fcc3dc2"
+ },
+ "cold_run": {
+  "lines": 91,
+  "readings_parsed": 103,
+  "parse_s": 0.064,
+  "check_s": 2.663,
+  "total_s": 2.727
+ },
+ "items": {
+  "p01": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Fnatic",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.4792
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 22,
+     "n": 38
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 22,
+     "n": 38
+    }
+   ]
+  },
+  "p02": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "G2 Esports",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.5592
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 435,
+     "n": 774
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 435,
+     "n": 774
+    }
+   ]
+  },
+  "p03": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "G2 Esports",
+     "opponent": null,
+     "side": null,
+     "map": "ascent",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "map_win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 11,
+     "n": 12
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 11,
+     "n": 12
+    }
+   ]
+  },
+  "p04": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "shot-calling and decisions"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p05": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Rex Regum Qeon",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.466
+     }
+    },
+    {
+     "observable": true,
+     "team": "Rex Regum Qeon",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.463
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 12,
+     "n": 46
+    },
+    {
+     "stamp": "SUPPORTED",
+     "x": 4,
+     "n": 10
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 12,
+     "n": 46
+    },
+    {
+     "stamp": "SUPPORTED",
+     "x": 4,
+     "n": 10
+    }
+   ]
+  },
+  "p06": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Fnatic",
+     "opponent": null,
+     "side": null,
+     "map": "split",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "map_win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.8333
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 3
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 3
+    }
+   ]
+  },
+  "p07": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Paper Rex",
+     "opponent": null,
+     "side": "attack",
+     "map": "pearl",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.82
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 19,
+     "n": 23
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 19,
+     "n": 23
+    }
+   ]
+  },
+  "p08": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Gen.G",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.77
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 115,
+     "n": 215
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 115,
+     "n": 215
+    }
+   ]
+  },
+  "p09": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Sentinels",
+     "opponent": null,
+     "side": null,
+     "map": "sunset",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "map_win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 5,
+     "n": 8
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 5,
+     "n": 8
+    }
+   ]
+  },
+  "p10": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "playstyle"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p11": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "map pool share"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p12": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "map bans"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p13": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "playstyle"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p14": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "pace (fast hits and default rounds)"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p15": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "G2 Esports",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": 2,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 43,
+     "n": 72
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 80,
+     "n": 144
+    }
+   ]
+  },
+  "p16": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Paper Rex",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": 2,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 10
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 10
+    }
+   ]
+  },
+  "p17": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "plans"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p18": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "G2 Esports",
+     "opponent": null,
+     "side": null,
+     "map": "icebox",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "role_count",
+      "role": "duelist",
+      "max": 0
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 4
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 4
+    }
+   ]
+  },
+  "p19": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "weapon mix in a buy (three stingers)"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p20": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "decisions"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p21": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Fnatic",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "plant_time",
+      "window": "late"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 68,
+     "n": 136
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 68,
+     "n": 136
+    }
+   ]
+  },
+  "p22": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "the opponent's mistakes"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p23": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "G2 Esports",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_most",
+      "q": "not_usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 435,
+     "n": 774
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 435,
+     "n": 774
+    }
+   ]
+  },
+  "p24": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "about a player",
+     "what": "Alfajer (one player, not the team)"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p25": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not read",
+     "what": "no claim the grammar can read: try a team, a side or round, and a verb such as win, plant, go B or play"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 104,
+     "n": 212
+    }
+   ]
+  },
+  "p26": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Paper Rex",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.8333
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 94,
+     "n": 165
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 94,
+     "n": 165
+    }
+   ]
+  },
+  "p27": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "about a player",
+     "what": "one player"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p28": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "why a team played the way it did and playstyle"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p29": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Fnatic",
+     "opponent": null,
+     "side": null,
+     "map": "sunset",
+     "half": 2,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 2,
+     "n": 3
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 2,
+     "n": 3
+    }
+   ]
+  },
+  "p30": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 250,
+     "n": 475
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 250,
+     "n": 475
+    }
+   ]
+  },
+  "p31": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 48,
+     "n": 90
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 48,
+     "n": 90
+    }
+   ]
+  },
+  "p32": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": "100 Thieves",
+     "side": null,
+     "map": "haven",
+     "half": null,
+     "round_type": "bonus",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "opp_buy",
+      "buy": [
+       "eco"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 0,
+     "n": 2
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 0,
+     "n": 2
+    }
+   ]
+  },
+  "p33": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 250,
+     "n": 475
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 250,
+     "n": 475
+    }
+   ]
+  },
+  "p34": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "utility use"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p35": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "agents",
+      "all": [
+       "viper",
+       "omen"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": true,
+     "team": "Sentinels",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "agents",
+      "all": [
+       "viper",
+       "omen"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 17,
+     "n": 45
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 33,
+     "n": 73
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 17,
+     "n": 45
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 33,
+     "n": 73
+    }
+   ]
+  },
+  "p36": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not read",
+     "what": "no claim the grammar can read: try a team, a side or round, and a verb such as win, plant, go B or play"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 40,
+     "n": 76
+    }
+   ]
+  },
+  "p37": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "map pool share"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p38": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "map bans"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p40": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "NRG",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.6667
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 270,
+     "n": 497
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 270,
+     "n": 497
+    }
+   ]
+  },
+  "p41": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "NRG",
+     "opponent": "G2 Esports",
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": true,
+     "team": "NRG",
+     "opponent": "G2 Esports",
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": "post-pistol",
+     "after": "pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 8
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 3
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 8
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 3
+    }
+   ]
+  },
+  "p42": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "G2 Esports",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": 2,
+     "round_type": "post-pistol",
+     "after": "pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 38,
+     "n": 43
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 38,
+     "n": 43
+    }
+   ]
+  },
+  "p43": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "map bans"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 5,
+     "n": 8
+    }
+   ]
+  },
+  "p44": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "NRG",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": true,
+     "team": "NRG",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "post-pistol",
+     "after": "pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 52,
+     "n": 98
+    },
+    {
+     "stamp": "TRUE BUT NOT A TELL",
+     "x": 44,
+     "n": 52
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 52,
+     "n": 98
+    },
+    {
+     "stamp": "TRUE BUT NOT A TELL",
+     "x": 44,
+     "n": 52
+    }
+   ]
+  },
+  "p45": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "NRG",
+     "opponent": "Leviatán Esports",
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "plant"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TRUE BUT NOT A TELL",
+     "x": 50,
+     "n": 84
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 50,
+     "n": 84
+    }
+   ]
+  },
+  "p46": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Evil Geniuses",
+     "opponent": "LOUD (1)",
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": true,
+     "team": "LOUD (1)",
+     "opponent": "Evil Geniuses",
+     "side": null,
+     "map": null,
+     "half": 2,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 10
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 31,
+     "n": 59
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 10
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 31,
+     "n": 59
+    }
+   ]
+  },
+  "p47": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "MIBR (1)",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.6667
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 300,
+     "n": 577
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 300,
+     "n": 577
+    }
+   ]
+  },
+  "p48": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "100 Thieves",
+     "opponent": null,
+     "side": "attack",
+     "map": "lotus",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.8333
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 26,
+     "n": 50
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 26,
+     "n": 50
+    }
+   ]
+  },
+  "p49": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Evil Geniuses",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.6667
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 175,
+     "n": 390
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 175,
+     "n": 390
+    }
+   ]
+  },
+  "p50": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "setups"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 2,
+     "n": 2
+    },
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p51": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "map pool share"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p52": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "the opponent's mistakes and anti-strats"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p53": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "intent (chasing kills)"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p54": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Shopify Rebellion Gold",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 89,
+     "n": 158
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 89,
+     "n": 158
+    }
+   ]
+  },
+  "p55": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Team Liquid Visa",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    },
+    {
+     "observable": true,
+     "team": "Shopify Rebellion Gold",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 136,
+     "n": 216
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 89,
+     "n": 158
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 136,
+     "n": 216
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 89,
+     "n": 158
+    }
+   ]
+  },
+  "p56": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "map bans"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p57": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Team Liquid Visa",
+     "opponent": "Shopify Rebellion Gold",
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.7778
+     }
+    },
+    {
+     "observable": true,
+     "team": "Team Liquid Visa",
+     "opponent": "Shopify Rebellion Gold",
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "mid-round decisions"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 41,
+     "n": 94
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 8
+    },
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 41,
+     "n": 94
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 8
+    },
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p58": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Shopify Rebellion Gold",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "buy",
+      "buy": [
+       "eco"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "ultimates"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 76,
+     "n": 1601
+    },
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p59": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Team Liquid Visa",
+     "opponent": null,
+     "side": null,
+     "map": "haven",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "map_win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 15,
+     "n": 21
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 15,
+     "n": 21
+    }
+   ]
+  },
+  "p60": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Shopify Rebellion Gold",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 89,
+     "n": 158
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 89,
+     "n": 158
+    }
+   ]
+  },
+  "p61": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "VISA KRÜ Blaze",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": 2,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": true,
+     "team": "VISA KRÜ Blaze",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "bonus",
+     "after": "pistol_and_post_pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 64,
+     "n": 103
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 59,
+     "n": 103
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 64,
+     "n": 103
+    },
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 59,
+     "n": 103
+    }
+   ]
+  },
+  "p62": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "VISA KRÜ Blaze",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": true,
+     "team": "VISA KRÜ Blaze",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "bonus",
+     "after": "pistol_and_post_pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.75
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 129,
+     "n": 206
+    },
+    {
+     "stamp": "CONTRADICTED",
+     "x": 59,
+     "n": 103
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 129,
+     "n": 206
+    },
+    {
+     "stamp": "CONTRADICTED",
+     "x": 59,
+     "n": 103
+    }
+   ]
+  },
+  "p63": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Karmine Corp GC",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "role_count",
+      "role": "sentinel",
+      "max": 0
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "observable": true,
+     "team": "Karmine Corp GC",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 11,
+     "n": 48
+    },
+    {
+     "stamp": "TRUE BUT NOT A TELL",
+     "x": 30,
+     "n": 48
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 11,
+     "n": 48
+    },
+    {
+     "stamp": "TRUE BUT NOT A TELL",
+     "x": 30,
+     "n": 48
+    }
+   ]
+  },
+  "p64": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "VISA KRÜ Blaze",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "has_weapon",
+      "weapon": "operator"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 216,
+     "n": 997
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 216,
+     "n": 997
+    }
+   ]
+  },
+  "p65": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "map bans"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "p66": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9 GC",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.6667
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 121,
+     "n": 221
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 121,
+     "n": 221
+    }
+   ]
+  },
+  "p67": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9 GC",
+     "opponent": null,
+     "side": "defense",
+     "map": "split",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.5833
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 13,
+     "n": 24
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 13,
+     "n": 24
+    }
+   ]
+  },
+  "p68": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "protecting a lead"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "c01": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": "post-pistol",
+     "after": "pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "site",
+      "site": "B"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 8,
+     "n": 20
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 8,
+     "n": 20
+    }
+   ]
+  },
+  "c02": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "post-pistol",
+     "after": "pistol_loss",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "buy",
+      "buy": [
+       "semi-eco",
+       "semi-buy"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 10,
+     "n": 42
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 10,
+     "n": 42
+    }
+   ]
+  },
+  "c03": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "has_weapon",
+      "weapon": "operator"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "always"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 96,
+     "n": 486
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 96,
+     "n": 486
+    }
+   ]
+  },
+  "c04": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "first_kill"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 471,
+     "n": 961
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 471,
+     "n": 961
+    }
+   ]
+  },
+  "c05": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_most",
+      "q": "rarely"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 121,
+     "n": 345
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 121,
+     "n": 345
+    }
+   ]
+  },
+  "c06": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 248,
+     "n": 364
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 248,
+     "n": 364
+    }
+   ]
+  },
+  "c07": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "fakes"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "c08": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": null,
+     "map": "icebox",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "agents",
+      "all": [
+       "viper"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 4
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 4,
+     "n": 4
+    }
+   ]
+  },
+  "c09": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "plant_time",
+      "window": "fast"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 54,
+     "n": 364
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 54,
+     "n": 364
+    }
+   ]
+  },
+  "c10": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9 GC",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 10,
+     "n": 21
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 10,
+     "n": 21
+    }
+   ]
+  },
+  "c11": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9 GC",
+     "opponent": null,
+     "side": "attack",
+     "map": "haven",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "site",
+      "site": "A"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 16,
+     "n": 28
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 16,
+     "n": 28
+    }
+   ]
+  },
+  "c12": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Cloud9 GC",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "post-pistol",
+     "after": "pistol_loss",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "buy",
+      "buy": [
+       "eco"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 21,
+     "n": 21
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "SUPPORTED",
+     "x": 21,
+     "n": 21
+    }
+   ]
+  },
+  "c13": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "in the data, no detector yet",
+     "what": "lurks"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "c14": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Sentinels",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "fk_weapon",
+      "weapon": "operator"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 16,
+     "n": 416
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 16,
+     "n": 416
+    }
+   ]
+  },
+  "c15": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "G2 Esports",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "bonus",
+     "after": "pistol_and_post_pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 29,
+     "n": 72
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 29,
+     "n": 72
+    }
+   ]
+  },
+  "c16": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "NRG",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "post-pistol",
+     "after": "pistol_loss",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "buy",
+      "buy": [
+       "eco"
+      ]
+     },
+     "claim": {
+      "op": "at_most",
+      "q": "never"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 39,
+     "n": 46
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 39,
+     "n": 46
+    }
+   ]
+  },
+  "c17": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Paper Rex",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "map",
+     "measure": {
+      "kind": "role_count",
+      "role": "duelist",
+      "min": 2
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 9,
+     "n": 15
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 9,
+     "n": 15
+    }
+   ]
+  },
+  "c18": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Fnatic",
+     "opponent": null,
+     "side": "attack",
+     "map": "split",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "site",
+      "site": "B"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 15,
+     "n": 28
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 15,
+     "n": 28
+    }
+   ]
+  },
+  "c19": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "MIBR (1)",
+     "opponent": null,
+     "side": "defense",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "first_death"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 279,
+     "n": 593
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TOO FEW ROUNDS",
+     "x": 279,
+     "n": 593
+    }
+   ]
+  },
+  "c20": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Leviatán Esports",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "post-pistol",
+     "after": "pistol_win",
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "TRUE BUT NOT A TELL",
+     "x": 39,
+     "n": 42
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "TRUE BUT NOT A TELL",
+     "x": 39,
+     "n": 42
+    }
+   ]
+  },
+  "c21": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Evil Geniuses",
+     "opponent": null,
+     "side": null,
+     "map": "bind",
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": true,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 4,
+     "n": 17
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 4,
+     "n": 17
+    }
+   ]
+  },
+  "c22": {
+   "readings": [
+    {
+     "observable": false,
+     "reason": "not in the data",
+     "what": "comms"
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CAN'T OBSERVE"
+    }
+   ]
+  },
+  "c23": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "Sentinels",
+     "opponent": null,
+     "side": "attack",
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": true,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "plant_time",
+      "window": "late"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 145,
+     "n": 541
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 145,
+     "n": 541
+    }
+   ]
+  },
+  "c24": {
+   "readings": [
+    {
+     "observable": true,
+     "team": "KRÜ Esports",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": "pistol",
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "round",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "about",
+      "value": 0.6
+     }
+    }
+   ],
+   "cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 44,
+     "n": 90
+    }
+   ],
+   "hand_cards": [
+    {
+     "stamp": "CONTRADICTED",
+     "x": 44,
+     "n": 90
+    }
+   ]
+  }
+ }
+}
