@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof",
- "made_at": "2026-12-07T13:07:23+00:00",
+ "made_at": "2026-12-07T13:09:14+00:00",
  "rules_sha256": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
  "sample_floor": 8,
  "interval_z": 1.6448536269514722,

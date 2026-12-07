@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check)",
- "made_at": "2026-12-07T13:07:26+00:00",
+ "made_at": "2026-12-07T13:09:17+00:00",
  "doc": "# G2 Esports\n- They are strong on defense.\n- They are strong on Ascent.\n- They go B after winning the pistol on attack.\n- They win most pistol rounds against Cloud9.\n- They love to fake A before hitting B.\n",
  "error": null,
  "cards": [
@@ -22,7 +22,7 @@
    "base_n": 6775,
    "why": "the whole interval is above the league rate",
    "unit": "round",
-   "ms": 42.6,
+   "ms": 41.2,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4632,7 +4632,7 @@
    "base_n": 52,
    "why": "the whole interval is above the league rate",
    "unit": "map",
-   "ms": 6.2,
+   "ms": 5.4,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4754,7 +4754,7 @@
    "base_n": 290,
    "why": "the whole interval is below 0.5",
    "unit": "round",
-   "ms": 17.4,
+   "ms": 16.5,
    "reading": {
     "observable": true,
     "team": "G2 Esports",

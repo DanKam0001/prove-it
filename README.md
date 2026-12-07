@@ -1,0 +1,154 @@
+# Prove It
+
+Coaches' scouting hunches, fact-checked on real GRID rounds: rate, n, 90% interval and league base rate per claim.
+Thin Game Changers samples get "too few rounds", not a guess.
+
+Paste a scouting doc. Every line becomes a claim and every claim gets a stamped card. The card shows the rate, n,
+the 90% Wilson interval, the league's base rate for the same thing, the SQL that counted it, and one tile per round
+behind it. Prove It checks claims; it does not write them. When the data cannot see something, it says so instead
+of guessing.
+
+Every number in this file comes from [proof_results/SUMMARY.md](proof_results/SUMMARY.md), which
+`python -m proveit.proof` writes by running the product on the round store.
+
+## The example doc
+
+The sheet opens with a scouting doc about G2 Esports. Checked through the app's own `/api/check` route
+([demo.json](proof_results/demo.json)):
+
+| Line | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---:|---:|---:|---:|
+| They are strong on defense. | SUPPORTED | 442 of 760 rounds | 0.582 | 0.552-0.611 | 0.491 (3327 of 6775) |
+| They are strong on Ascent. | SUPPORTED | 11 of 12 maps | 0.917 | 0.699-0.981 | 0.500 (26 of 52) |
+| They go B after winning the pistol on attack. | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
+| They win most pistol rounds against Cloud9. | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
+| They love to fake A before hitting B. | CAN'T OBSERVE | | | | not in the data |
+
+10 of 14 looks like "most", but the interval still reaches below half, so the card refuses to call it. A fake is a
+plan, and GRID records what happened, not what a team meant.
+
+## The stamps
+
+The rules are fixed in [rules.md](rules.md) before any claim is checked, and `proveit/rules.py` is the only place the
+code reads a threshold from. The values in force ([rules.json](proof_results/rules.json)):
+
+- A claim's words set the rate it asserts: always 0.85, almost always 0.75, usually 0.5, often 0.35, sometimes 0.2,
+  rarely 0.2, never 0.1. "Strong" and "weak" compare the team with its league's base rate.
+- Below the sample floor of 8, the card says **TOO FEW ROUNDS** and shows no verdict.
+- **SUPPORTED** when the whole 90% interval clears the claimed rate; **CONTRADICTED** when the whole interval misses
+  it; otherwise **TOO FEW ROUNDS**, because the rounds cannot tell yet.
+- **TRUE BUT NOT A TELL**: supported, but the league's base rate sits inside the team's interval, so every team does
+  it about as often and it tells a coach nothing about this opponent.
+- **STALE**: the team's last 90 days say the opposite of its whole record.
+- **CAN'T OBSERVE**, with a reason: "not in the data" (fakes, intent, comms, map bans), "in the data, no detector
+  yet" (lurks, setups, map pool), or "about a player" (Prove It checks teams, sides, agents and roles only).
+- A stopped store or bad SQL gives a **DATA ERROR** card with the message, never a blank page.
+
+What it can count: wins by side, map and half; map wins; pistol, post-pistol (anti-eco) and bonus rounds after a
+pistol win or loss; plant site and plant timing; first kills and first deaths; opening kills with a weapon; the
+Operator and other weapons at the end of the buy phase; buy type for the team and its opponent; agents and role
+counts. [FIELDS.md](FIELDS.md) lists every field and where it comes from in the feed.
+
+## The data
+
+The round store is built from the GRID VALORANT feeds in the hackathon's starter repo
+([data_scale.json](proof_results/data_scale.json)):
+
+- 857 VALORANT series listed, 856 ingested; 1969 maps and 40278 rounds counted; 297506 kills; 54994 plants.
+- Dates (UTC): 2025-01-16T22:00:00Z to 2026-09-02T23:30:00Z.
+- 12 leagues: VCT Americas 2025, Masters 2025 and Game Changers by region. League base rates are per league.
+- Left out: 98 of 2081 games GRID marked invalid, and 14 maps whose round winners do not add up to a score a map can
+  end on. 12 maps whose round numbers skip were renumbered in play order. Rolled-back rounds are dropped.
+- All five store integrity checks return 0 rows ([integrity.json](proof_results/integrity.json)).
+
+The Game Changers leagues are much thinner than VCT: GC Oceania has 300 rounds, VCT Americas 2025 has 5540. The
+sample floor and the interval are what keep a thin league from producing a confident verdict.
+
+## How well it reads claims
+
+`python -m proveit.eval` scores the parser and the stamps against hand labels on 91 lines: 67 real public lines
+(match previews, articles, forum posts, each with its quote, URL and capture date in
+[eval/hunches.jsonl](eval/hunches.jsonl)) and 24 constructed ones, scored separately
+([eval.json](proof_results/eval.json)). The labels come from a separate counting script
+([eval/label_by_count.py](eval/label_by_count.py)) that reads the raw feeds, not the engine.
+
+| | Lines parsed right | Stamps agree | Always-SUPPORTED baseline |
+|---|---:|---:|---:|
+| Public | 59/67 | 74/80 | 10/80 |
+| Constructed | 24/24 | 24/24 | 1/24 |
+| All | 83/91 | 98/104 | 11/104 |
+
+The grammar was written with these lines in view, so this is a development set, not a held-out test. The 8 lines
+it gets wrong are listed with what went wrong in [RESULTS.md](RESULTS.md).
+
+## Run it on your own machine
+
+You need Python 3.12 (the proof run used 3.12.10, [timings.json](proof_results/timings.json)) and your own clone of
+the GRID data repo
+(`cloud9esports/stl-hackathon-2026-grid-starter`). Prove It never ships or downloads the data.
+
+```bash
+# 1. the data: put the clone next to this folder, or point STL_DATA_DIR at it
+git clone https://github.com/cloud9esports/stl-hackathon-2026-grid-starter ../stl-hackathon-2026-grid-starter
+
+# 2. the environment
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt      # macOS/Linux: .venv/bin/python
+
+# 3. the round store (local_data/rounds.sqlite, gitignored). Ingest is resumable and runs in chunks:
+#    rerun it until it prints "ingesting 0 series". At most 2 worker processes.
+.venv\Scripts\python.exe -m proveit.store.ingest --limit 100
+.venv\Scripts\python.exe -m proveit.store.derive
+
+# 4. the verdict sheet: open http://127.0.0.1:8000
+.venv\Scripts\python.exe -m proveit.app --port 8000
+```
+
+Then:
+
+```bash
+.venv\Scripts\python.exe -m pytest -q             # synthetic fixtures; passes with no data folder
+.venv\Scripts\python.exe -m proveit.eval          # scores from the committed parse cache
+.venv\Scripts\python.exe -m proveit.eval --cold   # re-parse and re-check every line on your store
+.venv\Scripts\python.exe -m proveit.proof         # rebuild everything in proof_results/
+```
+
+On the sheet: paste lines (a `# Team` heading sets the team for lines that say "they"), press Check, click a card to
+open its round strip. Each card's chips and SQL can be edited and rerun. "Open in DataGrip" writes the card's SQL to
+`queries/<claim-id>.sql` and opens it in DataGrip when it is installed. A CAN'T OBSERVE card whose reason is "in the
+data, no detector yet" can write `tasks/<claim-id>.md`: the claim, the fields, and the team's latest rounds by
+reference, to label and hand to whoever writes the detector.
+
+## From the IDE: the MCP server
+
+```bash
+.venv\Scripts\python.exe -m proveit.mcp_server   # stdio
+```
+
+Tools: `list_fields`, `check_claim`, `count_rounds`, `run_sql`. Add it to Junie or AI Assistant as an MCP server with
+that command and this folder as the working directory. Every answer is a count, a rate or a stamp, never a round row:
+`run_sql` reads only the two team tables, returns counts per group and refuses to group by series, game or round.
+
+## Continuous eval
+
+[.github/workflows/eval.yml](.github/workflows/eval.yml) runs the tests and the eval on every push and pull request,
+from the committed parse cache with synthetic fixtures (no GRID data in CI). `--no-worse-than
+proof_results/eval.json` fails the job if any score drops below the committed one.
+
+## What is in this repo, and what is not
+
+The GRID data is licensed for the hackathon. This repo holds code, rules, the public eval lines and their labels, and
+aggregates. It never holds a data file, an extract, a round table or a database built from the data: the round store
+lives in `local_data/`, which is gitignored, and `tests/test_licence.py` fails if any such file is tracked.
+`proof_results/` holds counts, rates and round references (series id, map, round number) only. No round data is sent
+to any model or outside service, and claims stay about teams, sides, agents and roles.
+
+## Layout
+
+- `proveit/store/`: ingest from the feeds, then derive one row per team per round (`team_rounds`) and per map.
+- `proveit/parse/`: the deterministic claim grammar. The same paste always gives the same chips.
+- `proveit/engine.py`, `proveit/stamps.py`: the SQL, the Wilson interval, the base rate and the stamp.
+- `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/mcp_server.py`: the MCP tools.
+- `proveit/eval.py`, `eval/`: the frozen lines, the hand labels and the scorer. `proveit/proof.py`: the proof run.
+
+Data: GRID esports data, from the Sky's The Limit hackathon starter repo. Licence for the code: [MIT](LICENSE).

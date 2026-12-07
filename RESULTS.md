@@ -1,0 +1,108 @@
+# Results
+
+Every number here is copied from a file in [proof_results/](proof_results/), written by `python -m proveit.proof`
+(run of 2026-12-07T13:09:14+00:00 UTC, [SUMMARY.md](proof_results/SUMMARY.md)). That command runs the real product
+on the round store built from the GRID feeds: it starts the app, sends the example doc through `/api/check`, scores
+the eval, runs the tests and checks the store. What failed or is not done yet is listed at the end.
+
+## 1. The example doc
+
+[demo.json](proof_results/demo.json) holds each card as the app returned it, with every counted round by reference
+(series id, map, round number, whether it matched).
+
+| Line | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---:|---:|---:|---:|
+| They are strong on defense. | SUPPORTED | 442 of 760 rounds | 0.582 | 0.552-0.611 | 0.491 (3327 of 6775) |
+| They are strong on Ascent. | SUPPORTED | 11 of 12 maps | 0.917 | 0.699-0.981 | 0.500 (26 of 52) |
+| They go B after winning the pistol on attack. | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
+| They win most pistol rounds against Cloud9. | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
+| They love to fake A before hitting B. | CAN'T OBSERVE | | | | not in the data |
+
+An empty paste gets 0 cards and the message "Nothing to check: paste one or more scouting lines.".
+
+## 2. Parser and stamps against the hand labels
+
+The eval set is 91 lines: 67 real public lines, each with its verbatim quote, source URL and capture date, and 24
+constructed lines, marked `source: "constructed"` and scored separately ([eval.json](proof_results/eval.json)). The
+hand labels (104 readings) come from [eval/label_by_count.py](eval/label_by_count.py), a plain counting script over
+the raw feeds that shares no code with the engine. Git dates: `eval/hunches.jsonl` first committed
+2026-12-07T22:54:08+11:00, `eval/labels.json` 2026-12-07T23:25:45+11:00, the parser folder 2026-12-07T23:49:25+11:00.
+
+**The grammar was written with these lines in view: this is a development set, not a held-out test.**
+
+| | Lines parsed right | Readings matched | Stamps agree | Always-SUPPORTED baseline |
+|---|---:|---:|---:|---:|
+| Public | 59/67 (88.1%) | 73 of 80 | 74/80 (92.5%) | 10/80 (12.5%) |
+| Constructed | 24/24 (100.0%) | 24 of 24 | 24/24 (100.0%) | 1/24 (4.2%) |
+| All | 83/91 (91.2%) | 97 of 104 | 98/104 (94.2%) | 11/104 (10.6%) |
+
+Confusion matrix, all lines (rows: hand label; columns: the stamp Prove It gave):
+
+| Label \ Stamp | SUPPORTED | CONTRADICTED | TOO FEW ROUNDS | TRUE BUT NOT A TELL | CAN'T OBSERVE | no reading |
+|---|---:|---:|---:|---:|---:|---:|
+| SUPPORTED | 11 | | | | | |
+| CONTRADICTED | | 23 | | 1 | | |
+| TOO FEW ROUNDS | 1 | | 32 | | 3 | 1 |
+| TRUE BUT NOT A TELL | | | | 3 | | |
+| CAN'T OBSERVE | | | | | 29 | |
+
+The cold run (parse and check all 91 lines on the store) took 2.685 s. With the committed parse cache the eval
+takes 0.01 s and needs no data, which is how CI runs it.
+
+## 3. What it gets wrong
+
+The parser misreads 8 lines (p15, p23, p25, p36, p43, p45, p50, p58). Two of them still get the right stamp; six
+stamps disagree with the label:
+
+| Line | Text | What the parser did | Label -> stamp |
+|---|---|---|---|
+| p15 | "G2 further extended their lead with the second pistol win of the series" | read "second pistol" as the second-half pistol only | TOO FEW ROUNDS -> **SUPPORTED** |
+| p45 | "The defense was so suffocating that LEVIATÁN was only able to plant a handful of times" | missed "only ... a handful": read "plants usually" instead of "rarely" | CONTRADICTED -> **TRUE BUT NOT A TELL** |
+| p25 | "FNATIC's defense put on a show, with their young gun kaajak really coming alive." | did not read "put on a show" as strong | TOO FEW ROUNDS -> CAN'T OBSERVE |
+| p36 | "Sentinels found an edge over C9 on defense" | did not read "found an edge" as strong | TOO FEW ROUNDS -> CAN'T OBSERVE |
+| p50 | "C9 bind looked kinda insane. They had a different setup every round and really outplayed everyone" | kept the setups refusal, missed the map-win claim | TOO FEW ROUNDS -> CAN'T OBSERVE |
+| p43 | "G2 banned their opponent's best map, Bind" | kept the ban refusal, missed the claim about the opponent's Bind | TOO FEW ROUNDS -> no reading |
+| p23 | "Apart from a few eco rounds they managed to win, G2 weren't able to put much together on their attack." | read "not usually" instead of "below the league" | stamp agrees |
+| p58 | "Shopify went all-in on an eco, investing three ultimates" | added an eco-buy claim next to the ultimates refusal | stamp agrees |
+
+The two in bold are the errors that matter: the card gives a verdict the rounds do not back. p15 is the one wrong
+SUPPORTED in the set. The other four fail safe: the card refuses instead of guessing.
+
+## 4. The store against the raw feeds
+
+For all 104 hand readings, the engine's count on the store and the counting script's count on the raw feeds are
+identical: 104 of 104 (stamp, x and n). This cross-check found one real bug during the build: on maps whose round
+numbers were closed up, the store looked players up by the renumbered round. It was fixed before this run.
+
+The five store integrity checks all return 0 rows ([integrity.json](proof_results/integrity.json)): every round has
+exactly one winner, every team-round a side, every plant a site, every map's rounds add up, every map one winner.
+
+## 5. Data scale
+
+From [data_scale.json](proof_results/data_scale.json): 857 VALORANT series listed, 856 ingested; 1969 maps and 40278
+rounds counted (80556 team-rounds); 297506 kills; 54994 plants; 160 team ids; 2025-01-16T22:00:00Z to
+2026-09-02T23:30:00Z. Left out or fixed: 98 of 2081 games GRID marked invalid (in 39 series where every game is
+invalid); series 2855902, which has no games; 14 maps whose round winners do not add up to a legal score; 12 maps
+renumbered in play order. Ingest notes: rolled back 78 series, 86 rounds; rounds replayed 101 series, 442 rounds.
+
+## 6. Speed
+
+From [timings.json](proof_results/timings.json), on the app's own route: start-up 356.8 ms; the first Check of the
+example doc 89.6 ms in the server (104.7 ms round trip); the next 10 Checks a median of 72.8 ms (max 77.6 ms).
+
+## 7. Tests
+
+[tests.json](proof_results/tests.json): `62 passed in 2.99s`, exit code 0. They run on synthetic fixtures and pass
+with no data folder.
+
+## 8. Not done or not verified yet
+
+- Ability casts: the store holds 0 ([data_scale.json](proof_results/data_scale.json) `ability_casts`), so utility
+  claims are CAN'T OBSERVE "in the data, no detector yet".
+- The store reads map names from the series metadata, with the feed as a fallback; FIELDS.md describes the feed's
+  own map name. A re-ingest with the feed first is pending.
+- The sheet at 1920x1080 and its print preview have not been checked yet.
+- Not built yet: the hosted read-only snapshot, the eval page, the minimap, the date-split chip, the Cloud9 second
+  act.
+- The JetBrains tool steps (DataGrip data source, MCP in the IDE, the Air detector session, the headless Junie CI
+  agent and branch protection) are listed in [JETBRAINS_TODO.md](JETBRAINS_TODO.md); the code side of each is built.

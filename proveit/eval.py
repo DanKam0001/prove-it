@@ -130,7 +130,7 @@ def _pred_stamps(hand: list[dict], got: list[dict], cards: list[dict]) -> list[s
 def score(cache: dict, items: list[dict], labels: dict) -> dict:
     parse = {s: Counter() for s in SOURCES}
     stamp = {s: {"matrix": {}, "labels": 0, "agree": 0, "baseline": 0} for s in SOURCES}
-    misses, hand_check = [], {"readings": 0, "identical": 0, "differ": []}
+    misses, stamp_misses, hand_check = [], [], {"readings": 0, "identical": 0, "differ": []}
     for it in items:
         src, iid = it["source"], it["id"]
         c = cache["items"][iid]
@@ -149,10 +149,12 @@ def score(cache: dict, items: list[dict], labels: dict) -> dict:
         if want_n != got_n:
             misses.append({"id": iid, "source": src, "text": it["text"], "want": want_n, "got": got_n})
         lab = labels.get(iid, [])
-        for pred, want in zip(_pred_stamps(hand, got, c["cards"]), lab):
+        for k, (pred, want) in enumerate(zip(_pred_stamps(hand, got, c["cards"]), lab)):
             s = stamp[src]
             s["labels"] += 1
             s["agree"] += pred == want["stamp"]
+            if pred != want["stamp"]:
+                stamp_misses.append({"id": iid, "source": src, "reading": k, "label": want["stamp"], "got": pred})
             s["baseline"] += want["stamp"] == stamps.SUPPORTED
             row = s["matrix"].setdefault(want["stamp"], {})
             row[pred] = row.get(pred, 0) + 1
@@ -173,7 +175,8 @@ def score(cache: dict, items: list[dict], labels: dict) -> dict:
             tgt = stamp["all"]["matrix"].setdefault(lab_stamp, {})
             for pred, n in row.items():
                 tgt[pred] = tgt.get(pred, 0) + n
-    return {"parse": parse_out, "stamp": stamp, "engine_vs_labels": hand_check, "misses": misses}
+    return {"parse": parse_out, "stamp": stamp, "engine_vs_labels": hand_check, "misses": misses,
+            "stamp_misses": stamp_misses}
 
 
 def first_commit(path: str) -> str | None:
@@ -206,6 +209,8 @@ def report(res: dict) -> str:
     for d in hc["differ"]:
         out.append(f"    {d['id']}#{d['reading']}: store {d['store']} raw feeds {d['raw_feeds']}")
     out.append(f"misses ({len(res['misses'])}): " + " ".join(m["id"] for m in res["misses"]))
+    out.append(f"stamp misses ({len(res['stamp_misses'])}): " + " ".join(
+        f"{m['id']}#{m['reading']} {m['label']} -> {m['got']}" for m in res["stamp_misses"]))
     cr = res["cold_run"]
     out.append(f"cold run: {cr['lines']} lines, parse {cr['parse_s']}s + check {cr['check_s']}s "
                f"= {cr['total_s']}s ({res['cache']['made_at']}); this run {res['this_run_s']}s"

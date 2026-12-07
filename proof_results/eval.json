@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.eval",
- "run_at": "2026-12-07T13:07:26+00:00",
+ "run_at": "2026-12-07T13:09:17+00:00",
  "note": "The grammar was written with these lines in view: this is a development set, not a held-out test. Public and constructed lines are scored separately.",
  "cache": {
   "used": true,
@@ -358,6 +358,50 @@
      "cant": "in the data, no detector yet"
     }
    ]
+  }
+ ],
+ "stamp_misses": [
+  {
+   "id": "p15",
+   "source": "public",
+   "reading": 0,
+   "label": "TOO FEW ROUNDS",
+   "got": "SUPPORTED"
+  },
+  {
+   "id": "p25",
+   "source": "public",
+   "reading": 0,
+   "label": "TOO FEW ROUNDS",
+   "got": "CAN'T OBSERVE"
+  },
+  {
+   "id": "p36",
+   "source": "public",
+   "reading": 0,
+   "label": "TOO FEW ROUNDS",
+   "got": "CAN'T OBSERVE"
+  },
+  {
+   "id": "p43",
+   "source": "public",
+   "reading": 1,
+   "label": "TOO FEW ROUNDS",
+   "got": "NO READING"
+  },
+  {
+   "id": "p45",
+   "source": "public",
+   "reading": 0,
+   "label": "CONTRADICTED",
+   "got": "TRUE BUT NOT A TELL"
+  },
+  {
+   "id": "p50",
+   "source": "public",
+   "reading": 0,
+   "label": "TOO FEW ROUNDS",
+   "got": "CAN'T OBSERVE"
   }
  ]
 }

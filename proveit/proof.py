@@ -299,6 +299,8 @@ def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | 
         evl = ev["engine_vs_labels"]
         out += [f"- Store vs raw-feed counts on the hand readings: {evl['identical']} of {evl['readings']} identical.",
                 f"- Lines the parser gets wrong: {', '.join(m['id'] for m in ev['misses'])}.",
+                "- Stamps that disagree with the label (line#reading: label -> stamp given): "
+                + "; ".join(f"{m['id']}#{m['reading']}: {m['label']} -> {m['got']}" for m in ev["stamp_misses"]) + ".",
                 f"- Cold run (parse + check every line): {ev['cold_run']['total_s']} s; this run "
                 f"{'used the cache' if ev['cache']['used'] else 'was cold'}: {ev['this_run_s']} s.", ""]
     if tests:

@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-07T13:07:23+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-07T13:09:14+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -58,9 +58,9 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 385.6 ms.
-- First Check of the 6-line doc: 95.7 ms in the server, 111.4 ms round trip.
-- Next 10 Checks: median 75.0 ms in the server (max 86.6 ms), median 89.5 ms round trip.
+- Start-up (name tables and grammar): 356.8 ms.
+- First Check of the 6-line doc: 89.6 ms in the server, 104.7 ms round trip.
+- Next 10 Checks: median 72.8 ms in the server (max 77.6 ms), median 87.4 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -71,8 +71,9 @@ The grammar was written with these lines in view: this is a development set, not
 - constructed: lines parsed right 24/24 (100.0%); readings matched 24 of 24 hand readings (24 parsed); stamps agree 24/24 (100.0%) vs always-SUPPORTED 1/24 (4.2%).
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
+- Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
 - Cold run (parse + check every line): 2.685 s; this run used the cache: 0.011 s.
 
 ## Tests (tests.json)
 
-`62 passed in 3.06s` (exit code 0).
+`62 passed in 2.99s` (exit code 0).
