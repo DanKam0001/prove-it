@@ -24,7 +24,7 @@ from proveit.sites import nearest_site
 TEAM_ROUNDS = """
 CREATE TABLE team_rounds (
     series_id TEXT, game_id TEXT, event TEXT, league TEXT, played_on TEXT, map TEXT,
-    round_num INTEGER, half INTEGER, round_type TEXT,
+    round_num INTEGER, grid_round INTEGER, half INTEGER, round_type TEXT,
     team TEXT, team_id TEXT, opponent TEXT, opponent_id TEXT, side TEXT, won INTEGER,
     pistol_won INTEGER, post_pistol_won INTEGER,
     buy TEXT, opp_buy TEXT, loadout INTEGER, opp_loadout INTEGER,
@@ -84,11 +84,24 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
         FROM rounds r JOIN games g ON g.game_id = r.game_id JOIN series s ON s.series_id = r.series_id
         WHERE g.valid = 1
         ORDER BY r.game_id, r.round_num""").fetchall()
-    winners = {(r[1], r[6]): r[11] for r in rounds}
+    by_game: dict[str, list] = defaultdict(list)
+    for r in rounds:
+        by_game[r[1]].append(r)
+    played, bad_score, renumbered = [], [], []
+    for gid, rs in by_game.items():
+        wins = Counter(r[11] for r in rs)
+        if not rules.map_can_end(*(sorted(wins.values(), reverse=True) + [0])[:2]):
+            bad_score.append(gid)
+            continue
+        if [r[6] for r in rs] != list(range(1, len(rs) + 1)):
+            renumbered.append(gid)
+        # rules.md section 1: rounds numbered in play order; GRID's own number is kept as grid_round
+        played += [(*r[:6], i, r[6], *r[7:]) for i, r in enumerate(rs, 1)]
+    winners = {(r[1], r[6]): r[12] for r in played}
     out, skipped = [], 0
     sites = {}
-    for (sid, gid, event, league, day, mp, rn, atk, dfn, atk_lo, def_lo, winner, win_type, planted, px, py, ps,
-         fk_team, fk_weapon) in rounds:
+    for (sid, gid, event, league, day, mp, rn, grid_rn, atk, dfn, atk_lo, def_lo, winner, win_type, planted, px, py,
+         ps, fk_team, fk_weapon) in played:
         if not atk or not dfn:
             skipped += 1
             continue
@@ -99,13 +112,13 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
         site = None
         if planted:
             site, _ = nearest_site(mp, px, py)
-            sites[(gid, rn)] = site
+            sites[(gid, grid_rn)] = site
         for tid, opp, side, lo, opp_lo in ((atk, dfn, "attack", atk_lo, def_lo), (dfn, atk, "defense", def_lo, atk_lo)):
             pw = winners.get((gid, start)) if start else None
             ppw = winners.get((gid, start + 1)) if start else None
             sq = squad.get((gid, rn, tid), {"agents": [], "weapons": set()})
             out.append((
-                sid, gid, event, league, day, mp, rn, half, rtype,
+                sid, gid, event, league, day, mp, rn, grid_rn, half, rtype,
                 names.get(tid, tid), tid, names.get(opp, opp), opp, side, int(winner == tid),
                 None if pw is None else int(pw == tid), None if ppw is None else int(ppw == tid),
                 "pistol" if rtype == "pistol" else rules.buy_type(lo),
@@ -118,24 +131,24 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
     con.execute("DROP TABLE IF EXISTS team_maps")
     con.execute(TEAM_ROUNDS)
     con.execute(TEAM_MAPS)
-    con.executemany(f"INSERT INTO team_rounds VALUES ({','.join('?' * 35)})", out)
+    con.executemany(f"INSERT INTO team_rounds VALUES ({','.join('?' * 36)})", out)
     con.executemany("UPDATE rounds SET plant_site=? WHERE game_id=? AND round_num=?",
                     [(s, g, r) for (g, r), s in sites.items()])
 
     maps = []
     per_map: dict[tuple, dict] = {}
     for row in out:
-        key = (row[1], row[10])
+        key = (row[1], row[11])
         m = per_map.setdefault(key, {"row": row, "won": 0, "lost": 0, "comps": Counter()})
-        m["won" if row[14] else "lost"] += 1
-        m["comps"][row[30]] += 1
+        m["won" if row[15] else "lost"] += 1
+        m["comps"][row[31]] += 1
     for (gid, tid), m in per_map.items():
         r = m["row"]
         if m["won"] == m["lost"]:
             continue
         comp = m["comps"].most_common(1)[0][0]
         agents = [a for a in comp.split(",") if a]
-        maps.append((r[0], gid, r[2], r[3], r[4], r[5], r[9], tid, r[11], r[12], m["won"], m["lost"],
+        maps.append((r[0], gid, r[2], r[3], r[4], r[5], r[10], tid, r[12], r[13], m["won"], m["lost"],
                      int(m["won"] > m["lost"]), comp, *_roles(agents)))
     con.executemany(f"INSERT INTO team_maps VALUES ({','.join('?' * 18)})", maps)
     for ix in ("team", "league", "map", "opponent"):
@@ -144,9 +157,11 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
     con.execute("CREATE TABLE IF NOT EXISTS store_meta (key TEXT PRIMARY KEY, value TEXT)")
     con.executemany("INSERT OR REPLACE INTO store_meta VALUES (?,?)", [
         ("rules_sha256", rules_hash()), ("derived_at", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())),
-        ("team_rounds", str(len(out))), ("team_maps", str(len(maps))), ("rounds_without_sides", str(skipped))])
+        ("team_rounds", str(len(out))), ("team_maps", str(len(maps))), ("rounds_without_sides", str(skipped)),
+        ("maps_score_impossible", ",".join(sorted(bad_score))), ("maps_renumbered", ",".join(sorted(renumbered)))])
     con.commit()
     return {"team_rounds": len(out), "team_maps": len(maps), "rounds_without_sides": skipped,
+            "maps_score_impossible": len(bad_score), "maps_renumbered": len(renumbered),
             "seconds": round(time.time() - t0, 1)}
 
 

@@ -44,6 +44,11 @@ class Rules:
             return None
         return (round_num - 1) % self.half_length + 1
 
+    def map_can_end(self, a: int, b: int) -> bool:
+        """Could a map finish a-b? First to half_length + 1 with a two-round lead, or a two-round overtime margin."""
+        hi, lo, need = max(a, b), min(a, b), self.half_length + 1
+        return (hi == need and lo <= need - 2) or (lo >= need - 1 and hi == lo + 2)
+
     def round_type(self, round_num: int) -> str:
         pos = self.round_in_half(round_num)
         if pos is None:

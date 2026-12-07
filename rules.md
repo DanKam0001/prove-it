@@ -13,6 +13,10 @@ A claim is always about one team; a player named in a claim is not checked (CAN'
 
 - A round counts only if GRID recorded its winner, its game belongs to a feed session GRID marked valid
   (`meta/games.csv` `session_valid`), and its game was not rolled back (`series-!started-game`).
+- A map counts only if its recorded round winners add up to a score a map can end on: first to `half_length + 1`
+  with the loser at least two behind, or a two-round overtime margin. Maps that fail this are left out whole.
+- Rounds are numbered in the order they were played. When GRID skips a round number (a round started and was
+  restarted with no result), the numbers are closed up, so round 13 is always the second-half pistol.
 - A team's **side** is the side GRID gives it in the full state at the end of the buy phase.
 - The **pistol** is the first round of each regulation half (rounds 1 and 13). The **post-pistol round** is the second
   round of a half (2 and 14). The **bonus window** is the third round of a half (3 and 15). Overtime rounds (25 and

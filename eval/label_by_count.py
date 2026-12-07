@@ -148,6 +148,13 @@ def read_series(sid: str) -> list[dict]:
     return out
 
 
+def map_can_end(wins: Counter, half: int) -> bool:
+    """rules.md section 1: first to half + 1 with a two-round lead, or a two-round overtime margin."""
+    sc = sorted(wins.values(), reverse=True) + [0]
+    hi, lo, need = sc[0], sc[1], half + 1
+    return (hi == need and lo <= need - 2) or (lo >= need - 1 and hi == lo + 2)
+
+
 def team_rows(raw: list[dict], meta: dict, rules: dict) -> tuple[list[dict], list[dict]]:
     """One row per team per round, one row per team per map."""
     half = rules["rounds"]["half_length"]
@@ -158,8 +165,12 @@ def team_rows(raw: list[dict], meta: dict, rules: dict) -> tuple[list[dict], lis
             by_game.setdefault(r["game"], []).append(r)
     for g, rs in by_game.items():
         gm = meta["valid_games"][g]
-        winner = {r["round"]: r["winner"] for r in rs}
         wins = Counter(r["winner"] for r in rs)
+        if not map_can_end(wins, half):
+            continue
+        # rounds numbered in play order: a round number GRID skipped is closed up
+        rs = [{**r, "round": i} for i, r in enumerate(sorted(rs, key=lambda r: r["round"]), 1)]
+        winner = {r["round"]: r["winner"] for r in rs}
         comps: dict[str, Counter] = {}
         for r in rs:
             plant = r.get("plant")

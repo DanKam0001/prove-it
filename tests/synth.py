@@ -7,7 +7,9 @@ Every VCT game is Alpha vs someone on haven, 24 rounds, Alpha attacks first:
   - Alpha wins rounds 1-13 when it is the series' odd game, else rounds 1-11 (11-13 loss).
   - Alpha plants on every attack round; plant at B on rounds 1-8, at A on 9-12.
   - Alpha gets the first kill on even rounds, with "operator" on rounds 2 and 4, else "vandal".
-GC: Delta vs Echo, 3 games on lotus, 24 rounds; Delta wins the odd rounds.
+GC: Delta vs Echo, 3 games on lotus, 24 rounds; Delta wins the odd rounds and round 24 (13-11).
+  Game g7's feed skips round number 11 (GRID numbers 1-10, 12-25): the store closes the gap.
+Bravo vs Charlie, game g8: a 14-6 score no map can end on, so the whole map is left out.
 """
 from __future__ import annotations
 
@@ -79,14 +81,23 @@ def build(path: Path) -> Path:
         con.execute("INSERT INTO games VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                     (gid, sid, 1, "Lotus", start, 1, 1, None, None, None, None))
         for rn in range(1, 25):
+            grid_rn = rn + 1 if (gid == "g7" and rn >= 11) else rn
             atk, dfn = ("4", "5") if rn <= 12 else ("5", "4")
-            winner = "4" if rn % 2 else "5"
+            winner = "4" if (rn % 2 or rn == 24) else "5"
             con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 29)})", (
-                sid, gid, rn, None, atk, dfn, 21000, 21000, 0, 0, winner, "opponentEliminated",
+                sid, gid, grid_rn, None, atk, dfn, 21000, 21000, 0, 0, winner, "opponentEliminated",
                 1, *LOTUS_C, 50.0, None, None, 0, 0, winner, None, None, "vandal", 10.0,
                 None, None, None, None))
-            _players(con, gid, rn, "4", OTHER_AGENTS, 21000)
-            _players(con, gid, rn, "5", ALPHA_AGENTS, 21000)
+            _players(con, gid, grid_rn, "4", OTHER_AGENTS, 21000)
+            _players(con, gid, grid_rn, "5", ALPHA_AGENTS, 21000)
+    con.execute("INSERT INTO series VALUES (?,?,?,?,?)", ("s8", "VCT Americas 2025", "Stage 1", "VCT Americas 2025",
+                                                          "2025-06-02T18:00:00Z"))
+    con.execute("INSERT INTO games VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                ("g8", "s8", 1, "Haven", "2025-06-02T18:00:00Z", 1, 1, None, None, None, None))
+    for rn in range(1, 21):
+        con.execute(f"INSERT INTO rounds VALUES ({','.join('?' * 29)})", (
+            "s8", "g8", rn, None, "2", "3", 21000, 21000, 0, 0, "2" if rn <= 14 else "3", "opponentEliminated",
+            0, None, None, None, None, None, 0, 0, "2", None, None, "vandal", 10.0, None, None, None, None))
     con.commit()
     derive(con)
     con.close()
