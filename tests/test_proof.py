@@ -15,6 +15,16 @@ def test_store_counts_and_integrity(tmp_path):
     assert {k: v["rows"] for k, v in integ["checks"].items()} == dict.fromkeys(proof.INTEGRITY, 0)
     casts = scale["ability_casts"]
     assert casts["kept"] > 0 and casts["ids_not_in_abilities_py"] == [] and casts["t_s"]["min"] <= casts["t_s"]["max"]
+    assert scale["map_frames"]["haven"] > 0 and scale["map_frames"]["lotus"] == 0
+
+
+def test_minimap_goes_in_as_counts_only():
+    # two floor cells, (0, 0) and (1, 0); the third point is off them
+    m = {"what": "w", "n": 3, "placed": 2, "maps": [{"map": "haven", "rounds": 3, "placed": 2, "path": "M0 0h8v4h-8z",
+                                                    "points": [[1.0, 1.0, 0], [5.5, 2.0, 1], [9.0, 1.0, 1]]}]}
+    assert proof._drawn(m) == {"what": "w", "rounds": 3, "rounds_placed": 2, "points": 3, "points_where_it_held": 2,
+                               "points_on_drawn_floor": 2, "maps": [{"map": "haven", "rounds": 3, "rounds_placed": 2}]}
+    assert proof._drawn({"why": "no", "maps": []}) == {"why": "no"}
 
 
 def test_rules_in_force_come_from_rules_md():

@@ -1,6 +1,6 @@
 {
- "made_by": "python -m proveit.proof (POST /api/check)",
- "made_at": "2026-12-07T13:56:58+00:00",
+ "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
+ "made_at": "2026-12-07T14:16:36+00:00",
  "doc": "# G2 Esports\n- They are strong on defense.\n- They are strong on Ascent.\n- They go B after winning the pistol on attack.\n- They win most pistol rounds against Cloud9.\n- They love to fake A before hitting B.\n",
  "error": null,
  "cards": [
@@ -23,7 +23,7 @@
    "why": "the whole interval is above the league rate",
    "prepare": "Prepare for it: won in 442 of 760 rounds, 90% interval 0.552-0.611.",
    "unit": "round",
-   "ms": 46.6,
+   "ms": 43.0,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4613,7 +4613,72 @@
      "hit": true
     }
    ],
-   "counted_hits": 442
+   "counted_hits": 442,
+   "minimap": {
+    "what": "Where the spike went down, in the counted rounds that had a plant",
+    "rounds": 760,
+    "rounds_placed": 495,
+    "points": 495,
+    "points_where_it_held": 191,
+    "points_on_drawn_floor": 495,
+    "maps": [
+     {
+      "map": "lotus",
+      "rounds": 146,
+      "rounds_placed": 97
+     },
+     {
+      "map": "haven",
+      "rounds": 130,
+      "rounds_placed": 84
+     },
+     {
+      "map": "ascent",
+      "rounds": 103,
+      "rounds_placed": 52
+     },
+     {
+      "map": "pearl",
+      "rounds": 94,
+      "rounds_placed": 71
+     },
+     {
+      "map": "split",
+      "rounds": 77,
+      "rounds_placed": 54
+     },
+     {
+      "map": "icebox",
+      "rounds": 42,
+      "rounds_placed": 21
+     },
+     {
+      "map": "corrode",
+      "rounds": 38,
+      "rounds_placed": 29
+     },
+     {
+      "map": "bind",
+      "rounds": 36,
+      "rounds_placed": 20
+     },
+     {
+      "map": "sunset",
+      "rounds": 34,
+      "rounds_placed": 21
+     },
+     {
+      "map": "abyss",
+      "rounds": 32,
+      "rounds_placed": 29
+     },
+     {
+      "map": "fracture",
+      "rounds": 28,
+      "rounds_placed": 17
+     }
+    ]
+   }
   },
   {
    "id": "they-are-strong-on-ascent-f37c30",
@@ -4634,7 +4699,7 @@
    "why": "the whole interval is above the league rate",
    "prepare": "Prepare for it: won the map in 11 of 12 maps, 90% interval 0.699-0.981.",
    "unit": "map",
-   "ms": 5.6,
+   "ms": 5.2,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4736,7 +4801,10 @@
      "hit": true
     }
    ],
-   "counted_hits": 11
+   "counted_hits": 11,
+   "minimap": {
+    "why": "A claim about whole maps has no positions to draw."
+   }
   },
   {
    "id": "they-go-b-after-winning-the-pistol-on-at-a2a1af",
@@ -4757,7 +4825,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Prepare instead for what the rounds show: planted B in 12 of 34 rounds (0.353), not at least 0.5 (usually).",
    "unit": "round",
-   "ms": 16.4,
+   "ms": 17.9,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4993,7 +5061,72 @@
      "hit": false
     }
    ],
-   "counted_hits": 12
+   "counted_hits": 12,
+   "minimap": {
+    "what": "Where the spike went down, in the counted rounds that had a plant",
+    "rounds": 34,
+    "rounds_placed": 34,
+    "points": 34,
+    "points_where_it_held": 12,
+    "points_on_drawn_floor": 34,
+    "maps": [
+     {
+      "map": "ascent",
+      "rounds": 7,
+      "rounds_placed": 7
+     },
+     {
+      "map": "lotus",
+      "rounds": 5,
+      "rounds_placed": 5
+     },
+     {
+      "map": "pearl",
+      "rounds": 5,
+      "rounds_placed": 5
+     },
+     {
+      "map": "haven",
+      "rounds": 4,
+      "rounds_placed": 4
+     },
+     {
+      "map": "fracture",
+      "rounds": 3,
+      "rounds_placed": 3
+     },
+     {
+      "map": "corrode",
+      "rounds": 3,
+      "rounds_placed": 3
+     },
+     {
+      "map": "split",
+      "rounds": 2,
+      "rounds_placed": 2
+     },
+     {
+      "map": "sunset",
+      "rounds": 2,
+      "rounds_placed": 2
+     },
+     {
+      "map": "abyss",
+      "rounds": 1,
+      "rounds_placed": 1
+     },
+     {
+      "map": "icebox",
+      "rounds": 1,
+      "rounds_placed": 1
+     },
+     {
+      "map": "bind",
+      "rounds": 1,
+      "rounds_placed": 1
+     }
+    ]
+   }
   },
   {
    "id": "they-win-most-pistol-rounds-against-clou-8c8a75",
@@ -5014,7 +5147,7 @@
    "why": "the interval still straddles 0.5",
    "prepare": "Prepare for either way: won in 10 of 14 rounds; the 90% interval 0.494-0.865 still contains 0.5.",
    "unit": "round",
-   "ms": 7.6,
+   "ms": 7.9,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5129,7 +5262,47 @@
      "hit": true
     }
    ],
-   "counted_hits": 10
+   "counted_hits": 10,
+   "minimap": {
+    "what": "Where the spike went down, in the counted rounds that had a plant",
+    "rounds": 14,
+    "rounds_placed": 9,
+    "points": 9,
+    "points_where_it_held": 7,
+    "points_on_drawn_floor": 9,
+    "maps": [
+     {
+      "map": "lotus",
+      "rounds": 4,
+      "rounds_placed": 4
+     },
+     {
+      "map": "abyss",
+      "rounds": 2,
+      "rounds_placed": 2
+     },
+     {
+      "map": "icebox",
+      "rounds": 2,
+      "rounds_placed": 0
+     },
+     {
+      "map": "haven",
+      "rounds": 2,
+      "rounds_placed": 1
+     },
+     {
+      "map": "pearl",
+      "rounds": 2,
+      "rounds_placed": 2
+     },
+     {
+      "map": "ascent",
+      "rounds": 2,
+      "rounds_placed": 0
+     }
+    ]
+   }
   },
   {
    "id": "they-love-to-fake-a-before-hitting-b-425e23",

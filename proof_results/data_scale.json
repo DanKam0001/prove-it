@@ -1,9 +1,9 @@
 {
  "made_by": "python -m proveit.proof",
- "made_at": "2026-12-07T13:56:48+00:00",
+ "made_at": "2026-12-07T14:16:25+00:00",
  "store": {
   "rules_sha256": "73b8ac9bd4d0c3d900d20619024f48def87a413ea975b950306b9c5f5df20e61",
-  "derived_at": "2026-12-07T13:51:48Z"
+  "derived_at": "2026-12-07T14:11:13Z"
  },
  "series": 857,
  "series_ingested_ok": 856,
@@ -162,5 +162,20 @@
    "gravnet",
    "high-tide"
   ]
+ },
+ "map_frames": {
+  "abyss": 23315,
+  "ascent": 74624,
+  "bind": 50915,
+  "breeze": 33320,
+  "corrode": 33057,
+  "fracture": 39476,
+  "haven": 182539,
+  "icebox": 51159,
+  "lotus": 140390,
+  "pearl": 89255,
+  "split": 93484,
+  "summit": 1429,
+  "sunset": 63876
  }
 }

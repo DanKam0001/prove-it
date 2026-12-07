@@ -74,6 +74,22 @@ The casts come from the hackathon's ability supplement: 1388106 casts in the sto
 ability landed, so "they smoke B main" is CAN'T OBSERVE. No eval line uses these words yet, so the eval scores below
 do not cover them.
 
+## Where it happened: the minimap
+
+An open card shows, above its round strip, where the counted rounds happened, one schematic per map: where the spike
+went down for plant and round claims, where the team's player stood in the round's first duel for first-kill and
+opening-weapon claims, and where the caster stood for cast claims (not where the ability landed). Rounds where the
+claim held are drawn in orange, on top.
+
+The schematic is drawn from the store's own coordinates, never a map image, logo or artwork. `proveit/minimap.py`
+bins every kill (killer and victim) and every buy-phase cast on a map into a 60-cell grid; a cell with at least three
+is floor. Sites sit at their centres from `proveit/sites.py`, and the map is turned so the attackers' spawn (the
+middle of their buy-phase casts) is at the bottom, which is not the in-game orientation. Walls, doors and heights are
+not in the data. Derive stores the outlines: 13 maps, each from 1429 to 182539 positions
+([data_scale.json](proof_results/data_scale.json) `map_frames`). For the demo card "They go B after winning the
+pistol on attack" all 34 counted rounds are placed, and every point falls on the drawn floor; the counts for every
+proof card are in [RESULTS.md](RESULTS.md). The hosted read-only copy has no minimap.
+
 ## The data
 
 The round store is built from the GRID VALORANT feeds in the hackathon's starter repo
@@ -143,7 +159,7 @@ Then:
 ```
 
 On the sheet: paste lines (a `# Team` heading sets the team for lines that say "they"), press Check, click a card to
-open its round strip. Each card's chips and SQL can be edited and rerun. "Open in DataGrip" writes the card's SQL to
+open its minimap and round strip. Each card's chips and SQL can be edited and rerun. "Open in DataGrip" writes the card's SQL to
 `queries/<claim-id>.sql` and opens it in DataGrip when it is installed. A CAN'T OBSERVE card whose reason is "in the
 data, no detector yet" can write `tasks/<claim-id>.md`: the claim, the fields, and the team's latest rounds by
 reference, to label and hand to whoever writes the detector.
@@ -156,9 +172,10 @@ reference, to label and hand to whoever writes the detector.
 
 It sends the example doc through `/api/check` on your store and keeps what the five cards show: the stamps, counts,
 intervals, league rates, readings and SQL, and for each counted round only its strip tile (map, round number, site,
-buy, won or lost). No series ids, opponents, dates, round table or database. It refuses to build unless every card
-equals [proof_results/demo.json](proof_results/demo.json). The page cannot run a query; it says "Run it locally to
-edit claims, chips or SQL". Its eval page shows [proof_results/eval.json](proof_results/eval.json) as it is.
+buy, won or lost). No series ids, opponents, dates, positions, round table or database, so no minimap. It refuses to
+build unless every card equals [proof_results/demo.json](proof_results/demo.json). The page cannot run a query; it
+says "Run it locally to edit claims, chips or SQL". Its eval page shows
+[proof_results/eval.json](proof_results/eval.json) as it is.
 
 ## From the IDE: the MCP server
 
@@ -189,6 +206,7 @@ to any model or outside service, and claims stay about teams, sides, agents and 
 - `proveit/store/`: ingest from the feeds, then derive one row per team per round (`team_rounds`) and per map.
 - `proveit/parse/`: the deterministic claim grammar. The same paste always gives the same chips.
 - `proveit/engine.py`, `proveit/stamps.py`: the SQL, the Wilson interval, the base rate and the stamp.
+  `proveit/minimap.py`: the map outlines and where a card's rounds happened.
 - `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/static.py`: its hosted read-only copy.
   `proveit/mcp_server.py`: the MCP tools.
 - `proveit/eval.py`, `eval/`, `proveit/web/eval.*`: the frozen lines, the hand labels, the scorer and its page.

@@ -5,8 +5,10 @@
 
 Writes aggregates and round references only (series, map, round number); never a round table, a team list or a
 player name:
-- data_scale.json  what is in the store: series, maps and rounds per league, what ingest and derive left out or fixed;
-- demo.json        the example doc checked through the app's own /api/check route, one entry per card;
+- data_scale.json  what is in the store: series, maps and rounds per league, what ingest and derive left out or fixed,
+                   and how many positions each map's minimap outline was drawn from;
+- demo.json        the example doc checked through the app's own /api/check route, one entry per card, with what
+                   /api/minimap drew for it as counts only (rounds placed, points, points on the drawn floor);
 - upgrades.json    the same for a doc of ability-cast and economy claims;
 - timings.json     how long Check takes on that route: the first call after start-up and repeat calls;
 - eval.json        `python -m proveit.eval` (parser and stamps against the hand labels);
@@ -30,6 +32,7 @@ from datetime import datetime, timezone
 
 from . import engine, stamps
 from .abilities import OWNER
+from .minimap import UNIT
 from .config import DB_PATH, PROOF_DIR, ROOT
 from .rules import load_rules
 from .store.derive import rules_hash
@@ -133,6 +136,9 @@ def data_scale(con) -> dict:
                                 "rounds": one("SELECT count(*) FROM team_rounds WHERE series_id = ?",
                                               (FIELDS_CHECK_SERIES,)) // 2},
         "ability_casts": cast_scale(con),
+        # positions (kills and buy-phase casts) behind each map's outline; the outline itself stays in the store
+        "map_frames": {m: json.loads(f)["positions"]
+                       for m, f in engine.run(con, "SELECT map, frame FROM map_frames ORDER BY map")},
     }
 
 
@@ -205,6 +211,21 @@ def _card(c: dict) -> dict:
     return out
 
 
+def _drawn(m: dict) -> dict:
+    """What a card's minimap drew, as counts only: no outline, point or coordinate."""
+    if not m["maps"]:
+        return {"why": m["why"]}
+    points = [p for x in m["maps"] for p in x["points"]]
+    on = 0
+    for x in m["maps"]:
+        floor = {(int(a) // UNIT + i, int(b) // UNIT)
+                 for a, b, w in re.findall(r"M(\d+) (\d+)h(\d+)", x["path"]) for i in range(int(w) // UNIT)}
+        on += sum((int(p[0] // UNIT), int(p[1] // UNIT)) in floor for p in x["points"])
+    return {"what": m["what"], "rounds": m["n"], "rounds_placed": m["placed"], "points": len(points),
+            "points_where_it_held": sum(p[2] for p in points), "points_on_drawn_floor": on,
+            "maps": [{"map": x["map"], "rounds": x["rounds"], "rounds_placed": x["placed"]} for x in m["maps"]]}
+
+
 def run_product() -> tuple[dict, dict, dict, dict]:
     """Start the app as `python -m proveit.app` does, then call its routes. Returns health, demo, timings, upgrades."""
     from fastapi.testclient import TestClient
@@ -231,8 +252,14 @@ def run_product() -> tuple[dict, dict, dict, dict]:
     up = client.post("/api/check", json={"text": UPGRADE_DOC}).json()
 
     def doc_out(doc, res):
-        return {"made_by": "python -m proveit.proof (POST /api/check)", "made_at": _now(), "doc": doc,
-                "error": res.get("error"), "cards": [_card(c) for c in res.get("cards", [])],
+        cards = []
+        for c in res.get("cards", []):
+            cards.append(_card(c))
+            if c.get("n") is not None and c["stamp"] not in ("CAN'T OBSERVE", "DATA ERROR"):  # as app.js asks
+                cards[-1]["minimap"] = _drawn(client.post("/api/minimap", json={
+                    "id": c["id"], "line": c["line"], "reading": c["reading"]}).json())
+        return {"made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)", "made_at": _now(),
+                "doc": doc, "error": res.get("error"), "cards": cards,
                 "stamps": [c["stamp"] for c in res.get("cards", [])]}
 
     demo = {**doc_out(DEMO_DOC, first),
@@ -340,6 +367,23 @@ def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | 
             f"- Cast in the buy phase: {ac['share_in_buy_phase']}. Also in GRID's own feed: "
             f"{ac['share_reported_by_grid']}. Never cast in any file: {', '.join(ac['abilities_never_cast'])}.", ""]
     out += _card_rows(upgrades["cards"]) + [""]
+    mf = scale["map_frames"]
+    out += ["## Minimap per card (demo.json, upgrades.json)", "",
+            f"- Outlines in the store: {len(mf)} maps, each drawn from {min(mf.values(), default=0)} to "
+            f"{max(mf.values(), default=0)} kill and buy-phase cast positions (data_scale.json, map_frames).", "",
+            "| Line | What is drawn | Rounds placed | Points (claim held) | On the drawn floor | Maps |",
+            "|---|---|---:|---:|---:|---:|"]
+    for c in demo["cards"] + upgrades["cards"]:
+        m = c.get("minimap")
+        if m and "why" in m:
+            out.append(f"| {c['line']} | {m['why']} | | | | |")
+        elif m:
+            out.append(f"| {c['line']} | {m['what']} | {m['rounds_placed']} of {m['rounds']} | {m['points']} "
+                       f"({m['points_where_it_held']}) | {m['points_on_drawn_floor']} of {m['points']} | "
+                       f"{len(m['maps'])} |")
+        else:
+            out.append(f"| {c['line']} | not drawn ({c['stamp']}) | | | | |")
+    out.append("")
     r = timings["repeat_checks"]
     out += ["## Check timings (timings.json)", "",
             f"- Start-up (name tables and grammar): {timings['start_up_ms']} ms.",

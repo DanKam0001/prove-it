@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-07T13:56:48+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-07T14:16:25+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -69,11 +69,28 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 | They force after losing a round. | CONTRADICTED | 205 of 596 rounds | 0.344 | 0.313-0.377 | 0.337 (2031 of 6021) |
 | They get a lot of thrifties. | TOO FEW ROUNDS | 23 of 81 rounds | 0.284 | 0.210-0.372 | 0.199 (142 of 713) |
 
+## Minimap per card (demo.json, upgrades.json)
+
+- Outlines in the store: 13 maps, each drawn from 1429 to 182539 kill and buy-phase cast positions (data_scale.json, map_frames).
+
+| Line | What is drawn | Rounds placed | Points (claim held) | On the drawn floor | Maps |
+|---|---|---:|---:|---:|---:|
+| They are strong on defense. | Where the spike went down, in the counted rounds that had a plant | 495 of 760 | 495 (191) | 495 of 495 | 11 |
+| They are strong on Ascent. | A claim about whole maps has no positions to draw. | | | | |
+| They go B after winning the pistol on attack. | Where the spike went down, in the counted rounds that had a plant | 34 of 34 | 34 (12) | 34 of 34 | 11 |
+| They win most pistol rounds against Cloud9. | Where the spike went down, in the counted rounds that had a plant | 9 of 14 | 9 (7) | 9 of 9 | 6 |
+| They love to fake A before hitting B. | not drawn (CAN'T OBSERVE) | | | | |
+| Their Sova recons early on attack. | Where the caster stood for each cast that made the claim hold (not where it landed) | 141 of 169 | 141 (141) | 136 of 141 | 6 |
+| They smoke in the buy phase on defense. | Where the caster stood for each cast that made the claim hold (not where it landed) | 242 of 760 | 261 (261) | 261 of 261 | 11 |
+| Their Viper mollies after the plant. | Where the caster stood for each cast that made the claim hold (not where it landed) | 17 of 241 | 17 (17) | 17 of 17 | 5 |
+| They force after losing a round. | Where the spike went down, in the counted rounds that had a plant | 407 of 596 | 407 (132) | 407 of 407 | 11 |
+| They get a lot of thrifties. | Where the spike went down, in the counted rounds that had a plant | 50 of 81 | 50 (14) | 50 of 50 | 11 |
+
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 366.4 ms.
-- First Check of the 6-line doc: 105.0 ms in the server, 120.4 ms round trip.
-- Next 10 Checks: median 79.3 ms in the server (max 88.7 ms), median 94.2 ms round trip.
+- Start-up (name tables and grammar): 364.3 ms.
+- First Check of the 6-line doc: 103.8 ms in the server, 118.8 ms round trip.
+- Next 10 Checks: median 77.3 ms in the server (max 83.3 ms), median 92.0 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -85,8 +102,8 @@ The grammar was written with these lines in view: this is a development set, not
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
 - Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
-- Cold run (parse + check every line): 2.946 s; this run used the cache: 0.013 s.
+- Cold run (parse + check every line): 3.013 s; this run used the cache: 0.012 s.
 
 ## Tests (tests.json)
 
-`99 passed in 4.28s` (exit code 0).
+`108 passed in 4.67s` (exit code 0).

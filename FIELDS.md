@@ -90,6 +90,18 @@ why), maps with casts, the spread of `t_s`, the abilities never cast, and the ab
 - **Coverage.** Only casts in a game with cast data are counted; a cast claim is measured over the team's rounds in
   those games (rules.md section 3b).
 
+## map_frames: one row per map
+
+Built by `python -m proveit.store.derive` and read only by the minimap, never by a verdict or the hosted copy.
+
+| Field | Values | From |
+|---|---|---|
+| `map` | lowercase map name | every map in `team_maps` |
+| `frame` | JSON: the box in world coordinates, the turn, `w` and `h`, the floor outline as an SVG path, `sites` and `spawns` placed on it, and `positions` | `kills` (killer and victim) and buy-phase `casts` on that map, binned into a 60-cell grid; a cell with at least 3 is floor. Sites from `proveit/sites.py`; each side's spawn is the median of its buy-phase casts |
+
+`positions` is how many kill and cast positions the outline was drawn from; `proof_results/data_scale.json`
+(`map_frames`) lists it per map. A map with no positions has an empty outline.
+
 ## How a plant gets a site
 
 GRID records where the spike was planted, not which site. `proveit/sites.py` holds one centre per site per map in

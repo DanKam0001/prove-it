@@ -1,6 +1,6 @@
 {
- "made_by": "python -m proveit.proof (POST /api/check)",
- "made_at": "2026-12-07T13:56:58+00:00",
+ "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
+ "made_at": "2026-12-07T14:16:36+00:00",
  "doc": "# G2 Esports\n- Their Sova recons early on attack.\n- They smoke in the buy phase on defense.\n- Their Viper mollies after the plant.\n- They force after losing a round.\n- They get a lot of thrifties.\n",
  "error": null,
  "cards": [
@@ -23,7 +23,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "Prepare for it: their Sova used Recon Bolt in the first 20 s in 141 of 169 rounds, 90% interval 0.782-0.876.",
    "unit": "round",
-   "ms": 96.3,
+   "ms": 92.3,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -1073,7 +1073,47 @@
      "hit": true
     }
    ],
-   "counted_hits": 141
+   "counted_hits": 141,
+   "minimap": {
+    "what": "Where the caster stood for each cast that made the claim hold (not where it landed)",
+    "rounds": 169,
+    "rounds_placed": 141,
+    "points": 141,
+    "points_where_it_held": 141,
+    "points_on_drawn_floor": 136,
+    "maps": [
+     {
+      "map": "ascent",
+      "rounds": 72,
+      "rounds_placed": 56
+     },
+     {
+      "map": "abyss",
+      "rounds": 31,
+      "rounds_placed": 28
+     },
+     {
+      "map": "pearl",
+      "rounds": 29,
+      "rounds_placed": 24
+     },
+     {
+      "map": "icebox",
+      "rounds": 16,
+      "rounds_placed": 13
+     },
+     {
+      "map": "lotus",
+      "rounds": 12,
+      "rounds_placed": 11
+     },
+     {
+      "map": "corrode",
+      "rounds": 9,
+      "rounds_placed": 9
+     }
+    ]
+   }
   },
   {
    "id": "they-smoke-in-the-buy-phase-on-defense-17193b",
@@ -1094,7 +1134,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Prepare instead for what the rounds show: used a smoke in the buy phase in 242 of 760 rounds (0.318), not at least 0.5 (usually).",
    "unit": "round",
-   "ms": 248.5,
+   "ms": 228.7,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5695,7 +5735,72 @@
      "hit": false
     }
    ],
-   "counted_hits": 242
+   "counted_hits": 242,
+   "minimap": {
+    "what": "Where the caster stood for each cast that made the claim hold (not where it landed)",
+    "rounds": 760,
+    "rounds_placed": 242,
+    "points": 261,
+    "points_where_it_held": 261,
+    "points_on_drawn_floor": 261,
+    "maps": [
+     {
+      "map": "lotus",
+      "rounds": 146,
+      "rounds_placed": 112
+     },
+     {
+      "map": "haven",
+      "rounds": 130,
+      "rounds_placed": 46
+     },
+     {
+      "map": "ascent",
+      "rounds": 103,
+      "rounds_placed": 0
+     },
+     {
+      "map": "pearl",
+      "rounds": 94,
+      "rounds_placed": 0
+     },
+     {
+      "map": "split",
+      "rounds": 77,
+      "rounds_placed": 10
+     },
+     {
+      "map": "icebox",
+      "rounds": 42,
+      "rounds_placed": 39
+     },
+     {
+      "map": "corrode",
+      "rounds": 38,
+      "rounds_placed": 32
+     },
+     {
+      "map": "bind",
+      "rounds": 36,
+      "rounds_placed": 1
+     },
+     {
+      "map": "sunset",
+      "rounds": 34,
+      "rounds_placed": 1
+     },
+     {
+      "map": "abyss",
+      "rounds": 32,
+      "rounds_placed": 0
+     },
+     {
+      "map": "fracture",
+      "rounds": 28,
+      "rounds_placed": 1
+     }
+    ]
+   }
   },
   {
    "id": "their-viper-mollies-after-the-plant-8da70a",
@@ -5716,7 +5821,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Prepare instead for what the rounds show: their Viper used Snake Bite after the plant in 17 of 241 rounds (0.071), not at least 0.5 (usually).",
    "unit": "round",
-   "ms": 99.6,
+   "ms": 107.5,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -7198,7 +7303,42 @@
      "hit": false
     }
    ],
-   "counted_hits": 17
+   "counted_hits": 17,
+   "minimap": {
+    "what": "Where the caster stood for each cast that made the claim hold (not where it landed)",
+    "rounds": 241,
+    "rounds_placed": 17,
+    "points": 17,
+    "points_where_it_held": 17,
+    "points_on_drawn_floor": 17,
+    "maps": [
+     {
+      "map": "lotus",
+      "rounds": 88,
+      "rounds_placed": 4
+     },
+     {
+      "map": "split",
+      "rounds": 65,
+      "rounds_placed": 4
+     },
+     {
+      "map": "corrode",
+      "rounds": 35,
+      "rounds_placed": 2
+     },
+     {
+      "map": "haven",
+      "rounds": 33,
+      "rounds_placed": 4
+     },
+     {
+      "map": "icebox",
+      "rounds": 20,
+      "rounds_placed": 3
+     }
+    ]
+   }
   },
   {
    "id": "they-force-after-losing-a-round-63a862",
@@ -7219,7 +7359,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Prepare instead for what the rounds show: were on a semi-eco/semi-buy in 205 of 596 rounds (0.344), not at least 0.5 (usually).",
    "unit": "round",
-   "ms": 39.0,
+   "ms": 42.8,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -10830,7 +10970,72 @@
      "hit": true
     }
    ],
-   "counted_hits": 205
+   "counted_hits": 205,
+   "minimap": {
+    "what": "Where the spike went down, in the counted rounds that had a plant",
+    "rounds": 596,
+    "rounds_placed": 407,
+    "points": 407,
+    "points_where_it_held": 132,
+    "points_on_drawn_floor": 407,
+    "maps": [
+     {
+      "map": "lotus",
+      "rounds": 103,
+      "rounds_placed": 70
+     },
+     {
+      "map": "haven",
+      "rounds": 94,
+      "rounds_placed": 65
+     },
+     {
+      "map": "ascent",
+      "rounds": 87,
+      "rounds_placed": 54
+     },
+     {
+      "map": "split",
+      "rounds": 75,
+      "rounds_placed": 49
+     },
+     {
+      "map": "pearl",
+      "rounds": 71,
+      "rounds_placed": 57
+     },
+     {
+      "map": "corrode",
+      "rounds": 37,
+      "rounds_placed": 27
+     },
+     {
+      "map": "icebox",
+      "rounds": 29,
+      "rounds_placed": 17
+     },
+     {
+      "map": "abyss",
+      "rounds": 27,
+      "rounds_placed": 22
+     },
+     {
+      "map": "fracture",
+      "rounds": 25,
+      "rounds_placed": 17
+     },
+     {
+      "map": "bind",
+      "rounds": 25,
+      "rounds_placed": 17
+     },
+     {
+      "map": "sunset",
+      "rounds": 23,
+      "rounds_placed": 12
+     }
+    ]
+   }
   },
   {
    "id": "they-get-a-lot-of-thrifties-7f18fc",
@@ -10851,7 +11056,7 @@
    "why": "the interval still straddles 0.35",
    "prepare": "Prepare for either way: won in 23 of 81 rounds; the 90% interval 0.210-0.372 still contains 0.35.",
    "unit": "round",
-   "ms": 21.1,
+   "ms": 24.3,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -11373,7 +11578,72 @@
      "hit": false
     }
    ],
-   "counted_hits": 23
+   "counted_hits": 23,
+   "minimap": {
+    "what": "Where the spike went down, in the counted rounds that had a plant",
+    "rounds": 81,
+    "rounds_placed": 50,
+    "points": 50,
+    "points_where_it_held": 14,
+    "points_on_drawn_floor": 50,
+    "maps": [
+     {
+      "map": "haven",
+      "rounds": 16,
+      "rounds_placed": 10
+     },
+     {
+      "map": "split",
+      "rounds": 12,
+      "rounds_placed": 6
+     },
+     {
+      "map": "pearl",
+      "rounds": 11,
+      "rounds_placed": 6
+     },
+     {
+      "map": "lotus",
+      "rounds": 9,
+      "rounds_placed": 8
+     },
+     {
+      "map": "ascent",
+      "rounds": 9,
+      "rounds_placed": 4
+     },
+     {
+      "map": "icebox",
+      "rounds": 5,
+      "rounds_placed": 2
+     },
+     {
+      "map": "fracture",
+      "rounds": 4,
+      "rounds_placed": 3
+     },
+     {
+      "map": "abyss",
+      "rounds": 4,
+      "rounds_placed": 4
+     },
+     {
+      "map": "corrode",
+      "rounds": 4,
+      "rounds_placed": 4
+     },
+     {
+      "map": "sunset",
+      "rounds": 4,
+      "rounds_placed": 1
+     },
+     {
+      "map": "bind",
+      "rounds": 3,
+      "rounds_placed": 2
+     }
+    ]
+   }
   }
  ],
  "stamps": [

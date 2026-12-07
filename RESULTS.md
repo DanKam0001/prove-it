@@ -116,20 +116,50 @@ eval scores above say nothing about how well they are read.
 Every card now ends with a line built from its own numbers, e.g. "Prepare instead for what the rounds show: planted
 B in 12 of 34 rounds (0.353), not at least 0.5 (usually)."
 
-## 7. Speed
+## 7. The minimap
 
-From [timings.json](proof_results/timings.json), on the app's own route: start-up 366.4 ms; the first Check of the
-example doc 105.0 ms in the server (120.4 ms round trip); the next 10 Checks a median of 79.3 ms (max 88.7 ms).
+An open card in the local app draws where its counted rounds happened, one schematic per map. The proof run asks
+`/api/minimap` for every card of both docs and keeps counts only ([demo.json](proof_results/demo.json) and
+[upgrades.json](proof_results/upgrades.json), `minimap` on each card):
 
-## 8. Tests
+| Line | What is drawn | Rounds placed | Points (claim held) | On the drawn floor | Maps |
+|---|---|---:|---:|---:|---:|
+| They are strong on defense. | Where the spike went down, in the counted rounds that had a plant | 495 of 760 | 495 (191) | 495 of 495 | 11 |
+| They are strong on Ascent. | A claim about whole maps has no positions to draw. | | | | |
+| They go B after winning the pistol on attack. | Where the spike went down, in the counted rounds that had a plant | 34 of 34 | 34 (12) | 34 of 34 | 11 |
+| They win most pistol rounds against Cloud9. | Where the spike went down, in the counted rounds that had a plant | 9 of 14 | 9 (7) | 9 of 9 | 6 |
+| They love to fake A before hitting B. | not drawn (CAN'T OBSERVE) | | | | |
+| Their Sova recons early on attack. | Where the caster stood for each cast that made the claim hold (not where it landed) | 141 of 169 | 141 (141) | 136 of 141 | 6 |
+| They smoke in the buy phase on defense. | Where the caster stood for each cast that made the claim hold (not where it landed) | 242 of 760 | 261 (261) | 261 of 261 | 11 |
+| Their Viper mollies after the plant. | Where the caster stood for each cast that made the claim hold (not where it landed) | 17 of 241 | 17 (17) | 17 of 17 | 5 |
+| They force after losing a round. | Where the spike went down, in the counted rounds that had a plant | 407 of 596 | 407 (132) | 407 of 407 | 11 |
+| They get a lot of thrifties. | Where the spike went down, in the counted rounds that had a plant | 50 of 81 | 50 (14) | 50 of 50 | 11 |
 
-[tests.json](proof_results/tests.json): `99 passed in 4.28s`, exit code 0. They run on synthetic fixtures and pass
+A round that is counted but not placed has nothing to draw: no plant, or (for a cast claim) no cast that made the
+claim hold, so a cast card draws only the rounds where it held. A round can give more than one point (two smokes).
+Every plant point falls on the drawn floor; 5 of the 141 Sova cast points fall just off it.
+
+The outlines are not map images. Derive draws each map's floor from the store's own kill and buy-phase cast
+positions: 13 maps, each from 1429 to 182539 positions ([data_scale.json](proof_results/data_scale.json)
+`map_frames`). The attackers' spawn is at the bottom, which is not the in-game orientation, and walls, doors and
+heights are not in the data. The hosted copy carries no minimap and no position (`tests/test_static.py`).
+
+## 8. Speed
+
+From [timings.json](proof_results/timings.json), on the app's own route: start-up 364.3 ms; the first Check of the
+example doc 103.8 ms in the server (118.8 ms round trip); the next 10 Checks a median of 77.3 ms (max 83.3 ms).
+
+## 9. Tests
+
+[tests.json](proof_results/tests.json): `108 passed in 4.67s`, exit code 0. They run on synthetic fixtures and pass
 with no data folder.
 
-## 9. Not done or not verified yet
+## 10. Not done or not verified yet
 
-- The sheet at 1920x1080 and its print preview have not been checked yet.
-- Not built yet: the minimap, the Cloud9 second act.
+- The sheet at 1920x1080 and its print preview have not been checked yet, and neither has the minimap in a browser.
+- No card in the two proof docs is a first-kill or opening-weapon claim, so the minimap's first-duel positions are
+  checked only by the synthetic tests (`tests/test_minimap.py`).
+- Not built yet: the Cloud9 second act.
 - The cast and economy claims are checked only on the proof doc above and the unit tests; no labelled eval lines
   cover them.
 - `miks` has no role in `proveit/agents.py`, so it counts toward no role count.
