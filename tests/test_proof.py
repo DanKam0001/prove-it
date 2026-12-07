@@ -1,6 +1,7 @@
 """The proof files hold counts and round references, never a round table."""
 import synth
 from proveit import engine, proof
+from proveit.rules import load_rules
 
 
 def test_store_counts_and_integrity(tmp_path):
@@ -12,6 +13,12 @@ def test_store_counts_and_integrity(tmp_path):
     assert scale["team_rounds"] == 2 * scale["rounds_counted"] > 0
     assert sum(d["rounds"] for d in scale["leagues"].values()) == scale["rounds_counted"]
     assert {k: v["rows"] for k, v in integ["checks"].items()} == dict.fromkeys(proof.INTEGRITY, 0)
+
+
+def test_rules_in_force_come_from_rules_md():
+    r = proof.rules_in_force()
+    assert r["interval_level"] == 0.9 and r["sample_floor"] == load_rules().sample_floor
+    assert r["wilson_lo_20_of_20"] == 0.881  # the bound rules.md quotes for "always"
 
 
 def test_cards_keep_round_references_only():

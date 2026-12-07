@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-07T13:04:28+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-07T13:07:23+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -36,6 +36,12 @@ Ingest notes: rolled back: 78 series, 86 rounds; rounds replayed: 101 series, 44
 | maps whose rounds do not add up | 0 |
 | maps without one winner | 0 |
 
+## Rules in force (rules.json)
+
+- Sample floor: 8. Interval: Wilson, 90% (z = 1.6448536269514722); 20 of 20 gives a lower bound of 0.881.
+- Word meanings: always 0.85, almost always 0.75, usually 0.5, often 0.35, sometimes 0.2, rarely 0.2, never 0.1, not usually 0.5.
+- Buy (team loadout value): eco below 5000, semi-eco below 10000, full from 20000. Plants: fast before 30 s, late from 70 s. Recent window: 90 days.
+
 ## Demo doc through /api/check (demo.json)
 
 Health: `{"ok": true, "app": "Prove It", "store": true, "team_rounds": 80556, "rules_current": true}`
@@ -52,9 +58,9 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 364.9 ms.
-- First Check of the 6-line doc: 92.0 ms in the server, 107.7 ms round trip.
-- Next 10 Checks: median 75.8 ms in the server (max 82.8 ms), median 90.7 ms round trip.
+- Start-up (name tables and grammar): 385.6 ms.
+- First Check of the 6-line doc: 95.7 ms in the server, 111.4 ms round trip.
+- Next 10 Checks: median 75.0 ms in the server (max 86.6 ms), median 89.5 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -65,8 +71,8 @@ The grammar was written with these lines in view: this is a development set, not
 - constructed: lines parsed right 24/24 (100.0%); readings matched 24 of 24 hand readings (24 parsed); stamps agree 24/24 (100.0%) vs always-SUPPORTED 1/24 (4.2%).
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
-- Cold run (parse + check every line): 2.685 s; this run used the cache: 0.01 s.
+- Cold run (parse + check every line): 2.685 s; this run used the cache: 0.011 s.
 
 ## Tests (tests.json)
 
-`61 passed in 3.10s` (exit code 0).
+`62 passed in 3.06s` (exit code 0).

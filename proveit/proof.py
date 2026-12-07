@@ -11,12 +11,14 @@ player name:
 - eval.json        `python -m proveit.eval` (parser and stamps against the hand labels);
 - tests.json       the pytest summary, failures included;
 - integrity.json   store checks that must come out 0;
+- rules.json       the thresholds from rules.md the run used (sample floor, interval, word meanings, buy cut-offs);
 - SUMMARY.md       the numbers above on one page. README.md and RESULTS.md quote this file.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import platform
 import re
 import statistics
@@ -25,8 +27,10 @@ import sys
 import time
 from datetime import datetime, timezone
 
-from . import engine
+from . import engine, stamps
 from .config import DB_PATH, PROOF_DIR, ROOT
+from .rules import load_rules
+from .store.derive import rules_hash
 
 DEMO_DOC = """# G2 Esports
 - They are strong on defense.
@@ -127,6 +131,19 @@ def integrity(con) -> dict:
             "checks": {k: {"rows": engine.run(con, sql)[0][0], "sql": sql} for k, sql in INTEGRITY.items()}}
 
 
+def rules_in_force() -> dict:
+    """The thresholds the checks above ran with, as rules.py read them from rules.md."""
+    r = load_rules()
+    lo, _ = stamps.wilson(20, 20, r.z)
+    return {"made_by": "python -m proveit.proof", "made_at": _now(), "rules_sha256": rules_hash(),
+            "sample_floor": r.sample_floor, "interval_z": r.z,
+            "interval_level": round(math.erf(r.z / math.sqrt(2)), 3), "recent_days": r.recent_days,
+            "quantifiers": r.quantifiers,
+            "buy_loadout": {"eco_below": r.eco_max, "semi_eco_below": r.semi_eco_max, "full_from": r.full_min},
+            "plant_s": {"fast_before": r.fast_plant_max_s, "late_from": r.late_plant_min_s},
+            "wilson_lo_20_of_20": round(lo, 3)}
+
+
 # ---------------------------------------------------------------- the product
 
 def _ref(row: dict) -> dict:
@@ -218,7 +235,7 @@ def _pct(x, n) -> str:
 
 
 def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | None, tests: dict | None,
-               integ: dict) -> str:
+               integ: dict, rules: dict) -> str:
     out = ["# Proof results", "",
            f"Made by `python -m proveit.proof` on {scale['made_at']} (UTC). Every number below is copied from the "
            "JSON file named in its section heading.", ""]
@@ -243,6 +260,14 @@ def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | 
                                            for k, v in scale["ingest_notes"].items()), ""]
     out += ["## Store integrity (integrity.json)", "", "| Check | Rows (expect 0) |", "|---|---:|"]
     out += [f"| {k.replace('_', ' ')} | {v['rows']} |" for k, v in integ["checks"].items()]
+    q, b = rules["quantifiers"], rules["buy_loadout"]
+    out += ["", "## Rules in force (rules.json)", "",
+            f"- Sample floor: {rules['sample_floor']}. Interval: Wilson, {rules['interval_level'] * 100:g}% "
+            f"(z = {rules['interval_z']}); 20 of 20 gives a lower bound of {rules['wilson_lo_20_of_20']}.",
+            "- Word meanings: " + ", ".join(f"{k.replace('_', ' ')} {v:g}" for k, v in q.items()) + ".",
+            f"- Buy (team loadout value): eco below {b['eco_below']}, semi-eco below {b['semi_eco_below']}, full from "
+            f"{b['full_from']}. Plants: fast before {rules['plant_s']['fast_before']:g} s, late from "
+            f"{rules['plant_s']['late_from']:g} s. Recent window: {rules['recent_days']} days."]
     out += ["", "## Demo doc through /api/check (demo.json)", "",
             f"Health: `{json.dumps(health)}`", "",
             "| Line | Stamp | x of n | Rate | 90% interval | League rate |", "|---|---|---:|---:|---:|---:|"]
@@ -296,8 +321,10 @@ def main(argv=None) -> int:
         scale, integ = data_scale(con), integrity(con)
     finally:
         con.close()
+    rules = rules_in_force()
     _write("data_scale.json", scale)
     _write("integrity.json", integ)
+    _write("rules.json", rules)
     health, demo, timings = run_product()
     demo["health"] = health
     _write("demo.json", demo)
@@ -310,7 +337,7 @@ def main(argv=None) -> int:
         _write("tests.json", tests)
     elif (PROOF_DIR / "tests.json").exists():
         tests = json.loads((PROOF_DIR / "tests.json").read_text(encoding="utf-8"))
-    (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ),
+    (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ, rules),
                                           encoding="utf-8", newline="\n")
     print("wrote proof_results/SUMMARY.md")
     bad = [k for k, v in integ["checks"].items() if v["rows"]]

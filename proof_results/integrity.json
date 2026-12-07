@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof",
- "made_at": "2026-12-07T13:04:28+00:00",
+ "made_at": "2026-12-07T13:07:23+00:00",
  "expect": 0,
  "checks": {
   "rounds_without_exactly_one_winner": {
