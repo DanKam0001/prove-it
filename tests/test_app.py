@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 import synth
 from proveit import app as app_mod
 from proveit import engine
+from proveit import eval as ev
 
 
 @pytest.fixture(scope="module")
@@ -87,6 +88,23 @@ def test_datagrip_writes_the_query_file(client, tmp_path):
     assert out["ok"] and out["launched"] is None
     body = (tmp_path / "queries" / f"{card['id']}.sql").read_text(encoding="utf-8")
     assert "WHERE team = 'Alpha'" in body
+
+
+def test_eval_page_shows_what_the_cli_prints(client):
+    page = client.get("/eval.html")
+    assert page.status_code == 200 and "static/eval.js" in page.text
+    assert client.get("/static/eval.js").status_code == 200
+    got = client.get("/api/eval").json()
+    want = json.loads(json.dumps(ev.evaluate(rebuild=False)))
+    for k in ("parse", "stamp", "misses", "stamp_misses", "engine_vs_labels", "committed", "cold_run", "note"):
+        assert got[k] == want[k]
+
+
+def test_eval_page_never_rebuilds_a_stale_cache(client, monkeypatch):
+    before = ev.CACHE.read_bytes()
+    monkeypatch.setattr(ev, "inputs_sha256", lambda: {"code": "changed"})
+    out = client.get("/api/eval").json()
+    assert "out of date" in out["error"] and ev.CACHE.read_bytes() == before
 
 
 def test_detector_task_file(client, tmp_path):

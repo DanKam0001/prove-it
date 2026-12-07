@@ -266,6 +266,22 @@ def index() -> FileResponse:
     return FileResponse(WEB / "index.html")
 
 
+@app.get("/eval.html")
+def eval_page() -> FileResponse:
+    return FileResponse(WEB / "eval.html")
+
+
+@app.get("/api/eval")
+def api_eval() -> dict:
+    """What `python -m proveit.eval` prints, from the committed parse cache; never rebuilds it."""
+    from . import eval as ev
+
+    try:
+        return ev.evaluate(rebuild=False)
+    except ev.NoCache as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/fields")
 def fields() -> dict:
     return vocab.field_list()

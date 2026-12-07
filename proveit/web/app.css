@@ -128,6 +128,33 @@ main.show-detail .detail { display: grid; grid-template-rows: auto 1fr; min-heig
 
 footer { padding: 8px 32px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 
+.navlink { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.navlink:hover { color: var(--accent); }
+
+/* the eval page */
+body.page { height: auto; min-height: 100vh; overflow: auto; }
+.h1-sub { font-size: 22px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+main.evalpage { display: flex; flex-direction: column; gap: 16px; padding: 20px 32px 40px; max-width: 1400px; }
+.evalpage h2 { margin: 12px 0 4px; font-size: 18px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.devset { margin: 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft);
+  font-size: 13.5px; font-weight: 600; }
+.scores { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.score .note { margin: 4px 0 10px; }
+table.m { border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.m th, table.m td { border: 1px solid var(--line); padding: 5px 8px; text-align: right; vertical-align: top; }
+table.m th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--soft); }
+table.m th:first-child, table.m td.l { text-align: left; }
+table.m td.diag { background: var(--ink); color: var(--paper); font-weight: 700; }
+table.m td.off { background: var(--accent-soft); font-weight: 700; }
+table.misses { width: 100%; }
+table.misses .quote { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+table.misses td:last-child { white-space: nowrap; }
+.rd { font: 11.5px/1.45 ui-monospace, Consolas, monospace; color: var(--muted); }
+.rd span { display: inline-block; width: 52px; font-family: inherit; font-weight: 700; color: var(--ink); }
+.rd.got { margin-bottom: 4px; }
+.facts { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; }
+
 @media (max-width: 1100px) {
   body { height: auto; overflow: auto; }
   main { grid-template-columns: 1fr; }
@@ -138,6 +165,9 @@ footer { padding: 8px 32px; border-top: 1px solid var(--line); font-size: 12px; 
   .sheet { padding: 16px; }
   main.show-detail .detail { padding: 16px; }
   .detail-body { grid-template-columns: 1fr; }
+  main.evalpage { padding: 16px; }
+  .scores { grid-template-columns: 1fr; }
+  table.m { display: block; overflow-x: auto; }
 }
 
 @media print {

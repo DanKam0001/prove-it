@@ -233,25 +233,26 @@ def worse_than(res: dict, ref: dict) -> list[str]:
     return out
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cold", action="store_true", help="re-parse and re-check everything, rewrite the cache")
-    ap.add_argument("--out", type=Path, default=PROOF_DIR / "eval.json")
-    ap.add_argument("--no-worse-than", type=Path, metavar="EVAL_JSON",
-                    help="exit 1 if a parse or stamp score is below the one in this file (CI: proof_results/eval.json)")
-    a = ap.parse_args(argv)
-    ref = json.loads(a.no_worse_than.read_text(encoding="utf-8")) if a.no_worse_than else None
+class NoCache(RuntimeError):
+    """The parse cache is missing or stale and there is no store to rebuild it from."""
+
+
+def evaluate(cold_run: bool = False, rebuild: bool = True) -> dict:
+    """The scores `python -m proveit.eval` prints and writes. The eval page (/api/eval) shows this same dict; it
+    passes rebuild=False so a page view never rewrites the cache."""
     t0 = time.perf_counter()
     sha = inputs_sha256()
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else None
     fresh = cache is not None and cache.get("sha256") == sha
-    if a.cold or not fresh:
+    if cold_run or not fresh:
+        if not rebuild:
+            raise NoCache("eval/parse_cache.json is " + ("missing" if cache is None else "out of date") +
+                          ": run `python -m proveit.eval` once, then reload this page.")
         if not DB_PATH.exists():
             why = "missing" if cache is None else "out of date (parser, rules or lines changed)"
-            print(f"eval/parse_cache.json is {why} and there is no round store to rebuild it from.\n"
-                  "Run `python -m proveit.eval --cold` where local_data/rounds.sqlite exists, then commit the cache.",
-                  file=sys.stderr)
-            return 2
+            raise NoCache(f"eval/parse_cache.json is {why} and there is no round store to rebuild it from.\n"
+                          "Run `python -m proveit.eval --cold` where local_data/rounds.sqlite exists, then commit "
+                          "the cache.")
         cache = cold()
         CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         used = False
@@ -260,17 +261,32 @@ def main(argv=None) -> int:
     labels = json.loads(LABELS.read_text(encoding="utf-8"))
     items = load_items()
     res = score(cache, items, labels["labels"])
-    res = {"made_by": "python -m proveit.eval" + (" --cold" if not used else ""),
-           "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "note": DEV_SET,
-           "cache": {"used": used, "made_at": cache["made_at"], "sha256": cache["sha256"]},
-           "cold_run": cache["cold_run"],
-           "this_run_s": round(time.perf_counter() - t0, 3),
-           "labels": {"made_by": labels["made_by"], "stamps": labels["stamps"]},
-           "committed": {"eval/hunches.jsonl": first_commit("eval/hunches.jsonl"),
-                         "eval/labels.json": first_commit("eval/labels.json"),
-                         "proveit/parse/": first_commit("proveit/parse")},
-           **res}
+    return {"made_by": "python -m proveit.eval" + (" --cold" if not used else ""),
+            "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "note": DEV_SET,
+            "cache": {"used": used, "made_at": cache["made_at"], "sha256": cache["sha256"]},
+            "cold_run": cache["cold_run"],
+            "this_run_s": round(time.perf_counter() - t0, 3),
+            "labels": {"made_by": labels["made_by"], "stamps": labels["stamps"]},
+            "committed": {"eval/hunches.jsonl": first_commit("eval/hunches.jsonl"),
+                          "eval/labels.json": first_commit("eval/labels.json"),
+                          "proveit/parse/": first_commit("proveit/parse")},
+            **res}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--cold", action="store_true", help="re-parse and re-check everything, rewrite the cache")
+    ap.add_argument("--out", type=Path, default=PROOF_DIR / "eval.json")
+    ap.add_argument("--no-worse-than", type=Path, metavar="EVAL_JSON",
+                    help="exit 1 if a parse or stamp score is below the one in this file (CI: proof_results/eval.json)")
+    a = ap.parse_args(argv)
+    ref = json.loads(a.no_worse_than.read_text(encoding="utf-8")) if a.no_worse_than else None
+    try:
+        res = evaluate(a.cold)
+    except NoCache as e:
+        print(e, file=sys.stderr)
+        return 2
     print(report(res))
     a.out.parent.mkdir(exist_ok=True)
     a.out.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

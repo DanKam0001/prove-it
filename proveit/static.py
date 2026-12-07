@@ -7,7 +7,8 @@ It sends the example doc through the app's own /api/check on the local store and
 aggregates (stamp, x of n, interval, league rate, the reading and its SQL) and, per counted round, the strip tile
 (map, round number, site, buy, won, whether the claim held). No series ids, opponents, dates, round tables or store
 go in, and the page cannot run a query. Every card must equal proof_results/demo.json (same stamp, counts and
-counted rounds), so the hosted numbers are the proof run's; run `python -m proveit.proof` first.
+counted rounds), so the hosted numbers are the proof run's; run `python -m proveit.proof` first. The eval page
+(eval.html) shows proof_results/eval.json as it is.
 """
 from __future__ import annotations
 
@@ -73,17 +74,24 @@ def timer(timings: dict, proof: dict) -> str:
             f"full store · proof run {proof['made_at']}")
 
 
-def build(out: Path, data: dict) -> Path:
-    """Write the page, its css/js and data.js into out/."""
+def _page(out: Path, name: str, script: str, data_js: str, var: str, data: dict) -> None:
+    """Copy web/<name> to out/, loading static/<data_js> (which sets window.<var>) before static/<script>."""
+    tag = f'<script src="static/{script}"></script>'
+    page = (WEB / name).read_text(encoding="utf-8")
+    if tag not in page:
+        raise ValueError(f"web/{name} does not load static/{script}")
+    (out / name).write_text(page.replace(tag, f'<script src="static/{data_js}"></script>\n{tag}'), encoding="utf-8")
+    js = f"window.{var} = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
+    (out / "static" / data_js).write_text(js, encoding="utf-8")
+
+
+def build(out: Path, data: dict, eval_res: dict) -> Path:
+    """Write the sheet (index.html + data.js) and the eval page (eval.html + eval-data.js) into out/."""
     (out / "static").mkdir(parents=True, exist_ok=True)
-    for name in ("app.css", "app.js"):
+    for name in ("app.css", "app.js", "eval.js"):
         shutil.copyfile(WEB / name, out / "static" / name)
-    page = (WEB / "index.html").read_text(encoding="utf-8")
-    page = page.replace('<script src="static/app.js"></script>',
-                        '<script src="static/data.js"></script>\n<script src="static/app.js"></script>')
-    (out / "index.html").write_text(page, encoding="utf-8")
-    js = "window.PROVEIT_STATIC = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
-    (out / "static" / "data.js").write_text(js, encoding="utf-8")
+    _page(out, "index.html", "app.js", "data.js", "PROVEIT_STATIC", data)
+    _page(out, "eval.html", "eval.js", "eval-data.js", "PROVEIT_EVAL", eval_res)
     return out
 
 
@@ -100,9 +108,11 @@ def main(argv=None) -> int:
         print("\n".join(f"  {d}" for d in diff))
         return 1
     data["timer"] = timer(timings, proof)
-    build(a.out, data)
+    eval_res = json.loads((PROOF_DIR / "eval.json").read_text(encoding="utf-8"))
+    build(a.out, data, eval_res)
     print(f"wrote {a.out} ({len(data['cards'])} cards, "
-          f"{sum(len(c.get('rounds', [])) for c in data['cards'])} strip tiles); proof run {proof['made_at']}")
+          f"{sum(len(c.get('rounds', [])) for c in data['cards'])} strip tiles; eval page from proof_results/eval.json"
+          f" of {eval_res['run_at']}); proof run {proof['made_at']}")
     return 0
 
 

@@ -32,13 +32,16 @@ def test_only_aggregates_and_strip_tiles_go_in(data):
     assert "series_id" not in values and "played_on" not in values and '"s1"' not in values
 
 
-def test_the_page_loads_the_data_before_the_app(data, tmp_path):
-    out = static.build(tmp_path / "site", {**data, "timer": "t"})
+def test_the_pages_load_their_data_before_the_app(data, tmp_path):
+    out = static.build(tmp_path / "site", {**data, "timer": "t"}, {"run_at": "r"})
     page = (out / "index.html").read_text(encoding="utf-8")
     assert page.index("static/data.js") < page.index("static/app.js")
     assert (out / "static" / "data.js").read_text(encoding="utf-8").startswith("window.PROVEIT_STATIC = {")
-    assert "Run it locally to edit" in page
-    assert sorted(p.name for p in out.rglob("*") if p.is_file()) == ["app.css", "app.js", "data.js", "index.html"]
+    assert "Run it locally to edit" in page and 'href="eval.html"' in page
+    ev = (out / "eval.html").read_text(encoding="utf-8")
+    assert ev.index("static/eval-data.js") < ev.index("static/eval.js")
+    assert sorted(p.name for p in out.rglob("*") if p.is_file()) == [
+        "app.css", "app.js", "data.js", "eval-data.js", "eval.html", "eval.js", "index.html"]
 
 
 def test_cards_must_equal_the_proof_run(data):

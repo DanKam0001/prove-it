@@ -79,7 +79,10 @@ sample floor and the interval are what keep a thin league from producing a confi
 | All | 83/91 | 98/104 | 11/104 |
 
 The grammar was written with these lines in view, so this is a development set, not a held-out test. The 8 lines
-it gets wrong are listed with what went wrong in [RESULTS.md](RESULTS.md).
+it gets wrong are listed with what went wrong in [RESULTS.md](RESULTS.md). The app's eval page (`/eval.html`, linked
+from the sheet) shows the same run: the confusion matrix beside the always-SUPPORTED baseline's, both scores, every
+miss with the hand reading and the parsed one, and the git dates of the lines, the labels and the parser. It reads
+`/api/eval`, which returns what `python -m proveit.eval` prints, from the committed parse cache.
 
 ## Run it on your own machine
 
@@ -129,7 +132,7 @@ It sends the example doc through `/api/check` on your store and keeps what the f
 intervals, league rates, readings and SQL, and for each counted round only its strip tile (map, round number, site,
 buy, won or lost). No series ids, opponents, dates, round table or database. It refuses to build unless every card
 equals [proof_results/demo.json](proof_results/demo.json). The page cannot run a query; it says "Run it locally to
-edit claims, chips or SQL".
+edit claims, chips or SQL". Its eval page shows [proof_results/eval.json](proof_results/eval.json) as it is.
 
 ## From the IDE: the MCP server
 
@@ -162,6 +165,7 @@ to any model or outside service, and claims stay about teams, sides, agents and 
 - `proveit/engine.py`, `proveit/stamps.py`: the SQL, the Wilson interval, the base rate and the stamp.
 - `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/static.py`: its hosted read-only copy.
   `proveit/mcp_server.py`: the MCP tools.
-- `proveit/eval.py`, `eval/`: the frozen lines, the hand labels and the scorer. `proveit/proof.py`: the proof run.
+- `proveit/eval.py`, `eval/`, `proveit/web/eval.*`: the frozen lines, the hand labels, the scorer and its page.
+  `proveit/proof.py`: the proof run.
 
 Data: GRID esports data, from the Sky's The Limit hackathon starter repo. Licence for the code: [MIT](LICENSE).
