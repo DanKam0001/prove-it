@@ -1,0 +1,96 @@
+"""The verdict sheet's API on the synthetic store: every paste gets cards, never a stack trace."""
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+import synth
+from proveit import app as app_mod
+from proveit import engine
+
+
+@pytest.fixture(scope="module")
+def store(tmp_path_factory):
+    return synth.build(tmp_path_factory.mktemp("store") / "rounds.sqlite")
+
+
+@pytest.fixture
+def client(store, tmp_path, monkeypatch):
+    connect = engine.connect
+    monkeypatch.setattr(engine, "connect", lambda path=store: connect(path))
+    monkeypatch.setattr(app_mod, "DB_PATH", store)
+    monkeypatch.setattr(app_mod, "_NAMES", None)
+    monkeypatch.setattr(app_mod, "RUNS_DIR", tmp_path / "runs")
+    monkeypatch.setattr(app_mod, "QUERIES_DIR", tmp_path / "queries")
+    monkeypatch.setattr(app_mod, "TASKS_DIR", tmp_path / "tasks")
+    monkeypatch.setattr(app_mod, "find_datagrip", lambda: None)
+    return TestClient(app_mod.app)
+
+
+def check(client, text):
+    r = client.post("/api/check", json={"text": text})
+    assert r.status_code == 200
+    return r.json()
+
+
+def test_health(client):
+    h = client.get("/api/health").json()
+    assert h["ok"] and h["store"] and h["team_rounds"] > 0 and h["rules_current"]
+
+
+def test_the_sheet_and_its_files_are_served(client):
+    assert "Prove It" in client.get("/").text
+    assert client.get("/static/app.js").status_code == 200
+
+
+def test_empty_paste_says_so(client):
+    out = check(client, "   \n ")
+    assert out["empty"] and out["cards"] == [] and out["message"]
+
+
+def test_a_paste_gets_one_stamped_card_per_claim(client, tmp_path):
+    out = check(client, "Alpha go B on attack.\nAlpha lurk a lot\nAlpha win the pistol round.")
+    stamps = [c["stamp"] for c in out["cards"]]
+    # only Alpha plants in its league, so its B rate is the league's: true, but it tells nothing apart
+    # and 6 of 8 pistols is an interval that reaches below "usually"
+    assert stamps == ["TRUE BUT NOT A TELL", "CAN'T OBSERVE", "TOO FEW ROUNDS"]
+    b = out["cards"][0]
+    assert (b["x"], b["n"]) == (32, 48)  # B on rounds 1-8 of 12 attack rounds, four maps
+    assert len(b["rounds"]) == b["n"] and b["headline"] and b["sql"].startswith("SELECT")
+    assert out["cards"][1]["detector"] is True
+    log = [json.loads(ln) for ln in (tmp_path / "runs" / "checks.jsonl").read_text().splitlines()]
+    assert log[-1]["stamps"] == stamps and log[-1]["ms"] >= 0
+
+
+def test_no_store_is_a_data_error_card_not_a_crash(client, tmp_path, monkeypatch):
+    monkeypatch.setattr(engine, "connect", lambda path=None: (_ for _ in ()).throw(engine.DataError("no store")))
+    out = check(client, "Alpha go B on attack.\nTheir fakes are good.")
+    assert [c["stamp"] for c in out["cards"]] == ["DATA ERROR", "CAN'T OBSERVE"]
+    assert out["cards"][0]["message"]
+
+
+def test_edited_sql_reruns_and_bad_sql_is_refused(client):
+    card = check(client, "Alpha go B on attack.")["cards"][0]
+    edited = card["sql"].replace("'B'", "'A'")
+    again = client.post("/api/card", json={"id": card["id"], "line": card["line"], "reading": card["reading"],
+                                           "sql": edited}).json()
+    assert (again["x"], again["n"], again["edited"]) == (16, 48, True)
+    bad = client.post("/api/card", json={"line": card["line"], "reading": card["reading"],
+                                         "sql": "DELETE FROM team_rounds"}).json()
+    assert bad["stamp"] == "DATA ERROR" and "SELECT" in bad["message"]
+
+
+def test_datagrip_writes_the_query_file(client, tmp_path):
+    card = check(client, "Alpha go B on attack.")["cards"][0]
+    out = client.post("/api/datagrip", json={"id": card["id"], "line": card["line"], "sql": card["sql"],
+                                             "team": "Alpha"}).json()
+    assert out["ok"] and out["launched"] is None
+    body = (tmp_path / "queries" / f"{card['id']}.sql").read_text(encoding="utf-8")
+    assert "WHERE team = 'Alpha'" in body
+
+
+def test_detector_task_file(client, tmp_path):
+    card = check(client, "Alpha lurk a lot")["cards"][0]
+    client.post("/api/task", json={"id": card["id"], "line": card["line"], "what": card["what"],
+                                   "reason": card["reason"]})
+    assert "lurks" in (tmp_path / "tasks" / f"{card['id']}.md").read_text(encoding="utf-8")

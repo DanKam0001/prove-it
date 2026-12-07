@@ -1,0 +1,301 @@
+"use strict";
+// The verdict sheet. Talks to the local app (/api/...) or, in the hosted copy, reads window.PROVEIT_STATIC.
+
+const STATIC = window.PROVEIT_STATIC || null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const f3 = (v) => (v == null ? "–" : v.toFixed(3));
+
+const EXAMPLE = [
+  "Cloud9 go B after winning the pistol on attack.",
+  "Sentinels win most of their pistol rounds.",
+  "G2 almost always full buy after winning the pistol and the anti-eco.",
+  "Cloud9 GC open with the Operator a lot on Lotus.",
+  "They love to fake A before hitting B.",
+].join("\n");
+
+let cards = [];
+let current = null;
+let fields = STATIC ? STATIC.fields : null;
+
+function stampClass(s) {
+  return {
+    "SUPPORTED": "s-supported", "CONTRADICTED": "s-contradicted", "TOO FEW ROUNDS": "s-toofew",
+    "CAN'T OBSERVE": "s-cant", "TRUE BUT NOT A TELL": "s-tell", "STALE": "s-stale",
+  }[s] || "s-error";
+}
+
+function bar(c) {
+  if (c.lo == null && c.rate == null) return "";
+  const pct = (v) => `${(Math.max(0, Math.min(1, v)) * 100).toFixed(2)}%`;
+  let h = '<div class="bar" aria-hidden="true"><div class="track"></div>';
+  if (c.lo != null) h += `<div class="ci" style="left:${pct(c.lo)};width:${pct(c.hi - c.lo)}"></div>`;
+  if (c.target != null) h += `<div class="tgt" style="left:${pct(c.target)}"></div>`;
+  if (c.base != null) h += `<div class="base" style="left:${pct(c.base)}"></div>`;
+  return h + "</div>";
+}
+
+function numbers(c) {
+  if (c.stamp === "CAN'T OBSERVE") {
+    return `<div class="numbers"><div class="big">no rate</div><div class="nums">${esc(c.reason)}</div></div>`;
+  }
+  if (c.stamp === "DATA ERROR") {
+    return `<div class="numbers"><div class="big">no rate</div><div class="nums">data error</div></div>`;
+  }
+  const unit = c.unit === "map" ? "maps" : "rounds";
+  let h = `<div class="numbers"><div class="big">${c.x} of ${c.n}<small>${unit}</small></div>`;
+  if (c.lo != null) {
+    h += `<div class="nums">rate <b>${f3(c.rate)}</b> · 90% <b>${f3(c.lo)}–${f3(c.hi)}</b></div>`;
+  } else if (c.n) {
+    h += `<div class="nums">rate <b>${f3(c.rate)}</b> · too few for an interval</div>`;
+  }
+  h += `<div class="nums">league <b>${f3(c.base)}</b> (${c.base_x} of ${c.base_n})`;
+  if (c.target != null) h += ` · claim ${esc(c.asserts)}`;
+  h += "</div>";
+  if (c.recent && c.recent.n) {
+    h += `<div class="nums">since ${esc(c.recent.since)}: ${c.recent.x} of ${c.recent.n}</div>`;
+  }
+  return h + bar(c) + "</div>";
+}
+
+function cardHtml(c) {
+  const sub = c.stamp === "TRUE BUT NOT A TELL" || c.stamp === "STALE" ? `<span class="sub">${esc(c.core_stamp || "")}</span>` : "";
+  let mid = `<p class="quote">“${esc(c.line)}”</p>`;
+  if (c.scope) mid += `<p class="scope">${esc(c.headline || "")} · ${esc(c.scope)}</p>`;
+  if (c.why) mid += `<p class="reason">${esc(c.why)}</p>`;
+  if (c.stamp === "CAN'T OBSERVE") mid += `<p class="reason">${esc(c.what || "")}: ${esc(c.reason)}.</p>`;
+  if (c.stamp === "DATA ERROR") mid += `<p class="reason">${esc(c.message)}</p>`;
+  return `<div class="stampcol"><span class="stamp ${stampClass(c.stamp)}">${esc(c.stamp)}</span>${sub}</div>
+    <div>${mid}</div>${numbers(c)}`;
+}
+
+function renderSheet(res) {
+  const sheet = $("sheet");
+  if (res.empty || res.error) {
+    sheet.innerHTML = `<div class="banner">${esc(res.message || res.error)}</div>`;
+    return;
+  }
+  cards = res.cards;
+  if (!cards.length) {
+    sheet.innerHTML = '<div class="banner">No claims found in that text.</div>';
+    return;
+  }
+  sheet.innerHTML = "";
+  cards.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "card";
+    b.innerHTML = cardHtml(c);
+    b.addEventListener("click", () => openDetail(i));
+    sheet.appendChild(b);
+  });
+  const key = document.createElement("div");
+  key.className = "keyline";
+  key.innerHTML = 'Bars: <i class="k-ci"></i>90% interval of the team <i class="k-tgt"></i>rate the claim asserts <i class="k-base"></i>league base rate';
+  sheet.appendChild(key);
+}
+
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+async function check() {
+  if (STATIC) return;
+  const text = $("doc").value;
+  $("check").disabled = true;
+  $("timer").textContent = "checking…";
+  const t0 = performance.now();
+  try {
+    const res = await api("api/check", { text });
+    renderSheet(res);
+    const n = (res.cards || []).length;
+    $("timer").textContent = res.empty ? "" :
+      `Checked ${n} claim${n === 1 ? "" : "s"} in ${Math.round(performance.now() - t0)} ms (server ${res.ms} ms)`;
+  } catch (e) {
+    renderSheet({ error: "DATA ERROR: the app did not answer. Is it running?" });
+    $("timer").textContent = "";
+  } finally {
+    $("check").disabled = false;
+  }
+}
+
+// ------------------------------------------------------------ detail: strip, chips, SQL
+
+function strip(c) {
+  const el = $("strip");
+  const rows = c.rounds || [];
+  el.classList.toggle("dense", rows.length > 240);
+  const unit = c.unit === "map" ? "maps" : "rounds";
+  $("strip-title").innerHTML = c.n != null && c.stamp !== "CAN'T OBSERVE"
+    ? `${rows.length} ${unit} counted <span class="strip-key"><i class="hit"></i>claim held <i></i>did not</span>`
+    : "No rounds: nothing to count";
+  el.innerHTML = rows.map((r) => {
+    const t = `${r.map} r${r.round_num ?? ""} ${r.site || ""} ${r.buy || ""} ${r.won ? "won" : "lost"} vs ${r.opponent || ""} (${r.series_id})`;
+    const head = c.unit === "map" ? `${esc(r.map)}` : `${esc((r.map || "").slice(0, 3))} r${r.round_num}`;
+    const body = c.unit === "map" ? `${esc(r.played_on)}` : `${esc(r.site || "–")} · ${esc(r.buy || "")}`;
+    return `<div class="tile${r.hit ? " hit" : ""}" title="${esc(t)}"><b>${head}</b>${body}<br>${r.won ? "W" : "L"}</div>`;
+  }).join("");
+}
+
+const CHIP_DEFS = [
+  ["team", "team", "text"], ["opponent", "vs", "text"], ["side", "side", "side"], ["map", "map", "map"],
+  ["half", "half", "half"], ["round_type", "round", "round_type"], ["after", "after", "after"],
+  ["buy", "buy", "buy"], ["opp_buy", "opp buy", "buy"], ["planted", "with plant", "bool"],
+  ["recent", "last 90 days", "bool"], ["unit", "counts", "unit"],
+];
+
+function options(kind) {
+  const fr = fields.reading, fm = fields.measure;
+  return {
+    side: ["", ...fr.side], map: ["", ...fr.map], half: ["", "1", "2"], round_type: ["", ...fr.round_type],
+    after: ["", ...fr.after], buy: ["", "eco", "semi-eco", "semi-buy", "semi-eco,semi-buy", "full"],
+    bool: ["", "true"], unit: ["round", "map"], kind: Object.keys(fm.kind), weapon: fm.weapon,
+    window: fm.window, role: fm.role, op: fields.claim.op, q: Object.keys(fields.claim.q),
+  }[kind];
+}
+
+function chip(label, key, value, kind) {
+  const ro = STATIC ? " disabled" : "";
+  if (kind === "text" || kind === "number" || kind === "list") {
+    const type = kind === "number" ? ' type="number" step="0.01" min="0" max="1"' : "";
+    return `<label class="chip"><span>${label}</span><input data-key="${key}" data-kind="${kind}"${type} value="${esc(value ?? "")}"${ro}></label>`;
+  }
+  const opts = options(kind).map((o) => `<option${String(o) === String(value ?? "") ? " selected" : ""}>${esc(o)}</option>`).join("");
+  return `<label class="chip"><span>${label}</span><select data-key="${key}" data-kind="${kind}"${ro}>${opts}</select></label>`;
+}
+
+function chips(c) {
+  const r = c.reading;
+  if (!fields || r.observable === false) {
+    $("chips").innerHTML = r.observable === false ? `<span class="note">${esc(r.what)}: ${esc(r.reason)}</span>` : "";
+    return;
+  }
+  const val = (k) => (Array.isArray(r[k]) ? r[k].join(",") : r[k] === true ? "true" : r[k]);
+  let h = CHIP_DEFS.map(([k, label, kind]) => chip(label, k, val(k), kind)).join("");
+  const m = r.measure;
+  h += chip("measure", "measure.kind", m.kind, "kind");
+  if ("site" in m) h += chip("site", "measure.site", m.site, "text");
+  if ("weapon" in m) h += chip("weapon", "measure.weapon", m.weapon, "weapon");
+  if ("window" in m) h += chip("plant", "measure.window", m.window, "window");
+  if ("buy" in m) h += chip("buy", "measure.buy", m.buy.join(","), "buy");
+  if ("all" in m) h += chip("agents", "measure.all", m.all.join(","), "list");
+  if ("role" in m) {
+    h += chip("role", "measure.role", m.role, "role");
+    h += chip("min", "measure.min", m.min, "text") + chip("max", "measure.max", m.max, "text");
+  }
+  h += chip("claim", "claim.op", r.claim.op, "op");
+  if ("q" in r.claim) h += chip("word", "claim.q", r.claim.q, "q");
+  if ("value" in r.claim) h += chip("rate", "claim.value", r.claim.value, "number");
+  $("chips").innerHTML = h;
+  $("chips").querySelectorAll("select, input").forEach((el) => el.addEventListener("change", () => chipChanged(el)));
+}
+
+function setPath(obj, path, raw, kind) {
+  const keys = path.split(".");
+  const last = keys.pop();
+  const tgt = keys.reduce((o, k) => o[k], obj);
+  let v = raw;
+  if (raw === "") v = null;
+  else if (kind === "bool") v = true;
+  else if (kind === "half") v = Number(raw);
+  else if (kind === "buy" || kind === "list") v = raw.split(",").map((s) => s.trim()).filter(Boolean);
+  else if (kind === "number") v = Number(raw);
+  else if (/^(min|max)$/.test(last)) v = raw === "" ? null : Number(raw);
+  if (v === null) delete tgt[last]; else tgt[last] = v;
+}
+
+async function chipChanged(el) {
+  const c = cards[current];
+  const reading = JSON.parse(JSON.stringify(c.reading));
+  setPath(reading, el.dataset.key, el.value, el.dataset.kind);
+  if (el.dataset.key === "measure.kind") reading.measure = { kind: el.value, ...defaultsFor(el.value) };
+  if (el.dataset.key === "claim.op") reading.claim = claimFor(el.value, reading.claim);
+  await rerun({ id: c.id, line: c.line, reading });
+}
+
+function defaultsFor(kind) {
+  return { site: { site: "A" }, fk_weapon: { weapon: "operator" }, has_weapon: { weapon: "operator" },
+    plant_time: { window: "fast" }, buy: { buy: ["eco"] }, opp_buy: { buy: ["eco"] }, agents: { all: ["viper"] },
+    role_count: { role: "duelist", min: 2 } }[kind] || {};
+}
+
+function claimFor(op, old) {
+  if (op === "about") return { op, value: old.value ?? 0.5 };
+  if (op === "at_least" || op === "at_most") return { op, q: old.q || (op === "at_most" ? "rarely" : "usually") };
+  return { op };
+}
+
+async function rerun(body) {
+  $("sqlnote").textContent = "running…";
+  const t0 = performance.now();
+  const c = await api("api/card", body);
+  cards[current] = c;
+  showDetail(c);
+  $("sqlnote").textContent = `re-ran in ${Math.round(performance.now() - t0)} ms`;
+  const btn = $("sheet").querySelectorAll(".card")[current];
+  if (btn) btn.innerHTML = cardHtml(c);
+}
+
+function showDetail(c) {
+  $("detail-title").textContent = c.id;
+  $("detail-card").innerHTML = `<div class="card">${cardHtml(c)}</div>`;
+  $("sql").value = c.sql || "";
+  $("sql").readOnly = !!STATIC;
+  chips(c);
+  strip(c);
+}
+
+function openDetail(i) {
+  current = i;
+  document.querySelector("main").classList.add("show-detail");
+  $("sqlnote").textContent = "";
+  showDetail(cards[i]);
+}
+
+function closeDetail() {
+  document.querySelector("main").classList.remove("show-detail");
+}
+
+async function datagrip() {
+  const c = cards[current];
+  const res = await api("api/datagrip", { id: c.id, line: c.line, sql: $("sql").value, team: c.team || c.reading.team || "" });
+  $("sqlnote").textContent = res.launched ? `opened ${res.path} in DataGrip` : (res.message || res.path);
+}
+
+async function copySql() {
+  try {
+    await navigator.clipboard.writeText($("sql").value);
+    $("sqlnote").textContent = "SQL copied";
+  } catch (e) {
+    $("sql").select();
+    $("sqlnote").textContent = "select-all done: press Ctrl+C";
+  }
+}
+
+async function init() {
+  $("back").addEventListener("click", closeDetail);
+  $("copysql").addEventListener("click", copySql);
+  if (STATIC) {
+    $("doc").value = STATIC.doc;
+    $("doc").readOnly = true;
+    $("readonly").hidden = false;
+    ["check", "example", "rerun", "datagrip"].forEach((id) => { $(id).disabled = true; $(id).hidden = id !== "check"; });
+    renderSheet({ cards: STATIC.cards });
+    $("timer").textContent = STATIC.timer || "";
+    return;
+  }
+  $("check").addEventListener("click", check);
+  $("example").addEventListener("click", () => { $("doc").value = EXAMPLE; check(); });
+  $("rerun").addEventListener("click", () => {
+    const c = cards[current];
+    rerun({ id: c.id, line: c.line, reading: c.reading, sql: $("sql").value });
+  });
+  $("datagrip").addEventListener("click", datagrip);
+  $("doc").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) check(); });
+  try {
+    const r = await fetch("api/fields");
+    fields = await r.json();
+  } catch (e) { fields = null; }
+}
+
+init();

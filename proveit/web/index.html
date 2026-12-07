@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove It</title>
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Prove It</h1>
+    <p class="tagline">Coaches' scouting hunches, fact-checked on real GRID rounds: rate, n, 90% interval and league
+      base rate per claim. Thin Game Changers samples get 'too few rounds', not a guess.</p>
+  </div>
+  <ul class="legend" aria-label="Stamps">
+    <li><span class="stamp s-supported">SUPPORTED</span>the whole 90% interval clears the claimed rate</li>
+    <li><span class="stamp s-contradicted">CONTRADICTED</span>the whole interval misses it</li>
+    <li><span class="stamp s-toofew">TOO FEW ROUNDS</span>under 8 rounds, or the interval straddles it</li>
+    <li><span class="stamp s-cant">CAN'T OBSERVE</span>the data does not record it</li>
+  </ul>
+</header>
+
+<main>
+  <section class="paste">
+    <label for="doc">Paste a scouting doc, one claim per line</label>
+    <textarea id="doc" spellcheck="false" placeholder="Cloud9 go B after winning the pistol on attack."></textarea>
+    <div class="row">
+      <button id="check" class="primary">Check</button>
+      <button id="example" class="ghost">Load example</button>
+      <span id="timer" class="timer" aria-live="polite"></span>
+    </div>
+    <p id="readonly" class="note" hidden>Hosted copy: read-only. Run it locally to edit claims, chips or SQL.</p>
+  </section>
+
+  <section id="sheet" class="sheet" aria-live="polite">
+    <p class="empty">Paste lines and press Check. Each claim gets a stamp, the rounds it was counted on, and the
+      league rate for the same query.</p>
+  </section>
+
+  <section id="detail" class="detail" hidden>
+    <div class="detail-head">
+      <button id="back" class="ghost">&larr; All cards</button>
+      <div id="detail-title"></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-left">
+        <div id="detail-card"></div>
+        <h3>Reading <span class="hint">change a chip to re-run</span></h3>
+        <div id="chips" class="chips"></div>
+        <h3>SQL <span class="hint">edit and re-run; the team and league are applied around it</span></h3>
+        <textarea id="sql" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="rerun" class="primary">Re-run SQL</button>
+          <button id="datagrip" class="ghost">Open in DataGrip</button>
+          <button id="copysql" class="ghost">Copy SQL</button>
+          <span id="sqlnote" class="note"></span>
+        </div>
+      </div>
+      <div class="detail-right">
+        <h3 id="strip-title">Rounds counted</h3>
+        <div id="strip" class="strip"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Data: GRID esports data</footer>
+<script src="static/app.js"></script>
+</body>
+</html>
