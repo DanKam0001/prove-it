@@ -1,7 +1,7 @@
 # Results
 
 Every number here is copied from a file in [proof_results/](proof_results/), written by `python -m proveit.proof`
-(run of 2026-12-07T13:56:48+00:00 UTC, [SUMMARY.md](proof_results/SUMMARY.md)). That command runs the real product
+(run of 2026-12-07T14:26:11+00:00 UTC, [SUMMARY.md](proof_results/SUMMARY.md)). That command runs the real product
 on the round store built from the GRID feeds: it starts the app, sends the example doc and a second doc of
 ability-cast and economy claims through `/api/check`, scores the eval, runs the tests and checks the store. What
 failed or is not done yet is listed at the end.
@@ -146,12 +146,12 @@ heights are not in the data. The hosted copy carries no minimap and no position 
 
 ## 8. Speed
 
-From [timings.json](proof_results/timings.json), on the app's own route: start-up 364.3 ms; the first Check of the
-example doc 103.8 ms in the server (118.8 ms round trip); the next 10 Checks a median of 77.3 ms (max 83.3 ms).
+From [timings.json](proof_results/timings.json), on the app's own route: start-up 387.0 ms; the first Check of the
+example doc 105.0 ms in the server (120.8 ms round trip); the next 10 Checks a median of 78.9 ms (max 82.3 ms).
 
 ## 9. Tests
 
-[tests.json](proof_results/tests.json): `108 passed in 4.67s`, exit code 0. They run on synthetic fixtures and pass
+[tests.json](proof_results/tests.json): `115 passed in 5.13s`, exit code 0. They run on synthetic fixtures and pass
 with no data folder.
 
 ## 10. Not done or not verified yet
@@ -159,7 +159,10 @@ with no data folder.
 - The sheet at 1920x1080 and its print preview have not been checked yet, and neither has the minimap in a browser.
 - No card in the two proof docs is a first-kill or opening-weapon claim, so the minimap's first-duel positions are
   checked only by the synthetic tests (`tests/test_minimap.py`).
-- Not built yet: the Cloud9 second act.
+- The Cloud9 second act has no report yet, so there is no `second_act.json` and no number from it. The prompt is
+  frozen, and the code that sends only the prompt, freezes the reply and stamps it line by line is built and tested
+  (`tests/test_second_act.py`); the one model run needs a person with a free model, since this entry has no paid one
+  ([eval/second_act/README.md](eval/second_act/README.md)). SUMMARY.md says "No frozen report yet".
 - The cast and economy claims are checked only on the proof doc above and the unit tests; no labelled eval lines
   cover them.
 - `miks` has no role in `proveit/agents.py`, so it counts toward no role count.

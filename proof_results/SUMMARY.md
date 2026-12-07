@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-07T14:16:25+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-07T14:26:11+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -86,11 +86,15 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 | They force after losing a round. | Where the spike went down, in the counted rounds that had a plant | 407 of 596 | 407 (132) | 407 of 407 | 11 |
 | They get a lot of thrifties. | Where the spike went down, in the counted rounds that had a plant | 50 of 81 | 50 (14) | 50 of 50 | 11 |
 
+## The LLM scouting report, stamped line by line (second_act.json)
+
+No frozen report yet: `eval/second_act/report.json` does not exist (`python -m proveit.second_act --help`).
+
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 364.3 ms.
-- First Check of the 6-line doc: 103.8 ms in the server, 118.8 ms round trip.
-- Next 10 Checks: median 77.3 ms in the server (max 83.3 ms), median 92.0 ms round trip.
+- Start-up (name tables and grammar): 387.0 ms.
+- First Check of the 6-line doc: 105.0 ms in the server, 120.8 ms round trip.
+- Next 10 Checks: median 78.9 ms in the server (max 82.3 ms), median 93.7 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -106,4 +110,4 @@ The grammar was written with these lines in view: this is a development set, not
 
 ## Tests (tests.json)
 
-`108 passed in 4.67s` (exit code 0).
+`115 passed in 5.13s` (exit code 0).

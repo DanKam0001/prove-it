@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.eval",
- "run_at": "2026-12-07T14:16:36+00:00",
+ "run_at": "2026-12-07T14:26:21+00:00",
  "note": "The grammar was written with these lines in view: this is a development set, not a held-out test. Public and constructed lines are scored separately.",
  "cache": {
   "used": true,

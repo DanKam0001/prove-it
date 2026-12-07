@@ -90,6 +90,17 @@ not in the data. Derive stores the outlines: 13 maps, each from 1429 to 182539 p
 pistol on attack" all 34 counted rounds are placed, and every point falls on the drawn floor; the counts for every
 proof card are in [RESULTS.md](RESULTS.md). The hosted read-only copy has no minimap.
 
+## Second act: a chat model's scouting report, line by line
+
+Coaches now get scouting docs from chat models too. [eval/second_act/prompt.txt](eval/second_act/prompt.txt) asks
+a model for ten confident tendencies of Cloud9 in VCT Americas 2025, about the team only, never a player. The model
+gets that prompt and nothing else: no field list, no round, no count. Its reply is frozen once in
+`eval/second_act/report.json` with the model's name, the day, and the prompt's hash, and is never remade.
+`python -m proveit.second_act` pastes it into `/api/check` as written and keeps every card in
+`proof_results/second_act.json`; in the local app a "Load the LLM report" button does the same on the sheet. The report
+has not been made yet: this entry has no paid model, and the one run needs a person with a free one
+([eval/second_act/README.md](eval/second_act/README.md)).
+
 ## The data
 
 The round store is built from the GRID VALORANT feeds in the hackathon's starter repo
@@ -159,10 +170,10 @@ Then:
 ```
 
 On the sheet: paste lines (a `# Team` heading sets the team for lines that say "they"), press Check, click a card to
-open its minimap and round strip. Each card's chips and SQL can be edited and rerun. "Open in DataGrip" writes the card's SQL to
-`queries/<claim-id>.sql` and opens it in DataGrip when it is installed. A CAN'T OBSERVE card whose reason is "in the
-data, no detector yet" can write `tasks/<claim-id>.md`: the claim, the fields, and the team's latest rounds by
-reference, to label and hand to whoever writes the detector.
+open its minimap and round strip. Each card's chips and SQL can be edited and rerun. "Open in DataGrip" writes the
+card's SQL to `queries/<claim-id>.sql` and opens it in DataGrip when it is installed. A CAN'T OBSERVE card whose
+reason is "in the data, no detector yet" can write `tasks/<claim-id>.md`: the claim, the fields, and the team's latest
+rounds by reference, to label and hand to whoever writes the detector.
 
 ## The hosted read-only copy
 
@@ -172,9 +183,9 @@ reference, to label and hand to whoever writes the detector.
 
 It sends the example doc through `/api/check` on your store and keeps what the five cards show: the stamps, counts,
 intervals, league rates, readings and SQL, and for each counted round only its strip tile (map, round number, site,
-buy, won or lost). No series ids, opponents, dates, positions, round table or database, so no minimap. It refuses to
-build unless every card equals [proof_results/demo.json](proof_results/demo.json). The page cannot run a query; it
-says "Run it locally to edit claims, chips or SQL". Its eval page shows
+buy, won or lost). No series ids, opponents, dates, positions, round table or database, so no minimap and no second
+act. It refuses to build unless every card equals [proof_results/demo.json](proof_results/demo.json). The page
+cannot run a query; it says "Run it locally to edit claims, chips or SQL". Its eval page shows
 [proof_results/eval.json](proof_results/eval.json) as it is.
 
 ## From the IDE: the MCP server
@@ -210,6 +221,6 @@ to any model or outside service, and claims stay about teams, sides, agents and 
 - `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/static.py`: its hosted read-only copy.
   `proveit/mcp_server.py`: the MCP tools.
 - `proveit/eval.py`, `eval/`, `proveit/web/eval.*`: the frozen lines, the hand labels, the scorer and its page.
-  `proveit/proof.py`: the proof run.
+  `proveit/proof.py`: the proof run. `proveit/second_act.py`, `eval/second_act/`: the frozen model report.
 
 Data: GRID esports data, from the Sky's The Limit hackathon starter repo. Licence for the code: [MIT](LICENSE).
