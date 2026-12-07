@@ -131,9 +131,11 @@ function strip(c) {
     ? `${rows.length} ${unit} counted <span class="strip-key"><i class="hit"></i>claim held <i></i>did not</span>`
     : "No rounds: nothing to count";
   el.innerHTML = rows.map((r) => {
-    const t = `${r.map} r${r.round_num ?? ""} ${r.site || ""} ${r.buy || ""} ${r.won ? "won" : "lost"} vs ${r.opponent || ""} (${r.series_id})`;
+    // The hosted copy carries only map, round, site, buy and outcome, so the opponent, series and date are optional.
+    const t = [r.map, r.round_num != null && `r${r.round_num}`, r.site, r.buy, r.won ? "won" : "lost",
+      r.opponent && `vs ${r.opponent}`, r.series_id && `(${r.series_id})`].filter(Boolean).join(" ");
     const head = c.unit === "map" ? `${esc(r.map)}` : `${esc((r.map || "").slice(0, 3))} r${r.round_num}`;
-    const body = c.unit === "map" ? `${esc(r.played_on)}` : `${esc(r.site || "–")} · ${esc(r.buy || "")}`;
+    const body = c.unit === "map" ? `${esc(r.played_on || "")}` : `${esc(r.site || "–")} · ${esc(r.buy || "")}`;
     return `<div class="tile${r.hit ? " hit" : ""}" title="${esc(t)}"><b>${head}</b>${body}<br>${r.won ? "W" : "L"}</div>`;
   }).join("");
 }

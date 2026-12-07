@@ -1,0 +1,110 @@
+"""Build the hosted read-only copy: the example doc's cards and their round strips, nothing else.
+
+    python -m proveit.static             # needs local_data/rounds.sqlite and a current proof_results/
+    python -m proveit.static --out DIR   # default site/ (gitignored); upload that folder as a static site
+
+It sends the example doc through the app's own /api/check on the local store and keeps only what the cards show:
+aggregates (stamp, x of n, interval, league rate, the reading and its SQL) and, per counted round, the strip tile
+(map, round number, site, buy, won, whether the claim held). No series ids, opponents, dates, round tables or store
+go in, and the page cannot run a query. Every card must equal proof_results/demo.json (same stamp, counts and
+counted rounds), so the hosted numbers are the proof run's; run `python -m proveit.proof` first.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from .config import PROOF_DIR, ROOT
+from .proof import DEMO_DOC
+
+SITE_DIR = ROOT / "site"
+WEB = Path(__file__).with_name("web")
+CARD_KEYS = ("id", "line", "stamp", "core_stamp", "headline", "scope", "asserts", "target", "x", "n", "rate", "lo",
+             "hi", "base", "base_x", "base_n", "why", "reason", "what", "message", "unit", "team", "sql", "reading")
+ROUND_KEYS = ("map", "round_num", "site", "buy", "won", "hit")
+RECENT_KEYS = ("since", "x", "n", "stamp")
+
+
+def trim(card: dict) -> dict:
+    """A card as the hosted page may show it."""
+    out = {k: card[k] for k in CARD_KEYS if k in card}
+    if card.get("recent"):
+        out["recent"] = {k: card["recent"].get(k) for k in RECENT_KEYS}
+    if "rounds" in card:
+        out["rounds"] = [{k: r[k] for k in ROUND_KEYS if k in r} for r in card["rounds"]]
+    return out
+
+
+def payload(doc: str = DEMO_DOC) -> dict:
+    from fastapi.testclient import TestClient
+
+    from . import app as appmod
+
+    client = TestClient(appmod.app)
+    res = client.post("/api/check", json={"text": doc}).json()
+    if res.get("error"):
+        raise RuntimeError(res["error"])
+    return {"doc": doc, "cards": [trim(c) for c in res.get("cards", [])], "fields": client.get("/api/fields").json()}
+
+
+def differences(cards: list[dict], proof: dict) -> list[str]:
+    """Where the cards differ from proof_results/demo.json; empty when the hosted numbers are the proof run's."""
+    want = proof.get("cards", [])
+    if len(cards) != len(want):
+        return [f"{len(cards)} cards, the proof run has {len(want)}"]
+    out = []
+    for c, w in zip(cards, want):
+        for k in ("line", "stamp", "x", "n", "base_x", "base_n"):
+            if c.get(k) != w.get(k):
+                out.append(f"{w.get('id')}: {k} {c.get(k)!r} here, {w.get(k)!r} in the proof run")
+        got = [(r.get("map"), r.get("round_num"), bool(r.get("hit"))) for r in c.get("rounds", [])]
+        ref = [(r.get("map"), r.get("round"), r.get("hit")) for r in w.get("counted", [])]
+        if got != ref:
+            out.append(f"{w.get('id')}: the counted rounds differ from the proof run")
+    return out
+
+
+def timer(timings: dict, proof: dict) -> str:
+    first = timings["first_check"]
+    return (f"Checked {timings['cards']} claims in {first['round_trip_ms']} ms (server {first['server_ms']} ms) on the "
+            f"full store · proof run {proof['made_at']}")
+
+
+def build(out: Path, data: dict) -> Path:
+    """Write the page, its css/js and data.js into out/."""
+    (out / "static").mkdir(parents=True, exist_ok=True)
+    for name in ("app.css", "app.js"):
+        shutil.copyfile(WEB / name, out / "static" / name)
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    page = page.replace('<script src="static/app.js"></script>',
+                        '<script src="static/data.js"></script>\n<script src="static/app.js"></script>')
+    (out / "index.html").write_text(page, encoding="utf-8")
+    js = "window.PROVEIT_STATIC = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
+    (out / "static" / "data.js").write_text(js, encoding="utf-8")
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, default=SITE_DIR)
+    a = ap.parse_args(argv)
+    proof = json.loads((PROOF_DIR / "demo.json").read_text(encoding="utf-8"))
+    timings = json.loads((PROOF_DIR / "timings.json").read_text(encoding="utf-8"))
+    data = payload()
+    diff = differences(data["cards"], proof)
+    if diff:
+        print("not built: the store no longer gives the proof run's cards; run python -m proveit.proof first")
+        print("\n".join(f"  {d}" for d in diff))
+        return 1
+    data["timer"] = timer(timings, proof)
+    build(a.out, data)
+    print(f"wrote {a.out} ({len(data['cards'])} cards, "
+          f"{sum(len(c.get('rounds', [])) for c in data['cards'])} strip tiles); proof run {proof['made_at']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

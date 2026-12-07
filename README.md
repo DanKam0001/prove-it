@@ -119,6 +119,18 @@ open its round strip. Each card's chips and SQL can be edited and rerun. "Open i
 data, no detector yet" can write `tasks/<claim-id>.md`: the claim, the fields, and the team's latest rounds by
 reference, to label and hand to whoever writes the detector.
 
+## The hosted read-only copy
+
+```bash
+.venv\Scripts\python.exe -m proveit.static        # writes site/ (gitignored): index.html and static/
+```
+
+It sends the example doc through `/api/check` on your store and keeps what the five cards show: the stamps, counts,
+intervals, league rates, readings and SQL, and for each counted round only its strip tile (map, round number, site,
+buy, won or lost). No series ids, opponents, dates, round table or database. It refuses to build unless every card
+equals [proof_results/demo.json](proof_results/demo.json). The page cannot run a query; it says "Run it locally to
+edit claims, chips or SQL".
+
 ## From the IDE: the MCP server
 
 ```bash
@@ -148,7 +160,8 @@ to any model or outside service, and claims stay about teams, sides, agents and 
 - `proveit/store/`: ingest from the feeds, then derive one row per team per round (`team_rounds`) and per map.
 - `proveit/parse/`: the deterministic claim grammar. The same paste always gives the same chips.
 - `proveit/engine.py`, `proveit/stamps.py`: the SQL, the Wilson interval, the base rate and the stamp.
-- `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/mcp_server.py`: the MCP tools.
+- `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/static.py`: its hosted read-only copy.
+  `proveit/mcp_server.py`: the MCP tools.
 - `proveit/eval.py`, `eval/`: the frozen lines, the hand labels and the scorer. `proveit/proof.py`: the proof run.
 
 Data: GRID esports data, from the Sky's The Limit hackathon starter repo. Licence for the code: [MIT](LICENSE).

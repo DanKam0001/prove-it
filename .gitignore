@@ -12,6 +12,8 @@ STOP
 SUBMIT/
 video/work/
 eval/raw_candidates.txt
+# The hosted copy is built from the store (python -m proveit.static); it is uploaded, not committed
+site/
 
 # Sky's The Limit 2026 hackathon data: licensed, must not be committed
 stl-hackathon-2026-grid-starter/
