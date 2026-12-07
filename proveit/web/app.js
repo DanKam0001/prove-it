@@ -345,7 +345,7 @@ async function init() {
     return;
   }
   $("check").addEventListener("click", check);
-  $("example").addEventListener("click", () => { $("doc").value = EXAMPLE; check(); });
+  $("example").addEventListener("click", () => { $("doc").value = EXAMPLE; $("act-note").hidden = true; check(); });
   $("rerun").addEventListener("click", () => {
     const c = cards[current];
     rerun({ id: c.id, line: c.line, reading: c.reading, sql: $("sql").value });
@@ -357,6 +357,30 @@ async function init() {
     fields = await r.json();
   } catch (e) { fields = null; }
   if (location.hash === "#example") { $("doc").value = EXAMPLE; check(); }
+  secondAct();
+}
+
+// ------------------------------------------------------------ the frozen LLM report (local app only)
+
+async function secondAct() {
+  if (STATIC) return;
+  let a;
+  try {
+    a = await (await fetch("api/second-act")).json();
+  } catch (e) {
+    return;
+  }
+  if (!a.available) return;
+  const note = `Written by ${a.model} on ${a.generated_on} from ${a.prompt_file}, frozen, and pasted as it was written.`;
+  $("second-act").hidden = false;
+  $("second-act").addEventListener("click", () => {
+    $("doc").value = a.report;
+    $("act-note").textContent = note;
+    $("act-note").hidden = false;
+    check();
+  });
+  $("doc").addEventListener("input", () => { $("act-note").hidden = true; }); // edited: no longer as written
+  if (location.hash === "#second-act") $("second-act").click();
 }
 
 init();

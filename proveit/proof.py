@@ -10,6 +10,7 @@ player name:
 - demo.json        the example doc checked through the app's own /api/check route, one entry per card, with what
                    /api/minimap drew for it as counts only (rounds placed, points, points on the drawn floor);
 - upgrades.json    the same for a doc of ability-cast and economy claims;
+- second_act.json  the same for the frozen LLM scouting report in eval/second_act/, once one has been made;
 - timings.json     how long Check takes on that route: the first call after start-up and repeat calls;
 - eval.json        `python -m proveit.eval` (parser and stamps against the hand labels);
 - tests.json       the pytest summary, failures included;
@@ -30,7 +31,7 @@ import sys
 import time
 from datetime import datetime, timezone
 
-from . import engine, stamps
+from . import engine, second_act, stamps
 from .abilities import OWNER
 from .minimap import UNIT
 from .config import DB_PATH, PROOF_DIR, ROOT
@@ -321,7 +322,7 @@ def _card_rows(cards: list[dict]) -> list[str]:
 
 
 def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | None, tests: dict | None,
-               integ: dict, rules: dict, upgrades: dict) -> str:
+               integ: dict, rules: dict, upgrades: dict, act: dict | None = None) -> str:
     out = ["# Proof results", "",
            f"Made by `python -m proveit.proof` on {scale['made_at']} (UTC). Every number below is copied from the "
            "JSON file named in its section heading.", ""]
@@ -384,6 +385,14 @@ def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | 
         else:
             out.append(f"| {c['line']} | not drawn ({c['stamp']}) | | | | |")
     out.append("")
+    out += ["## The LLM scouting report, stamped line by line (second_act.json)", ""]
+    if act:
+        out += [f"Written by {act['model']} on {act['generated_on']} from `{act['prompt_file']}` ({act['how']}); "
+                "pasted as written. Stamps: " + ", ".join(f"{k} {v}" for k, v in act["stamps"].items()) + ".", ""]
+        out += _card_rows(act["cards"]) + [""]
+    else:
+        out += [f"No frozen report yet: `{second_act.REPORT.relative_to(ROOT).as_posix()}` does not exist "
+                "(`python -m proveit.second_act --help`).", ""]
     r = timings["repeat_checks"]
     out += ["## Check timings (timings.json)", "",
             f"- Start-up (name tables and grammar): {timings['start_up_ms']} ms.",
@@ -437,6 +446,13 @@ def main(argv=None) -> int:
     _write("demo.json", demo)
     _write("upgrades.json", upgrades)
     _write("timings.json", timings)
+    act = None
+    if second_act.REPORT.exists():
+        try:
+            act = second_act.check()
+            _write("second_act.json", act)
+        except second_act.ActError as e:
+            print(e, file=sys.stderr)
     code = run_eval()["exit_code"]
     ev = json.loads((PROOF_DIR / "eval.json").read_text(encoding="utf-8")) if code == 0 else None
     tests = None
@@ -445,8 +461,8 @@ def main(argv=None) -> int:
         _write("tests.json", tests)
     elif (PROOF_DIR / "tests.json").exists():
         tests = json.loads((PROOF_DIR / "tests.json").read_text(encoding="utf-8"))
-    (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ, rules, upgrades),
-                                          encoding="utf-8", newline="\n")
+    (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ, rules, upgrades,
+                                                     act), encoding="utf-8", newline="\n")
     print("wrote proof_results/SUMMARY.md")
     bad = [k for k, v in integ["checks"].items() if v["rows"]]
     if bad:

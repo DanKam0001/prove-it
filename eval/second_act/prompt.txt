@@ -1,0 +1,5 @@
+Write a scouting report on the VALORANT team Cloud9, as they played in VCT Americas 2025, for a coach whose team plays them next.
+
+Give ten tendencies the coach should prepare for, one per line. Each line is one confident sentence about the team as a whole: how they play attack and defense, which sites they go to, pistol rounds, their economy (ecos and force buys), their agents and utility, and their maps.
+
+Do not name or describe individual players. Write only a first line "# Cloud9" and then the ten lines, each starting with "- ".

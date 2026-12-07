@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import describe, engine, minimap, stamps, vocab
+from . import describe, engine, minimap, second_act, stamps, vocab
 from .config import DB_PATH, QUERIES_DIR, RUNS_DIR, TASKS_DIR
 from .rules import load_rules
 
@@ -300,6 +300,16 @@ def api_check(body: CheckIn) -> JSONResponse:
 @app.post("/api/card")
 def api_card(body: CardIn) -> dict:
     return card(body.id or claim_id(body.line), body.line, body.reading, sql=body.sql)
+
+
+@app.get("/api/second-act")
+def api_second_act() -> dict:
+    """The frozen LLM report, as it was written, to paste into the sheet. The hosted copy has no such route."""
+    rep = second_act.frozen()
+    if rep is None:
+        return {"available": False}
+    return {"available": True, "model": rep["model"], "generated_on": rep["generated_on"], "report": rep["report"],
+            "prompt_file": rep["prompt_file"]}
 
 
 @app.post("/api/minimap")
