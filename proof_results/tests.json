@@ -1,0 +1,11 @@
+{
+ "made_by": "python -m pytest -q",
+ "made_at": "2026-12-07T12:57:33+00:00",
+ "exit_code": 0,
+ "summary": "54 passed in 1.79s",
+ "counts": {
+  "passed": 54
+ },
+ "failures": [],
+ "seconds": 2.8
+}

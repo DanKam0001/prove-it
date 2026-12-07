@@ -1,0 +1,27 @@
+{
+ "made_by": "python -m proveit.proof",
+ "made_at": "2026-12-07T12:57:27+00:00",
+ "expect": 0,
+ "checks": {
+  "rounds_without_exactly_one_winner": {
+   "rows": 0,
+   "sql": "SELECT count(*) FROM (SELECT game_id, round_num FROM team_rounds GROUP BY game_id, round_num HAVING count(*) <> 2 OR sum(won) <> 1)"
+  },
+  "team_rounds_without_a_side": {
+   "rows": 0,
+   "sql": "SELECT count(*) FROM team_rounds WHERE side NOT IN ('attack', 'defense')"
+  },
+  "plants_without_a_site": {
+   "rows": 0,
+   "sql": "SELECT count(*) FROM team_rounds WHERE planted = 1 AND site IS NULL"
+  },
+  "maps_whose_rounds_do_not_add_up": {
+   "rows": 0,
+   "sql": "SELECT count(*) FROM team_maps m LEFT JOIN (SELECT game_id, team_id, sum(won) AS w FROM team_rounds GROUP BY game_id, team_id) r USING (game_id, team_id) WHERE r.w IS NULL OR m.rounds_won <> r.w"
+  },
+  "maps_without_one_winner": {
+   "rows": 0,
+   "sql": "SELECT count(*) FROM (SELECT game_id FROM team_maps GROUP BY game_id HAVING count(*) <> 2 OR sum(won) <> 1)"
+  }
+ }
+}

@@ -1,0 +1,363 @@
+{
+ "made_by": "python -m proveit.eval",
+ "run_at": "2026-12-07T12:57:29+00:00",
+ "note": "The grammar was written with these lines in view: this is a development set, not a held-out test. Public and constructed lines are scored separately.",
+ "cache": {
+  "used": true,
+  "made_at": "2026-12-07T12:49:42+00:00",
+  "sha256": {
+   "code": "02125ee88de9bed25a2ed12656fd8899c7e643653fa0026b3dc23c2fb14adddd",
+   "rules": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
+   "hunches": "4d2fff1817265f7a69b672d6f01f04a40d71f36b29e2878ad40aa6956fcc3dc2"
+  }
+ },
+ "cold_run": {
+  "lines": 91,
+  "readings_parsed": 103,
+  "parse_s": 0.064,
+  "check_s": 2.663,
+  "total_s": 2.727
+ },
+ "this_run_s": 0.011,
+ "labels": {
+  "made_by": "eval/label_by_count.py",
+  "stamps": {
+   "SUPPORTED": 11,
+   "CAN'T OBSERVE": 29,
+   "CONTRADICTED": 24,
+   "TOO FEW ROUNDS": 37,
+   "TRUE BUT NOT A TELL": 3
+  }
+ },
+ "committed": {
+  "eval/hunches.jsonl": "2026-12-07T22:54:08+11:00",
+  "eval/labels.json": "2026-12-07T23:25:45+11:00",
+  "proveit/parse/": "2026-12-07T23:49:25+11:00"
+ },
+ "parse": {
+  "public": {
+   "lines": 67,
+   "lines_right": 59,
+   "hand_readings": 80,
+   "parsed_readings": 79,
+   "readings_matched": 73
+  },
+  "constructed": {
+   "lines": 24,
+   "lines_right": 24,
+   "hand_readings": 24,
+   "parsed_readings": 24,
+   "readings_matched": 24
+  },
+  "all": {
+   "lines": 91,
+   "lines_right": 83,
+   "hand_readings": 104,
+   "parsed_readings": 103,
+   "readings_matched": 97
+  }
+ },
+ "stamp": {
+  "public": {
+   "matrix": {
+    "SUPPORTED": {
+     "SUPPORTED": 10
+    },
+    "CAN'T OBSERVE": {
+     "CAN'T OBSERVE": 26
+    },
+    "CONTRADICTED": {
+     "CONTRADICTED": 13,
+     "TRUE BUT NOT A TELL": 1
+    },
+    "TOO FEW ROUNDS": {
+     "TOO FEW ROUNDS": 23,
+     "SUPPORTED": 1,
+     "CAN'T OBSERVE": 3,
+     "NO READING": 1
+    },
+    "TRUE BUT NOT A TELL": {
+     "TRUE BUT NOT A TELL": 2
+    }
+   },
+   "labels": 80,
+   "agree": 74,
+   "baseline": 10
+  },
+  "constructed": {
+   "matrix": {
+    "TOO FEW ROUNDS": {
+     "TOO FEW ROUNDS": 9
+    },
+    "CONTRADICTED": {
+     "CONTRADICTED": 10
+    },
+    "CAN'T OBSERVE": {
+     "CAN'T OBSERVE": 3
+    },
+    "SUPPORTED": {
+     "SUPPORTED": 1
+    },
+    "TRUE BUT NOT A TELL": {
+     "TRUE BUT NOT A TELL": 1
+    }
+   },
+   "labels": 24,
+   "agree": 24,
+   "baseline": 1
+  },
+  "all": {
+   "labels": 104,
+   "agree": 98,
+   "baseline": 11,
+   "matrix": {
+    "SUPPORTED": {
+     "SUPPORTED": 11
+    },
+    "CAN'T OBSERVE": {
+     "CAN'T OBSERVE": 29
+    },
+    "CONTRADICTED": {
+     "CONTRADICTED": 23,
+     "TRUE BUT NOT A TELL": 1
+    },
+    "TOO FEW ROUNDS": {
+     "TOO FEW ROUNDS": 32,
+     "SUPPORTED": 1,
+     "CAN'T OBSERVE": 3,
+     "NO READING": 1
+    },
+    "TRUE BUT NOT A TELL": {
+     "TRUE BUT NOT A TELL": 3
+    }
+   }
+  }
+ },
+ "engine_vs_labels": {
+  "readings": 104,
+  "identical": 104,
+  "differ": []
+ },
+ "misses": [
+  {
+   "id": "p15",
+   "source": "public",
+   "text": "G2 further extended their lead with the second pistol win of the series",
+   "want": [
+    {
+     "team": "G2 Esports",
+     "round_type": "pistol",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ],
+   "got": [
+    {
+     "team": "G2 Esports",
+     "half": 2,
+     "round_type": "pistol",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "source": "public",
+   "text": "Apart from a few eco rounds they managed to win, G2 weren't able to put much together on their attack.",
+   "want": [
+    {
+     "team": "G2 Esports",
+     "side": "attack",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "below_league"
+     }
+    }
+   ],
+   "got": [
+    {
+     "team": "G2 Esports",
+     "side": "attack",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "at_most",
+      "q": "not_usually"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "source": "public",
+   "text": "FNATIC's defense put on a show, with their young gun kaajak really coming alive.",
+   "want": [
+    {
+     "team": "Fnatic",
+     "side": "defense",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "got": [
+    {
+     "cant": "not read"
+    }
+   ]
+  },
+  {
+   "id": "p36",
+   "source": "public",
+   "text": "Sentinels found an edge over C9 on defense",
+   "want": [
+    {
+     "team": "Sentinels",
+     "opponent": "Cloud9",
+     "side": "defense",
+     "measure": {
+      "kind": "win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "got": [
+    {
+     "cant": "not read"
+    }
+   ]
+  },
+  {
+   "id": "p43",
+   "source": "public",
+   "text": "G2 banned their opponent's best map, Bind",
+   "want": [
+    {
+     "cant": "not in the data"
+    },
+    {
+     "team": "100 Thieves",
+     "map": "bind",
+     "unit": "map",
+     "measure": {
+      "kind": "map_win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    }
+   ],
+   "got": [
+    {
+     "cant": "not in the data"
+    }
+   ]
+  },
+  {
+   "id": "p45",
+   "source": "public",
+   "text": "The defense was so suffocating that LEVIATÁN was only able to plant a handful of times",
+   "want": [
+    {
+     "team": "NRG",
+     "opponent": "Leviatán Esports",
+     "side": "defense",
+     "measure": {
+      "kind": "plant"
+     },
+     "claim": {
+      "op": "at_most",
+      "q": "rarely"
+     }
+    }
+   ],
+   "got": [
+    {
+     "team": "NRG",
+     "opponent": "Leviatán Esports",
+     "side": "defense",
+     "measure": {
+      "kind": "plant"
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p50",
+   "source": "public",
+   "text": "C9 bind looked kinda insane. They had a different setup every round and really outplayed everyone",
+   "want": [
+    {
+     "team": "Cloud9",
+     "map": "bind",
+     "unit": "map",
+     "measure": {
+      "kind": "map_win"
+     },
+     "claim": {
+      "op": "above_league"
+     }
+    },
+    {
+     "cant": "in the data, no detector yet"
+    }
+   ],
+   "got": [
+    {
+     "cant": "in the data, no detector yet"
+    }
+   ]
+  },
+  {
+   "id": "p58",
+   "source": "public",
+   "text": "Shopify went all-in on an eco, investing three ultimates",
+   "want": [
+    {
+     "cant": "in the data, no detector yet"
+    }
+   ],
+   "got": [
+    {
+     "team": "Shopify Rebellion Gold",
+     "measure": {
+      "kind": "buy",
+      "buy": [
+       "eco"
+      ]
+     },
+     "claim": {
+      "op": "at_least",
+      "q": "usually"
+     }
+    },
+    {
+     "cant": "in the data, no detector yet"
+    }
+   ]
+  }
+ ]
+}

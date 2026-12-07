@@ -1,0 +1,323 @@
+"""Run the product on the real round store and save what it found to proof_results/.
+
+    python -m proveit.proof              # needs local_data/rounds.sqlite
+    python -m proveit.proof --no-tests   # skip the pytest run
+
+Writes aggregates and round references only (series, map, round number); never a round table, a team list or a
+player name:
+- data_scale.json  what is in the store: series, maps and rounds per league, what ingest and derive left out or fixed;
+- demo.json        the example doc checked through the app's own /api/check route, one entry per card;
+- timings.json     how long Check takes on that route: the first call after start-up and repeat calls;
+- eval.json        `python -m proveit.eval` (parser and stamps against the hand labels);
+- tests.json       the pytest summary, failures included;
+- integrity.json   store checks that must come out 0;
+- SUMMARY.md       the numbers above on one page. README.md and RESULTS.md quote this file.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import platform
+import re
+import statistics
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+from . import engine
+from .config import DB_PATH, PROOF_DIR, ROOT
+
+DEMO_DOC = """# G2 Esports
+- They are strong on defense.
+- They are strong on Ascent.
+- They go B after winning the pistol on attack.
+- They win most pistol rounds against Cloud9.
+- They love to fake A before hitting B.
+"""
+REPEATS = 10
+TWO_SESSION_FILES = ("2855006", "2890336", "2885343")  # FIELDS.md: one series file, two GRID sessions
+FIELDS_CHECK_SERIES = "2972913"
+
+# Each must count 0 rows; the SQL is saved beside the count so a reader can rerun it.
+INTEGRITY = {
+    "rounds_without_exactly_one_winner":
+        "SELECT count(*) FROM (SELECT game_id, round_num FROM team_rounds GROUP BY game_id, round_num "
+        "HAVING count(*) <> 2 OR sum(won) <> 1)",
+    "team_rounds_without_a_side": "SELECT count(*) FROM team_rounds WHERE side NOT IN ('attack', 'defense')",
+    "plants_without_a_site": "SELECT count(*) FROM team_rounds WHERE planted = 1 AND site IS NULL",
+    "maps_whose_rounds_do_not_add_up":
+        "SELECT count(*) FROM team_maps m LEFT JOIN (SELECT game_id, team_id, sum(won) AS w FROM team_rounds "
+        "GROUP BY game_id, team_id) r USING (game_id, team_id) WHERE r.w IS NULL OR m.rounds_won <> r.w",
+    "maps_without_one_winner":
+        "SELECT count(*) FROM (SELECT game_id FROM team_maps GROUP BY game_id HAVING count(*) <> 2 OR sum(won) <> 1)",
+}
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _write(name: str, obj) -> None:
+    PROOF_DIR.mkdir(exist_ok=True)
+    (PROOF_DIR / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8",
+                                  newline="\n")
+    print(f"wrote proof_results/{name}")
+
+
+# ---------------------------------------------------------------- the store
+
+def data_scale(con) -> dict:
+    one = lambda sql, p=(): engine.run(con, sql, p)[0][0]  # noqa: E731
+    meta = dict(engine.run(con, "SELECT key, value FROM store_meta"))
+    leagues = {}
+    for lg, series in engine.run(con, "SELECT league, count(*) FROM series GROUP BY league ORDER BY league"):
+        leagues[lg] = {"series": series,
+                       "maps": one("SELECT count(*) FROM team_maps WHERE league = ?", (lg,)) // 2,
+                       "rounds": one("SELECT count(*) FROM team_rounds WHERE league = ?", (lg,)) // 2,
+                       "teams": one("SELECT count(DISTINCT team_id) FROM team_maps WHERE league = ?", (lg,))}
+    notes = {}
+    for (note,) in engine.run(con, "SELECT note FROM ingest_log WHERE note <> ''"):
+        for part in note.split(";"):
+            key = re.sub(r":\s*\d+$", "", part.strip())
+            num = re.search(r":\s*(\d+)$", part.strip())
+            d = notes.setdefault(key, {"series": 0, "rounds": 0})
+            d["series"] += 1
+            d["rounds"] += int(num.group(1)) if num else 0
+    ids = lambda k: [x for x in (meta.get(k) or "").split(",") if x]  # noqa: E731
+    present = {s: bool(one("SELECT count(*) FROM series WHERE series_id = ?", (s,))) for s in TWO_SESSION_FILES}
+    return {
+        "made_by": "python -m proveit.proof", "made_at": _now(),
+        "store": {"rules_sha256": meta.get("rules_sha256"), "derived_at": meta.get("derived_at")},
+        "series": one("SELECT count(*) FROM series"),
+        "series_ingested_ok": one("SELECT count(*) FROM ingest_log WHERE status = 'ok'"),
+        # the starter README: GRID invalidated 2855902, its feed has no match data and meta/games.csv no rows
+        "series_without_games": [r[0] for r in engine.run(
+            con, "SELECT series_id FROM series WHERE series_id NOT IN (SELECT series_id FROM games) ORDER BY 1")],
+        "games": {"in_feed": one("SELECT count(*) FROM games"), "valid": one("SELECT count(*) FROM games WHERE valid = 1"),
+                  "marked_invalid_by_grid": one("SELECT count(*) FROM games WHERE valid = 0"),
+                  "series_with_every_game_invalid":
+                      one("SELECT count(*) FROM (SELECT series_id FROM games GROUP BY 1 HAVING sum(valid) = 0)")},
+        "maps_counted": int(meta["team_maps"]) // 2,
+        "maps_dropped_impossible_score": len(ids("maps_score_impossible")),
+        "maps_renumbered": len(ids("maps_renumbered")),
+        "rounds_in_feed": one("SELECT count(*) FROM rounds"),
+        "rounds_counted": int(meta["team_rounds"]) // 2,
+        "team_rounds": int(meta["team_rounds"]),
+        "team_maps": int(meta["team_maps"]),
+        "kills": one("SELECT count(*) FROM kills"),
+        "plants": one("SELECT count(*) FROM team_rounds WHERE planted = 1"),
+        "teams": one("SELECT count(DISTINCT team_id) FROM team_maps"),
+        "leagues": leagues,
+        "dates_utc": {"first_series": one("SELECT min(scheduled_start) FROM series"),
+                      "last_series": one("SELECT max(scheduled_start) FROM series")},
+        "ingest_notes": notes,
+        "two_session_files_present": present,
+        "fields_check_series": {"series_id": FIELDS_CHECK_SERIES,
+                                "maps": one("SELECT count(*) FROM team_maps WHERE series_id = ?",
+                                            (FIELDS_CHECK_SERIES,)) // 2,
+                                "rounds": one("SELECT count(*) FROM team_rounds WHERE series_id = ?",
+                                              (FIELDS_CHECK_SERIES,)) // 2},
+        "ability_casts": one("SELECT count(*) FROM casts"),
+    }
+
+
+def integrity(con) -> dict:
+    return {"made_by": "python -m proveit.proof", "made_at": _now(), "expect": 0,
+            "checks": {k: {"rows": engine.run(con, sql)[0][0], "sql": sql} for k, sql in INTEGRITY.items()}}
+
+
+# ---------------------------------------------------------------- the product
+
+def _ref(row: dict) -> dict:
+    """A round (or map) by reference only."""
+    return {"series_id": row.get("series_id"), "map": row.get("map"), "round": row.get("round_num"),
+            "hit": bool(row.get("hit"))}
+
+
+def _card(c: dict) -> dict:
+    keep = ("id", "line", "stamp", "core_stamp", "headline", "scope", "asserts", "x", "n", "rate", "lo", "hi", "base",
+            "base_x", "base_n", "why", "reason", "what", "message", "unit", "ms")
+    out = {k: c[k] for k in keep if k in c}
+    out["reading"] = c.get("reading")
+    if c.get("recent"):
+        out["recent"] = {k: c["recent"].get(k) for k in ("since", "x", "n", "stamp")}
+    if "rounds" in c:
+        out["counted"] = [_ref(r) for r in c["rounds"]]
+        out["counted_hits"] = sum(r["hit"] for r in out["counted"])
+    return out
+
+
+def run_product() -> tuple[dict, dict, dict]:
+    """Start the app as `python -m proveit.app` does, then call its routes. Returns health, demo, timings."""
+    from fastapi.testclient import TestClient
+
+    from . import app as appmod
+    from .parse import parse_doc
+
+    t0 = time.perf_counter()
+    teams, players = appmod.known_names()
+    parse_doc("", known_teams=teams, known_players=players)  # the same warm-up as app.main()
+    start_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+    client = TestClient(appmod.app)
+    health = client.get("/api/health").json()
+    calls = []
+    first = None
+    for i in range(REPEATS + 1):
+        t = time.perf_counter()
+        res = client.post("/api/check", json={"text": DEMO_DOC}).json()
+        wall = round((time.perf_counter() - t) * 1000, 1)
+        calls.append({"server_ms": res.get("ms"), "parse_ms": res.get("parse_ms"), "round_trip_ms": wall})
+        first = first or res
+    empty = client.post("/api/check", json={"text": "   "}).json()
+
+    demo = {"made_by": "python -m proveit.proof (POST /api/check)", "made_at": _now(), "doc": DEMO_DOC,
+            "error": first.get("error"), "cards": [_card(c) for c in first.get("cards", [])],
+            "stamps": [c["stamp"] for c in first.get("cards", [])],
+            "empty_paste": {"message": empty.get("message"), "cards": len(empty.get("cards", []))}}
+    repeat = calls[1:]
+    timings = {"made_by": "python -m proveit.proof", "made_at": _now(),
+               "machine": {"python": platform.python_version(), "system": platform.system(),
+                           "processor": platform.processor()},
+               "lines": len([ln for ln in DEMO_DOC.splitlines() if ln.strip()]),
+               "cards": len(demo["cards"]),
+               "start_up_ms": start_ms,
+               "first_check": calls[0],
+               "repeat_checks": {"calls": len(repeat),
+                                 "server_ms_median": round(statistics.median(c["server_ms"] for c in repeat), 1),
+                                 "server_ms_max": max(c["server_ms"] for c in repeat),
+                                 "round_trip_ms_median": round(statistics.median(c["round_trip_ms"] for c in repeat), 1)},
+               "calls": calls}
+    return health, demo, timings
+
+
+def run_eval() -> dict:
+    from . import eval as ev
+
+    code = ev.main(["--out", str(PROOF_DIR / "eval.json")])
+    return {"exit_code": code}
+
+
+def run_tests() -> dict:
+    cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+    t = time.perf_counter()
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    lines = [ln for ln in p.stdout.splitlines() if ln.strip()]
+    summary = lines[-1] if lines else ""
+    counts = {k: int(v) for v, k in re.findall(r"(\d+) (passed|failed|error|errors|skipped)", summary)}
+    failed = [ln for ln in lines if ln.startswith(("FAILED", "ERROR"))]
+    return {"made_by": "python -m pytest -q", "made_at": _now(), "exit_code": p.returncode, "summary": summary,
+            "counts": counts, "failures": failed, "seconds": round(time.perf_counter() - t, 1)}
+
+
+# ---------------------------------------------------------------- one page
+
+def _pct(x, n) -> str:
+    return f"{x}/{n} ({100 * x / n:.1f}%)" if n else f"{x}/{n}"
+
+
+def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | None, tests: dict | None,
+               integ: dict) -> str:
+    out = ["# Proof results", "",
+           f"Made by `python -m proveit.proof` on {scale['made_at']} (UTC). Every number below is copied from the "
+           "JSON file named in its section heading.", ""]
+    out += ["## Data scale (data_scale.json)", "",
+            f"- {scale['series']} VALORANT series listed, {scale['series_ingested_ok']} ingested. "
+            f"{scale['maps_counted']} maps and {scale['rounds_counted']} rounds counted "
+            f"({scale['team_rounds']} team-rounds), {scale['kills']} kills, {scale['plants']} plants, "
+            f"{scale['teams']} team ids.",
+            f"- Dates (UTC): {scale['dates_utc']['first_series']} to {scale['dates_utc']['last_series']}.",
+            f"- Games GRID marked invalid and left out: {scale['games']['marked_invalid_by_grid']} of "
+            f"{scale['games']['in_feed']}, in {scale['games']['series_with_every_game_invalid']} series where every "
+            f"game is invalid. Series with no games at all (GRID invalidated them): "
+            f"{', '.join(scale['series_without_games']) or 'none'}.",
+            f"- Maps dropped because the round winners do not add up to a legal score: "
+            f"{scale['maps_dropped_impossible_score']}. Maps whose GRID round numbers skip and were renumbered in "
+            f"play order: {scale['maps_renumbered']}.", "",
+            "| League | Series | Maps | Rounds | Teams |", "|---|---:|---:|---:|---:|"]
+    out += [f"| {lg} | {d['series']} | {d['maps']} | {d['rounds']} | {d['teams']} |"
+            for lg, d in scale["leagues"].items()]
+    out += ["", "Ingest notes: " + "; ".join(f"{k}: {v['series']} series" + (f", {v['rounds']} rounds" if v["rounds"]
+                                                                              else "")
+                                           for k, v in scale["ingest_notes"].items()), ""]
+    out += ["## Store integrity (integrity.json)", "", "| Check | Rows (expect 0) |", "|---|---:|"]
+    out += [f"| {k.replace('_', ' ')} | {v['rows']} |" for k, v in integ["checks"].items()]
+    out += ["", "## Demo doc through /api/check (demo.json)", "",
+            f"Health: `{json.dumps(health)}`", "",
+            "| Line | Stamp | x of n | Rate | 90% interval | League rate |", "|---|---|---:|---:|---:|---:|"]
+    for c in demo["cards"]:
+        if "n" in c:
+            out.append(f"| {c['line']} | {c['stamp']} | {c['x']} of {c['n']} {'maps' if c.get('unit') == 'map' else 'rounds'}"
+                       f" | {c['rate']:.3f} | {c['lo']:.3f}-{c['hi']:.3f} | {c['base']:.3f} ({c['base_x']} of "
+                       f"{c['base_n']}) |")
+        else:
+            out.append(f"| {c['line']} | {c['stamp']} | | | | {c.get('reason') or c.get('message') or ''} |")
+    out += ["", f"Empty paste: {demo['empty_paste']['cards']} cards, message \"{demo['empty_paste']['message']}\".", ""]
+    r = timings["repeat_checks"]
+    out += ["## Check timings (timings.json)", "",
+            f"- Start-up (name tables and grammar): {timings['start_up_ms']} ms.",
+            f"- First Check of the {timings['lines']}-line doc: {timings['first_check']['server_ms']} ms in the server, "
+            f"{timings['first_check']['round_trip_ms']} ms round trip.",
+            f"- Next {r['calls']} Checks: median {r['server_ms_median']} ms in the server (max {r['server_ms_max']} ms), "
+            f"median {r['round_trip_ms_median']} ms round trip.", ""]
+    if ev:
+        p, s = ev["parse"], ev["stamp"]
+        out += ["## Parser and stamps against the hand labels (eval.json)", "", ev["note"], ""]
+        for src in ("all", "public", "constructed"):
+            pp = p[src]
+            ss = s[src]
+            out.append(f"- {src}: lines parsed right {_pct(pp['lines_right'], pp['lines'])}; readings matched "
+                       f"{pp['readings_matched']} of {pp['hand_readings']} hand readings ({pp['parsed_readings']} "
+                       f"parsed); stamps agree {_pct(ss['agree'], ss['labels'])} vs always-SUPPORTED "
+                       f"{_pct(ss['baseline'], ss['labels'])}.")
+        evl = ev["engine_vs_labels"]
+        out += [f"- Store vs raw-feed counts on the hand readings: {evl['identical']} of {evl['readings']} identical.",
+                f"- Lines the parser gets wrong: {', '.join(m['id'] for m in ev['misses'])}.",
+                f"- Cold run (parse + check every line): {ev['cold_run']['total_s']} s; this run "
+                f"{'used the cache' if ev['cache']['used'] else 'was cold'}: {ev['this_run_s']} s.", ""]
+    if tests:
+        out += ["## Tests (tests.json)", "", f"`{tests['summary']}` (exit code {tests['exit_code']})."]
+        out += [f"- {f}" for f in tests["failures"]]
+        out.append("")
+    return "\n".join(out)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--no-tests", action="store_true", help="do not run pytest")
+    a = ap.parse_args(argv)
+    if not DB_PATH.exists():
+        print(f"No round store at {DB_PATH}. Build it first:\n  python -m proveit.store.ingest\n"
+              "  python -m proveit.store.derive", file=sys.stderr)
+        return 2
+    con = engine.connect()
+    try:
+        scale, integ = data_scale(con), integrity(con)
+    finally:
+        con.close()
+    _write("data_scale.json", scale)
+    _write("integrity.json", integ)
+    health, demo, timings = run_product()
+    demo["health"] = health
+    _write("demo.json", demo)
+    _write("timings.json", timings)
+    code = run_eval()["exit_code"]
+    ev = json.loads((PROOF_DIR / "eval.json").read_text(encoding="utf-8")) if code == 0 else None
+    tests = None
+    if not a.no_tests:
+        tests = run_tests()
+        _write("tests.json", tests)
+    elif (PROOF_DIR / "tests.json").exists():
+        tests = json.loads((PROOF_DIR / "tests.json").read_text(encoding="utf-8"))
+    (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ),
+                                          encoding="utf-8", newline="\n")
+    print("wrote proof_results/SUMMARY.md")
+    bad = [k for k, v in integ["checks"].items() if v["rows"]]
+    if bad:
+        print("integrity checks with rows: " + ", ".join(bad), file=sys.stderr)
+    return 0 if code == 0 and not bad and (tests is None or tests["exit_code"] == 0) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

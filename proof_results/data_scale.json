@@ -1,0 +1,128 @@
+{
+ "made_by": "python -m proveit.proof",
+ "made_at": "2026-12-07T12:57:27+00:00",
+ "store": {
+  "rules_sha256": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
+  "derived_at": "2026-12-07T12:46:44Z"
+ },
+ "series": 857,
+ "series_ingested_ok": 856,
+ "series_without_games": [
+  "2855902"
+ ],
+ "games": {
+  "in_feed": 2081,
+  "valid": 1983,
+  "marked_invalid_by_grid": 98,
+  "series_with_every_game_invalid": 39
+ },
+ "maps_counted": 1969,
+ "maps_dropped_impossible_score": 14,
+ "maps_renumbered": 12,
+ "rounds_in_feed": 42547,
+ "rounds_counted": 40278,
+ "team_rounds": 80556,
+ "team_maps": 3938,
+ "kills": 297506,
+ "plants": 54994,
+ "teams": 160,
+ "leagues": {
+  "GC BR": {
+   "series": 130,
+   "maps": 289,
+   "rounds": 5789,
+   "teams": 30
+  },
+  "GC Championship": {
+   "series": 18,
+   "maps": 46,
+   "rounds": 950,
+   "teams": 10
+  },
+  "GC EMEA": {
+   "series": 75,
+   "maps": 197,
+   "rounds": 4174,
+   "teams": 12
+  },
+  "GC JPN": {
+   "series": 28,
+   "maps": 65,
+   "rounds": 1359,
+   "teams": 9
+  },
+  "GC KR": {
+   "series": 14,
+   "maps": 30,
+   "rounds": 608,
+   "teams": 6
+  },
+  "GC LATAM": {
+   "series": 229,
+   "maps": 481,
+   "rounds": 9532,
+   "teams": 22
+  },
+  "GC NA": {
+   "series": 189,
+   "maps": 439,
+   "rounds": 9017,
+   "teams": 42
+  },
+  "GC Oceania": {
+   "series": 6,
+   "maps": 14,
+   "rounds": 300,
+   "teams": 4
+  },
+  "GC Pacific": {
+   "series": 14,
+   "maps": 28,
+   "rounds": 572,
+   "teams": 8
+  },
+  "GC SEA": {
+   "series": 24,
+   "maps": 59,
+   "rounds": 1202,
+   "teams": 12
+  },
+  "Masters 2025": {
+   "series": 24,
+   "maps": 57,
+   "rounds": 1235,
+   "teams": 12
+  },
+  "VCT Americas 2025": {
+   "series": 106,
+   "maps": 264,
+   "rounds": 5540,
+   "teams": 12
+  }
+ },
+ "dates_utc": {
+  "first_series": "2025-01-16T22:00:00Z",
+  "last_series": "2026-09-02T23:30:00Z"
+ },
+ "ingest_notes": {
+  "rolled back": {
+   "series": 78,
+   "rounds": 86
+  },
+  "rounds replayed": {
+   "series": 101,
+   "rounds": 442
+  }
+ },
+ "two_session_files_present": {
+  "2855006": true,
+  "2890336": true,
+  "2885343": false
+ },
+ "fields_check_series": {
+  "series_id": "2972913",
+  "maps": 2,
+  "rounds": 39
+ },
+ "ability_casts": 0
+}
