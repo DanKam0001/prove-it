@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-07T12:57:27+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-07T13:04:28+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -52,9 +52,9 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 371.0 ms.
-- First Check of the 6-line doc: 94.4 ms in the server, 110.3 ms round trip.
-- Next 10 Checks: median 74.6 ms in the server (max 80.9 ms), median 89.5 ms round trip.
+- Start-up (name tables and grammar): 364.9 ms.
+- First Check of the 6-line doc: 92.0 ms in the server, 107.7 ms round trip.
+- Next 10 Checks: median 75.8 ms in the server (max 82.8 ms), median 90.7 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -65,8 +65,8 @@ The grammar was written with these lines in view: this is a development set, not
 - constructed: lines parsed right 24/24 (100.0%); readings matched 24 of 24 hand readings (24 parsed); stamps agree 24/24 (100.0%) vs always-SUPPORTED 1/24 (4.2%).
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
-- Cold run (parse + check every line): 2.727 s; this run used the cache: 0.011 s.
+- Cold run (parse + check every line): 2.685 s; this run used the cache: 0.01 s.
 
 ## Tests (tests.json)
 
-`54 passed in 1.79s` (exit code 0).
+`61 passed in 3.10s` (exit code 0).

@@ -90,7 +90,11 @@ def test_datagrip_writes_the_query_file(client, tmp_path):
 
 
 def test_detector_task_file(client, tmp_path):
-    card = check(client, "Alpha lurk a lot")["cards"][0]
+    card = check(client, "# Alpha\n- They lurk a lot")["cards"][0]
+    assert card["detector"] and card["team"] == "Alpha"
     client.post("/api/task", json={"id": card["id"], "line": card["line"], "what": card["what"],
-                                   "reason": card["reason"]})
-    assert "lurks" in (tmp_path / "tasks" / f"{card['id']}.md").read_text(encoding="utf-8")
+                                   "reason": card["reason"], "team": card["team"]})
+    body = (tmp_path / "tasks" / f"{card['id']}.md").read_text(encoding="utf-8")
+    assert "lurks" in body and "Alpha, latest 12 rounds" in body
+    refs = [ln for ln in body.splitlines() if ln.startswith("| ") and not ln.startswith("| series")]
+    assert len(refs) == 12 and all(ln.count("|") == 5 for ln in refs)  # series, map, round, label: no round data

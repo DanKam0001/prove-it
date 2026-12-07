@@ -55,6 +55,7 @@ class TaskIn(BaseModel):
     line: str
     what: str = ""
     reason: str = ""
+    team: str = ""
 
 
 # ---------------------------------------------------------------- cards
@@ -121,6 +122,8 @@ def check_text(text: str) -> dict:
                                   "message": store_error, "sql": _safe_sql(r) if r.get("observable", True) else ""})
                 else:
                     cards.append(card(cid, item["line"], r, con=con))
+                if not r.get("observable", True):
+                    cards[-1]["team"] = item.get("team")  # the doc's team, for the detector task
     finally:
         if con:
             con.close()
@@ -191,13 +194,39 @@ def query_file(cid: str, line: str, sql: str, team: str) -> Path:
     return path
 
 
+LABEL_ROUNDS = 12
+
+
+def rounds_to_label(team: str) -> str:
+    """The team's latest rounds by reference (series, map, round), with an empty column for a human label."""
+    sql = ("SELECT series_id, map, round_num FROM team_rounds WHERE team = {team}\n"
+           f"ORDER BY played_on DESC, game_id DESC, round_num LIMIT {LABEL_ROUNDS};")
+    head = (f"Watch each round (VOD or 2D replay) and write yes or no. The detector must agree with these labels on "
+            f"the local store; the test in `tests/` uses synthetic rounds with the same pattern, never these rows.\n\n")
+    if not team:
+        return head + "No team was named. Pick the rounds with:\n\n```sql\n" + sql.format(team="'<team>'") + "\n```\n"
+    try:
+        con = engine.connect()
+        try:
+            rows = engine.run(con, sql.format(team="?"), (team,))
+        finally:
+            con.close()
+    except engine.DataError as e:
+        return head + f"The store could not be read ({e}). Pick the rounds with:\n\n```sql\n" + \
+            sql.format(team=engine.lit(team)) + "\n```\n"
+    table = "| series | map | round | happened (yes/no) |\n|---|---|---:|---|\n"
+    table += "".join(f"| {r['series_id']} | {r['map']} | {r['round_num']} | |\n" for r in rows)
+    return head + f"{team}, latest {len(rows)} rounds:\n\n" + table
+
+
 def task_file(t: TaskIn) -> Path:
     """tasks/<claim-id>.md: the detector a CAN'T OBSERVE claim is waiting for."""
     TASKS_DIR.mkdir(exist_ok=True)
     path = TASKS_DIR / f"{t.id}.md"
     path.write_text(
         f"# Detector task: {t.what or 'unnamed'}\n\n"
-        f"Claim: \"{t.line}\"\n\nStamp today: CAN'T OBSERVE ({t.reason}).\n\n"
+        f"Claim: \"{t.line}\"" + (f" (team: {t.team})" if t.team else "") +
+        f"\n\nStamp today: CAN'T OBSERVE ({t.reason}).\n\n"
         "## What the detector must produce\n\n"
         f"A per-round column on `team_rounds` that is 1 when \"{t.what}\" happened, so the claim can be counted like "
         "any other (rules.md section 3b).\n\n"
@@ -209,7 +238,8 @@ def task_file(t: TaskIn) -> Path:
         "1. The rule is written in rules.md before any claim is checked with it.\n"
         "2. A synthetic test in `tests/` covers a round where it happens and one where it does not.\n"
         "3. `fields_check.sql` shows the new column on series 2972913 and a reader agrees with it by hand.\n"
-        "4. The parser maps the claim's words to the new measure, and `python -m proveit.eval` still passes.\n",
+        "4. The parser maps the claim's words to the new measure, and `python -m proveit.eval` still passes.\n\n"
+        "## Rounds to label\n\n" + rounds_to_label(t.team),
         encoding="utf-8")
     return path
 

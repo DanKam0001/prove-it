@@ -168,7 +168,10 @@ function chip(label, key, value, kind) {
 function chips(c) {
   const r = c.reading;
   if (!fields || r.observable === false) {
-    $("chips").innerHTML = r.observable === false ? `<span class="note">${esc(r.what)}: ${esc(r.reason)}</span>` : "";
+    let h = r.observable === false ? `<span class="note">${esc(r.what)}: ${esc(r.reason)}</span>` : "";
+    if (c.detector && !STATIC) h += ' <button id="task" type="button">Write detector task</button>';
+    $("chips").innerHTML = h;
+    if ($("task")) $("task").addEventListener("click", detectorTask);
     return;
   }
   const val = (k) => (Array.isArray(r[k]) ? r[k].join(",") : r[k] === true ? "true" : r[k]);
@@ -261,6 +264,12 @@ async function datagrip() {
   const c = cards[current];
   const res = await api("api/datagrip", { id: c.id, line: c.line, sql: $("sql").value, team: c.team || c.reading.team || "" });
   $("sqlnote").textContent = res.launched ? `opened ${res.path} in DataGrip` : (res.message || res.path);
+}
+
+async function detectorTask() {
+  const c = cards[current];
+  const res = await api("api/task", { id: c.id, line: c.line, what: c.what || "", reason: c.reason || "", team: c.team || "" });
+  $("sqlnote").textContent = res.ok ? `wrote ${res.path}: the detector this claim is waiting for` : "could not write the task";
 }
 
 async function copySql() {

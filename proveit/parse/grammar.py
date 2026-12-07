@@ -464,8 +464,8 @@ BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
 
 
 def parse_doc(text: str, known_teams=None, known_players=None) -> list[dict]:
-    """[{"line", "readings"}] for every claim line. A heading line naming a team or map sets who and where the
-    following lines are about; with no team heading, the first team the document names is the subject."""
+    """[{"line", "readings", "team"}] for every claim line. A heading line naming a team or map sets who and where the
+    following lines are about; with no team heading, the first team the document names is the subject ("team")."""
     g = grammar(tuple(known_teams or ()), tuple(known_players or ()))
     lines = [BULLET.sub("", ln).strip() for ln in text.splitlines()]
     lines = [ln for ln in lines if ln]
@@ -481,5 +481,6 @@ def parse_doc(text: str, known_teams=None, known_players=None) -> list[dict]:
             elif h[1]:
                 section_map = h[1]
             continue
-        out.append({"line": ln, "readings": g.line(ln, doc_teams, section_map)})
+        out.append({"line": ln, "readings": g.line(ln, doc_teams, section_map),
+                    "team": doc_teams[0] if doc_teams else None})
     return out
