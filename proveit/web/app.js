@@ -7,11 +7,12 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const f3 = (v) => (v == null ? "–" : v.toFixed(3));
 
 const EXAMPLE = [
-  "Cloud9 go B after winning the pistol on attack.",
-  "Sentinels win most of their pistol rounds.",
-  "G2 almost always full buy after winning the pistol and the anti-eco.",
-  "Cloud9 GC open with the Operator a lot on Lotus.",
-  "They love to fake A before hitting B.",
+  "# G2 Esports",
+  "- They are strong on defense.",
+  "- They are strong on Ascent.",
+  "- They go B after winning the pistol on attack.",
+  "- They win most pistol rounds against Cloud9.",
+  "- They love to fake A before hitting B.",
 ].join("\n");
 
 let cards = [];
@@ -296,6 +297,7 @@ async function init() {
     const r = await fetch("api/fields");
     fields = await r.json();
   } catch (e) { fields = null; }
+  if (location.hash === "#example") { $("doc").value = EXAMPLE; check(); }
 }
 
 init();

@@ -93,4 +93,5 @@ def claim_words(c: dict, quantifiers: dict[str, float]) -> str:
 
 def headline(r: dict, v: dict) -> str:
     unit = "maps" if v.get("unit") == "map" else "rounds"
-    return f"{event(r['measure']).capitalize()} in {v['x']} of {v['n']} {unit}"
+    e = event(r["measure"])
+    return f"{e[:1].upper()}{e[1:]} in {v['x']} of {v['n']} {unit}"  # not capitalize(): it lowers the site letter

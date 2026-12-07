@@ -280,6 +280,10 @@ def main(argv=None) -> int:
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--host", default="127.0.0.1")
     a = ap.parse_args(argv)
+    from .parse import parse_doc
+
+    teams, players = known_names()
+    parse_doc("", known_teams=teams, known_players=players)  # build the name tables now, not on the first Check
     uvicorn.run(app, host=a.host, port=a.port, log_level="warning")
     return 0
 
