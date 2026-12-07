@@ -283,7 +283,8 @@ def write_result(con: sqlite3.Connection, res: dict) -> None:
         v = res["games"][g]
         con.execute("UPDATE games SET min_x=?, min_y=?, max_x=?, max_y=? WHERE game_id=?",
                     (v["min_x"], v["min_y"], v["max_x"], v["max_y"], g))
-        con.execute("UPDATE games SET map=? WHERE game_id=? AND (map IS NULL OR map='')", (v["map"], g))
+        if v["map"]:
+            con.execute("UPDATE games SET map=? WHERE game_id=?", (v["map"], g))  # the feed's games[].map.name wins
     con.execute("INSERT OR REPLACE INTO ingest_log VALUES (?,?,?,?,?)",
                 (sid, "ok", len(res["rounds"]), round(res["seconds"], 2), res["note"]))
     con.commit()
