@@ -1,0 +1,32 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+runs/
+.pytest_cache/
+TASK.md
+BUILD_NOTES.md
+BLOCKED.md
+STOP
+SUBMIT/
+video/work/
+eval/raw_candidates.txt
+
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+!eval/hunches.jsonl
+!eval/*.frozen.jsonl
+# Decompressed copies or extracts built from the data
+*.parquet
+*.sqlite
+*.sqlite3
+*.duckdb
+*.db
+*.csv
+local_data/
+derived/
+cache/
+!proof_results/**/*.csv
