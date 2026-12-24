@@ -32,3 +32,16 @@ local_data/
 derived/
 cache/
 !proof_results/**/*.csv
+
+# JetBrains: share the project setup (interpreter, run configurations, the SQLite data source), never personal state
+.idea/*
+!.idea/misc.xml
+!.idea/modules.xml
+!.idea/prove-it.iml
+!.idea/vcs.xml
+!.idea/sqldialects.xml
+!.idea/dataSources.xml
+!.idea/runConfigurations/
+.idea/workspace.xml
+.idea/dataSources.local.xml
+.idea/dataSources/
