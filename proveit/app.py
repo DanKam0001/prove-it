@@ -185,11 +185,16 @@ def query_file(cid: str, line: str, sql: str, team: str) -> Path:
     QUERIES_DIR.mkdir(exist_ok=True)
     sql = engine.clean_user_sql(sql)
     t = engine.lit(team)
+    # The counted rows' columns depend on the table the claim reads (a map or pool row has no round number).
+    table = next((tb for tb in ("team_pool", "team_maps") if re.search(rf"\bFROM\s+{tb}\b", sql, re.I)), "team_rounds")
+    counted, what = {"team_pool": ("league, map, games, maps_won, maps_lost, hit", "pool maps"),
+                     "team_maps": ("series_id, map, rounds_won, rounds_lost, won, hit", "maps"),
+                     "team_rounds": ("series_id, map, round_num, site, buy, won, hit", "rounds")}[table]
     body = (f"-- Prove It: {line}\n-- Data source: local_data/rounds.sqlite (SQLite). Change the team to compare.\n\n"
             f"-- The verdict: x of n\nSELECT sum(hit != 0) AS x, count(*) AS n\nFROM (\n{sql}\n) WHERE team = {t};\n\n"
             f"-- The league base rate\nSELECT league, sum(hit != 0) AS x, count(*) AS n\nFROM (\n{sql}\n)\n"
-            f"WHERE league IN (SELECT DISTINCT league FROM team_rounds WHERE team = {t})\nGROUP BY league;\n\n"
-            f"-- The counted rounds\nSELECT series_id, map, round_num, site, buy, won, hit\nFROM (\n{sql}\n) "
+            f"WHERE league IN (SELECT DISTINCT league FROM {table} WHERE team = {t})\nGROUP BY league;\n\n"
+            f"-- The counted {what}\nSELECT {counted}\nFROM (\n{sql}\n) "
             f"WHERE team = {t}\nORDER BY played_on, series_id, game_id;\n")
     path = QUERIES_DIR / f"{cid}.sql"
     path.write_text(body, encoding="utf-8")

@@ -115,6 +115,15 @@ def test_datagrip_writes_the_query_file(client, tmp_path):
     assert "WHERE team = 'Alpha'" in body
 
 
+def test_datagrip_query_for_a_pool_card_reads_pool_columns(client, tmp_path):
+    card = check(client, "Alpha's map pool is much bigger and better.")["cards"][0]
+    assert card["unit"] == "pool"
+    client.post("/api/datagrip", json={"id": card["id"], "line": card["line"], "sql": card["sql"], "team": "Alpha"})
+    body = (tmp_path / "queries" / f"{card['id']}.sql").read_text(encoding="utf-8")
+    assert "FROM team_pool WHERE team = 'Alpha'" in body and "maps_won, maps_lost" in body
+    assert "round_num" not in body
+
+
 def test_eval_page_shows_what_the_cli_prints(client, tmp_path, monkeypatch):
     reading = {"observable": True, "team": "Alpha", "unit": "pool", "measure": {"kind": "map_pool"},
                "claim": {"op": "above_league"}}

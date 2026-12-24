@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
- "made_at": "2026-12-07T14:40:25+00:00",
+ "made_at": "2026-12-24T14:57:15+00:00",
  "doc": "# G2 Esports\n- They are strong on defense.\n- They are strong on Ascent.\n- They go B after winning the pistol on attack.\n- They win most pistol rounds against Cloud9.\n- They love to fake A before hitting B.\n",
  "error": null,
  "cards": [
@@ -23,7 +23,7 @@
    "why": "the whole interval is above the league rate",
    "prepare": "Prepare for it: won in 442 of 760 rounds, 90% interval 0.552-0.611.",
    "unit": "round",
-   "ms": 41.9,
+   "ms": 43.9,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4699,7 +4699,7 @@
    "why": "the whole interval is above the league rate",
    "prepare": "Prepare for it: won the map in 11 of 12 maps, 90% interval 0.699-0.981.",
    "unit": "map",
-   "ms": 5.3,
+   "ms": 6.2,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4825,7 +4825,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Prepare instead for what the rounds show: planted B in 12 of 34 rounds (0.353), not at least 0.5 (usually).",
    "unit": "round",
-   "ms": 16.9,
+   "ms": 18.7,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5147,7 +5147,7 @@
    "why": "the interval still straddles 0.5",
    "prepare": "Prepare for either way: won in 10 of 14 rounds; the 90% interval 0.494-0.865 still contains 0.5.",
    "unit": "round",
-   "ms": 7.7,
+   "ms": 8.2,
    "reading": {
     "observable": true,
     "team": "G2 Esports",

@@ -1,31 +1,31 @@
 {
  "made_by": "python -m proveit.eval",
- "run_at": "2026-12-07T14:40:25+00:00",
+ "run_at": "2026-12-24T14:57:16+00:00",
  "note": "The grammar was written with these lines in view: this is a development set, not a held-out test. Public and constructed lines are scored separately.",
  "cache": {
   "used": true,
-  "made_at": "2026-12-07T14:40:00+00:00",
+  "made_at": "2026-12-24T14:53:55+00:00",
   "sha256": {
-   "code": "e045e54d818b0ff966c3cc62d02389f66e92ce5c0b31f90225787d8a08a8ab11",
-   "rules": "73b8ac9bd4d0c3d900d20619024f48def87a413ea975b950306b9c5f5df20e61",
-   "hunches": "4d2fff1817265f7a69b672d6f01f04a40d71f36b29e2878ad40aa6956fcc3dc2"
+   "code": "ed1e809124ba2a491b14a57c5fad7420518439bac0482a2789892944e0150a55",
+   "rules": "4fb10103674ba20b01bdb7a61899bc6f4d077cf21145cd65cb15e4756bb7e188",
+   "hunches": "dee80a93a95ee835318b8f5d5053ae65a8495417bfc84dc8224b529cd75f230e"
   }
  },
  "cold_run": {
   "lines": 91,
   "readings_parsed": 103,
-  "parse_s": 0.09,
-  "check_s": 2.752,
-  "total_s": 2.842
+  "parse_s": 0.108,
+  "check_s": 2.998,
+  "total_s": 3.106
  },
- "this_run_s": 0.011,
+ "this_run_s": 0.01,
  "labels": {
   "made_by": "eval/label_by_count.py",
   "stamps": {
    "SUPPORTED": 11,
-   "CAN'T OBSERVE": 29,
+   "CAN'T OBSERVE": 27,
    "CONTRADICTED": 24,
-   "TOO FEW ROUNDS": 37,
+   "TOO FEW ROUNDS": 39,
    "TRUE BUT NOT A TELL": 3
   }
  },
@@ -64,14 +64,14 @@
      "SUPPORTED": 10
     },
     "CAN'T OBSERVE": {
-     "CAN'T OBSERVE": 26
+     "CAN'T OBSERVE": 24
     },
     "CONTRADICTED": {
      "CONTRADICTED": 13,
      "TRUE BUT NOT A TELL": 1
     },
     "TOO FEW ROUNDS": {
-     "TOO FEW ROUNDS": 23,
+     "TOO FEW ROUNDS": 25,
      "SUPPORTED": 1,
      "CAN'T OBSERVE": 3,
      "NO READING": 1
@@ -115,14 +115,14 @@
      "SUPPORTED": 11
     },
     "CAN'T OBSERVE": {
-     "CAN'T OBSERVE": 29
+     "CAN'T OBSERVE": 27
     },
     "CONTRADICTED": {
      "CONTRADICTED": 23,
      "TRUE BUT NOT A TELL": 1
     },
     "TOO FEW ROUNDS": {
-     "TOO FEW ROUNDS": 32,
+     "TOO FEW ROUNDS": 34,
      "SUPPORTED": 1,
      "CAN'T OBSERVE": 3,
      "NO READING": 1

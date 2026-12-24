@@ -41,7 +41,7 @@ code reads a threshold from. The values in force ([rules.json](proof_results/rul
   it about as often and it tells a coach nothing about this opponent.
 - **STALE**: the team's last 90 days say the opposite of its whole record.
 - **CAN'T OBSERVE**, with a reason: "not in the data" (fakes, intent, comms, map bans, where an ability landed),
-  "in the data, no detector yet" (lurks, setups, map pool), or "about a player" (Prove It checks teams, sides, agents
+  "in the data, no detector yet" (lurks, setups, one map's place in a pool), or "about a player" (Prove It checks teams, sides, agents
   and roles only).
 - A stopped store or bad SQL gives a **DATA ERROR** card with the message, never a blank page.
 
@@ -208,7 +208,30 @@ anything shaped like a key. The page is served with `X-Robots-Tag: noindex`.
 
 Tools: `list_fields`, `check_claim`, `count_rounds`, `run_sql`. Add it to Junie or AI Assistant as an MCP server with
 that command and this folder as the working directory. Every answer is a count, a rate or a stamp, never a round row:
-`run_sql` reads only the two team tables, returns counts per group and refuses to group by series, game or round.
+`run_sql` reads only the team tables (`team_rounds`, `team_maps`, `team_pool`), returns counts per group and refuses to group by series, game or round.
+
+`.junie/mcp/mcp.json` registers it for Junie in this project, so a Junie session (IDE or CLI, with the project
+trusted) can call `check_claim`: asked to check "they go B after winning the pistol on attack" for G2, it answers
+CONTRADICTED, 12 of 34. `.junie/guidelines.md` puts the data rules first.
+
+## Built with JetBrains: the map pool detector Junie wrote
+
+The `.idea/` folder holds the shared PyCharm setup (the `.venv` interpreter; run configurations for the app, the MCP
+server, the cold eval, the CI gate, the proof and the tests) and the DataGrip data source on `local_data/rounds.sqlite`
+(the file itself is never committed). `fields_check.sql` is the hand check of the fields in DataGrip.
+
+"C9's map pool is much bigger and better" used to come back CAN'T OBSERVE (in the data, no detector yet). The sheet's
+"Write detector task" button wrote [the task](tasks/c9-map-pool-is-much-bigger-and-better-e64ebc.md), and Junie (a
+headless Junie CLI session in a git worktree with no data folder) did it as written: rules.md first (a pool is the
+maps a team played at least `pool.min_games` times in one league, and a pool map counts when the team won more of
+those maps than it lost), then the `team_pool` table, the engine and parser, the card text, `run_sql`, the
+independent count in `eval/label_by_count.py`, and tests on synthetic fixtures (200 passed in its run). The diff was reviewed and
+merged as is; only the DataGrip query file was adjusted afterwards for pool and map columns (one more test, 201).
+
+On the round store the claim now gets a verdict: Cloud9 have a winning record on 3 of their 9 pool maps (90% interval
+14-60%) against a league rate of 41% (44 of 108), so it is TOO FEW to call either way, and nothing in the data
+backs "much better". The raw-feed labels agree with the store on all 104 hand readings, and "Haven has been a staple
+of the G2 map pool" stays CAN'T OBSERVE: it is about one map's place in a pool.
 
 ## Continuous eval
 

@@ -1,15 +1,15 @@
 {
  "made_by": "eval/label_by_count.py",
- "rules_sha256": "4ce646d3b7448bf26a55222e1cb7c281f9c37db56294f29d80a11a8d6063b7f7",
- "hunches_sha256": "4d2fff1817265f7a69b672d6f01f04a40d71f36b29e2878ad40aa6956fcc3dc2",
+ "rules_sha256": "4fb10103674ba20b01bdb7a61899bc6f4d077cf21145cd65cb15e4756bb7e188",
+ "hunches_sha256": "dee80a93a95ee835318b8f5d5053ae65a8495417bfc84dc8224b529cd75f230e",
  "team_rounds_counted": 80556,
  "team_maps_counted": 3938,
  "games_counted": 1969,
  "stamps": {
   "SUPPORTED": 11,
-  "CAN'T OBSERVE": 29,
+  "CAN'T OBSERVE": 27,
   "CONTRADICTED": 24,
-  "TOO FEW ROUNDS": 37,
+  "TOO FEW ROUNDS": 39,
   "TRUE BUT NOT A TELL": 3
  },
  "labels": {
@@ -225,8 +225,24 @@
   ],
   "p11": [
    {
-    "stamp": "CAN'T OBSERVE",
-    "reason": "in the data, no detector yet"
+    "x": 3,
+    "n": 6,
+    "rate": 0.5,
+    "lo": null,
+    "hi": null,
+    "base_x": 13,
+    "base_n": 33,
+    "base": 0.3939,
+    "leagues": [
+     "Masters 2025"
+    ],
+    "recent": {
+     "since": "2025-03-24",
+     "x": 3,
+     "n": 6,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
    }
   ],
   "p12": [
@@ -953,8 +969,24 @@
   ],
   "p51": [
    {
-    "stamp": "CAN'T OBSERVE",
-    "reason": "in the data, no detector yet"
+    "x": 3,
+    "n": 9,
+    "rate": 0.3333,
+    "lo": 0.142,
+    "hi": 0.6017,
+    "base_x": 44,
+    "base_n": 108,
+    "base": 0.4074,
+    "leagues": [
+     "VCT Americas 2025"
+    ],
+    "recent": {
+     "since": "2025-06-01",
+     "x": 2,
+     "n": 6,
+     "stamp": "TOO FEW ROUNDS"
+    },
+    "stamp": "TOO FEW ROUNDS"
    }
   ],
   "p52": [

@@ -1,17 +1,17 @@
 {
  "made_by": "python -m proveit.eval --cold",
- "made_at": "2026-12-07T14:40:00+00:00",
+ "made_at": "2026-12-24T14:53:55+00:00",
  "sha256": {
-  "code": "e045e54d818b0ff966c3cc62d02389f66e92ce5c0b31f90225787d8a08a8ab11",
-  "rules": "73b8ac9bd4d0c3d900d20619024f48def87a413ea975b950306b9c5f5df20e61",
-  "hunches": "4d2fff1817265f7a69b672d6f01f04a40d71f36b29e2878ad40aa6956fcc3dc2"
+  "code": "ed1e809124ba2a491b14a57c5fad7420518439bac0482a2789892944e0150a55",
+  "rules": "4fb10103674ba20b01bdb7a61899bc6f4d077cf21145cd65cb15e4756bb7e188",
+  "hunches": "dee80a93a95ee835318b8f5d5053ae65a8495417bfc84dc8224b529cd75f230e"
  },
  "cold_run": {
   "lines": 91,
   "readings_parsed": 103,
-  "parse_s": 0.09,
-  "check_s": 2.752,
-  "total_s": 2.842
+  "parse_s": 0.108,
+  "check_s": 2.998,
+  "total_s": 3.106
  },
  "items": {
   "p01": {
@@ -406,19 +406,39 @@
   "p11": {
    "readings": [
     {
-     "observable": false,
-     "reason": "in the data, no detector yet",
-     "what": "map pool share"
+     "observable": true,
+     "team": "Fnatic",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "pool",
+     "measure": {
+      "kind": "map_pool"
+     },
+     "claim": {
+      "op": "above_league"
+     }
     }
    ],
    "cards": [
     {
-     "stamp": "CAN'T OBSERVE"
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 6
     }
    ],
    "hand_cards": [
     {
-     "stamp": "CAN'T OBSERVE"
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 6
     }
    ]
   },
@@ -1741,19 +1761,39 @@
   "p51": {
    "readings": [
     {
-     "observable": false,
-     "reason": "in the data, no detector yet",
-     "what": "map pool share"
+     "observable": true,
+     "team": "Cloud9",
+     "opponent": null,
+     "side": null,
+     "map": null,
+     "half": null,
+     "round_type": null,
+     "after": null,
+     "buy": null,
+     "opp_buy": null,
+     "planted": null,
+     "recent": null,
+     "unit": "pool",
+     "measure": {
+      "kind": "map_pool"
+     },
+     "claim": {
+      "op": "above_league"
+     }
     }
    ],
    "cards": [
     {
-     "stamp": "CAN'T OBSERVE"
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 9
     }
    ],
    "hand_cards": [
     {
-     "stamp": "CAN'T OBSERVE"
+     "stamp": "TOO FEW ROUNDS",
+     "x": 3,
+     "n": 9
     }
    ]
   },
