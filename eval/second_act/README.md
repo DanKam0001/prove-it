@@ -7,7 +7,7 @@ it into the sheet exactly as written and stamps every line against the rounds.
 | File | What it is |
 |---|---|
 | `prompt.txt` | The prompt, frozen before any report was made. Its SHA-256 is stored with the report. |
-| `report.json` | The report: the model, the day, how it was made, the prompt's file and hash, and the text as written. Made once, never remade. Not made yet. |
+| `report.json` | The report: the model, the day, how it was made, the prompt's file and hash, and the text as written. Made once, never remade. Frozen 8 Dec 2026 (claude-sonnet-5-5). |
 
 ## What the model sees
 

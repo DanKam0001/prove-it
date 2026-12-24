@@ -98,8 +98,10 @@ gets that prompt and nothing else: no field list, no round, no count. Its reply 
 `eval/second_act/report.json` with the model's name, the day, and the prompt's hash, and is never remade.
 `python -m proveit.second_act` pastes it into `/api/check` as written and keeps every card in
 `proof_results/second_act.json`; in the local app a "Load the LLM report" button does the same on the sheet. The report
-has not been made yet: this entry has no paid model, and the one run needs a person with a free one
-([eval/second_act/README.md](eval/second_act/README.md)).
+was frozen once (claude-sonnet-5-5, 8 Dec 2026; [eval/second_act/README.md](eval/second_act/README.md)). Its ten lines
+read as 17 claims: 16 come back CAN'T OBSERVE and 1 TRUE BUT NOT A TELL
+([SUMMARY.md](proof_results/SUMMARY.md#the-llm-scouting-report-stamped-line-by-line-second_actjson)). A confident
+report the rounds cannot check is the point of the second act.
 
 ## The data
 
