@@ -310,12 +310,14 @@ def _pct(x, n) -> str:
 def _card_rows(cards: list[dict]) -> list[str]:
     out = ["| Line | Stamp | x of n | Rate | 90% interval | League rate |", "|---|---|---:|---:|---:|---:|"]
     for c in cards:
+        unit = {"pool": "pool maps", "map": "maps"}.get(c.get("unit"), "rounds")
         if c.get("n"):
             base = f"{c['base']:.3f} ({c['base_x']} of {c['base_n']})" if c.get("base") is not None else ""
-            out.append(f"| {c['line']} | {c['stamp']} | {c['x']} of {c['n']} {'maps' if c.get('unit') == 'map' else 'rounds'}"
-                       f" | {c['rate']:.3f} | {c['lo']:.3f}-{c['hi']:.3f} | {base} |")
+            interval = f"{c['lo']:.3f}-{c['hi']:.3f}" if c.get("lo") is not None else ""
+            out.append(f"| {c['line']} | {c['stamp']} | {c['x']} of {c['n']} {unit}"
+                       f" | {c['rate']:.3f} | {interval} | {base} |")
         elif "n" in c:
-            out.append(f"| {c['line']} | {c['stamp']} | 0 of 0 rounds | | | |")
+            out.append(f"| {c['line']} | {c['stamp']} | 0 of 0 {unit} | | | |")
         else:
             out.append(f"| {c['line']} | {c['stamp']} | | | | {c.get('reason') or c.get('message') or ''} |")
     return out

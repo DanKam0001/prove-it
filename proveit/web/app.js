@@ -43,7 +43,7 @@ function numbers(c) {
   if (c.stamp === "DATA ERROR") {
     return `<div class="numbers"><div class="big">no rate</div><div class="nums">data error</div></div>`;
   }
-  const unit = c.unit === "map" ? "maps" : "rounds";
+  const unit = c.unit === "pool" ? "pool maps" : c.unit === "map" ? "maps" : "rounds";
   let h = `<div class="numbers"><div class="big">${c.x} of ${c.n}<small>${unit}</small></div>`;
   if (c.lo != null) {
     h += `<div class="nums">rate <b>${f3(c.rate)}</b> · 90% <b>${f3(c.lo)}–${f3(c.hi)}</b></div>`;
@@ -127,11 +127,16 @@ function strip(c) {
   const el = $("strip");
   const rows = c.rounds || [];
   el.classList.toggle("dense", rows.length > 240);
-  const unit = c.unit === "map" ? "maps" : "rounds";
+  const unit = c.unit === "pool" ? "pool maps" : c.unit === "map" ? "maps" : "rounds";
   $("strip-title").innerHTML = c.n != null && c.stamp !== "CAN'T OBSERVE"
     ? `${rows.length} ${unit} counted <span class="strip-key"><i class="hit"></i>claim held <i></i>did not</span>`
     : "No rounds: nothing to count";
   el.innerHTML = rows.map((r) => {
+    if (c.unit === "pool") {
+      const record = `${r.maps_won}-${r.maps_lost}`;
+      const title = [r.map, r.league, record].join(", ");
+      return `<div class="tile${r.hit ? " hit" : ""}" title="${esc(title)}"><b>${esc(r.map)}</b>${esc(r.league)}<br>${esc(record)}</div>`;
+    }
     // The hosted copy carries only map, round, site, buy and outcome, so the opponent, series and date are optional.
     const t = [r.map, r.round_num != null && `r${r.round_num}`, r.site, r.buy, r.won ? "won" : "lost",
       r.opponent && `vs ${r.opponent}`, r.series_id && `(${r.series_id})`].filter(Boolean).join(" ");
@@ -193,7 +198,7 @@ function options(kind) {
   return {
     side: ["", ...fr.side], map: ["", ...fr.map], half: ["", "1", "2"], round_type: ["", ...fr.round_type],
     after: ["", ...fr.after], buy: ["", "eco", "semi-eco", "semi-buy", "semi-eco,semi-buy", "full"],
-    bool: ["", "true"], unit: ["round", "map"], kind: Object.keys(fm.kind), weapon: fm.weapon,
+    bool: ["", "true"], unit: ["round", "map", "pool"], kind: Object.keys(fm.kind), weapon: fm.weapon,
     window: fm.window, role: fm.role, op: fields.claim.op, q: Object.keys(fields.claim.q), agent: ["", ...fm.agent],
   }[kind];
 }

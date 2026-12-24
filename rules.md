@@ -76,6 +76,7 @@ Each claim picks the team's rounds (or maps) that fit its conditions, then count
 |---|---|---|
 | winning | the team's rounds | the team won it |
 | winning maps | the team's maps | the team won more rounds of the map |
+| a map pool | the team's pool rows (maps played at least `pool.min_games` times in one league, one row per league and map) | the team won more of those maps than it lost |
 | planting | the team's rounds | the spike was planted (by whichever team attacked) |
 | a site | the team's attack rounds with a plant | the plant was at that site |
 | first kills | the team's rounds | the team got the round's first kill |
@@ -116,6 +117,8 @@ A claim's quantifier fixes the rate it asserts. A claim with no quantifier ("the
 | a number ("70%", "9 of 10", a score such as "8-4") | about | that number (a score x-y is x / (x + y)) |
 | strong, good, great, best, dominant, excels (vs the league) | above | league base rate |
 | weak, bad, poor, worst, struggles (vs the league) | below | league base rate |
+| big, bigger, biggest, deep, deeper, wide, wider, broad, versatile, strong, good, better, best, great (with map pool) | above | league base rate |
+| small, smaller, shallow, narrow, thin, weak, bad, worse, worst, limited (with map pool) | below | league base rate |
 
 ## 5. Stamps
 
@@ -140,8 +143,8 @@ rate `b` is the same query over every team in the leagues the team's rounds come
    about recent play ("lately", "recently") is checked on that window only and is never STALE.
 8. **CAN'T OBSERVE**: the claim names something GRID does not record (`not in the data`: fakes, intent, plans, comms,
    calls, mentality, map bans and picks) or something it records that has no detector yet (`in the data, no detector
-   yet`: lurks, rotations, setups, utility in general with no ability or agent named, a team's ultimates, map pool
-   share, weapon mixes, protecting a lead). It never gets a rate.
+   yet`: lurks, rotations, setups, utility in general with no ability or agent named, a team's ultimates, a single map's
+   place in a pool (map pool share), weapon mixes, protecting a lead). It never gets a rate.
    A claim about one named player gets `about a player`: Prove It checks teams, sides, agents and roles only.
 
 Every card also carries one **prepare** line, filled in from that card's own numbers by a fixed template per stamp (no
@@ -172,6 +175,9 @@ recent_days = 90
 eco_max = 5000
 semi_eco_max = 10000
 full_min = 20000
+
+[pool]
+min_games = 2
 
 [quantifiers]
 always = 0.85

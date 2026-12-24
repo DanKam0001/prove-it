@@ -22,6 +22,7 @@ OPS = ("at_least", "at_most", "about", "above_league", "below_league")
 MEASURES = {
     "win": "the team won the round",
     "map_win": "the team won the map",
+    "map_pool": "the team won more maps than it lost on that map in the league",
     "plant": "the spike was planted",
     "site": "the plant was at the site",
     "first_kill": "the team got the first kill",
@@ -50,7 +51,7 @@ def field_list() -> dict:
             "opponent": "a team name, or empty for every opponent",
             "side": list(SIDES), "map": list(MAPS), "half": [1, 2], "round_type": list(ROUND_TYPES),
             "after": list(AFTER), "buy": list(BUYS), "opp_buy": list(BUYS), "planted": [True, False],
-            "recent": "true = only the team's last recent_days days", "unit": ["round", "map"],
+            "recent": "true = only the team's last recent_days days", "unit": ["round", "map", "pool"],
         },
         "measure": {"kind": MEASURES, "site": SITES, "weapon": list(WEAPONS), "window": list(PLANT_WINDOWS),
                     "buy": list(BUYS), "all": list(AGENTS), "role": list(ROLES_), "min/max": "0-5",

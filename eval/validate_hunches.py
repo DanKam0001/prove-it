@@ -27,7 +27,7 @@ SIDES = {None, "attack", "defense"}
 ROUND_TYPES = {None, "pistol", "post-pistol", "bonus"}
 AFTER = {None, "pistol_win", "pistol_loss", "pistol_and_post_pistol_win"}
 BUYS = {"eco", "semi-eco", "semi-buy", "full"}
-MEASURES = {"win", "map_win", "plant", "site", "first_kill", "first_death", "fk_weapon", "has_weapon", "plant_time",
+MEASURES = {"win", "map_win", "map_pool", "plant", "site", "first_kill", "first_death", "fk_weapon", "has_weapon", "plant_time",
             "buy", "opp_buy", "agents", "role_count"}
 OPS = {"at_least", "at_most", "about", "above_league", "below_league"}
 REASONS = {"not in the data", "in the data, no detector yet", "about a player"}
@@ -47,10 +47,14 @@ def check_reading(h: dict) -> list[str]:
     for k in ("buy", "opp_buy"):
         if h.get(k) is not None and not set(h[k]) <= BUYS:
             errs.append(f"bad {k}")
-    if h.get("unit") not in ("round", "map"):
+    if h.get("unit") not in ("round", "map", "pool"):
         errs.append("bad unit")
     if (h.get("measure") or {}).get("kind") not in MEASURES:
         errs.append("bad measure")
+    if (h.get("unit") == "pool") != ((h.get("measure") or {}).get("kind") == "map_pool"):
+        errs.append("map pool needs pool unit and measure")
+    if h.get("unit") == "pool" and any(h.get(k) for k in FILTERS - {"recent"}):
+        errs.append("pool cannot have map, opponent or round filters")
     c = h.get("claim") or {}
     if c.get("op") not in OPS or (c["op"] in ("at_least", "at_most") and not c.get("q")) or \
             (c["op"] == "about" and not 0 <= c.get("value", -1) <= 1):
@@ -95,6 +99,10 @@ def main(argv=None) -> int:
             errs.append(f"{it['id']}: public line without url/captured/text")
         if not it.get("hand"):
             errs.append(f"{it['id']}: no hand reading")
+        if "hand_before" in it or "relabelled" in it:
+            relabelled = it.get("relabelled") or {}
+            if not it.get("hand_before") or not relabelled.get("on") or not relabelled.get("why"):
+                errs.append(f"{it['id']}: incomplete relabel metadata")
         for h in it.get("hand", []):
             errs += [f"{it['id']}: {e}" for e in check_reading(h)]
     pub = sum(it["source"] == "public" for it in items)

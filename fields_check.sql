@@ -58,3 +58,8 @@ WHERE k.series_id = '2972913' AND k.round_num = 1 AND g.game_number = 1 ORDER BY
 
 -- 12. Rules in force when the tables were built, and maps left out or renumbered.
 SELECT key, value FROM store_meta;
+
+-- 13. Pool records for the teams in the series, across their leagues and maps.
+SELECT team, league, map, games, maps_won, maps_lost, winning
+FROM team_pool WHERE team IN (SELECT DISTINCT team FROM team_maps WHERE series_id = '2972913')
+ORDER BY team, league, map;

@@ -4,7 +4,7 @@
 
 Tools: list_fields, check_claim, count_rounds, run_sql. Every answer is a count, a rate or a stamp, never a round
 row: the data licence lets a model see claim text and the field list, not the data. run_sql therefore returns counts
-per group, reads only team_rounds and team_maps, and refuses to group by anything that names a single round.
+per group, reads only team_rounds, team_maps and team_pool, and refuses to group by anything that names a single round.
 """
 from __future__ import annotations
 
@@ -14,12 +14,12 @@ from mcp.server import MCPServer
 
 from . import engine, vocab
 
-TEAM_TABLES = ("team_rounds", "team_maps")
+TEAM_TABLES = ("team_rounds", "team_maps", "team_pool")
 # Columns a run_sql answer may be grouped by. Series, game, date and round number are left out: grouped by those,
 # a "count" would be the round table itself.
 GROUP_COLUMNS = ("league", "event", "team", "opponent", "map", "side", "half", "round_type", "buy", "opp_buy", "won",
                  "pistol_won", "post_pistol_won", "planted", "site", "plant_time", "win_type", "first_kill",
-                 "first_death", "first_kill_weapon", "duelists", "initiators", "controllers", "sentinels")
+                 "first_death", "first_kill_weapon", "duelists", "initiators", "controllers", "sentinels", "winning")
 MAX_GROUP_COLUMNS = 3
 MAX_GROUPS = 200
 FILTERS = ("side", "map", "half", "round_type", "buy", "opp_buy", "opponent", "league")
@@ -92,12 +92,12 @@ def count_rounds(team: str, side: str = "", map: str = "", half: int = 0, round_
 
 @server.tool()
 def run_sql(sql: str, group_by: list[str] | None = None) -> dict:
-    """Count the rows of a SELECT over team_rounds or team_maps, grouped by up to 3 columns.
+    """Count the rows of a SELECT over team_rounds, team_maps or team_pool, grouped by up to 3 columns.
 
     The query's rows are never returned, only n per group (and x = rows with hit != 0 when the query has a `hit`
     column, as the claim SQL on each card does). Allowed group columns: league, event, team, opponent, map, side,
     half, round_type, buy, opp_buy, won, pistol_won, post_pistol_won, planted, site, plant_time, win_type,
-    first_kill, first_death, first_kill_weapon, duelists, initiators, controllers, sentinels.
+    first_kill, first_death, first_kill_weapon, duelists, initiators, controllers, sentinels, winning.
     """
     groups = list(group_by or [])
     bad = [g for g in groups if g not in GROUP_COLUMNS]

@@ -129,7 +129,7 @@ def stored(con: sqlite3.Connection, map_name: str) -> dict:
 
 def minimap(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules: Rules | None = None) -> dict:
     """The card's counted rounds as positions, one schematic per map, the map with most counted rounds first."""
-    if reading.get("unit") == "map":
+    if reading.get("unit") in ("map", "pool"):
         return {"why": "A claim about whole maps has no positions to draw.", "maps": []}
     _, rows, _ = engine.counted(con, reading, sql, rules)
     if not rows:

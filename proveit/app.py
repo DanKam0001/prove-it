@@ -74,7 +74,7 @@ def card(cid: str, line: str, reading: dict, sql: str | None = None, con=None) -
                    detector=reading.get("reason") == "in the data, no detector yet")
         return {**out, "prepare": describe.prepare(reading, out, rules)}
     try:
-        out["scope"] = describe.scope(reading)
+        out["scope"] = describe.scope(reading, rules)
         out["asserts"] = describe.claim_words(reading["claim"], rules.quantifiers)
         own = con is None
         con = con or engine.connect()

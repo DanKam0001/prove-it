@@ -256,6 +256,22 @@ def buy_type(v, rules) -> str | None:
         "semi-buy" if v < b["full_min"] else "full"
 
 
+def pool_rows(maps: list[dict], meta: dict, rules: dict) -> list[dict]:
+    """Count each team's league-map record without relying on the derived pool table."""
+    names = {}
+    for name, ids in meta["team_ids"].items():
+        for tid in ids:
+            names.setdefault(tid, set()).add(name)
+    groups = {}
+    for row in maps:
+        for team in names.get(row["team"], {("id", row["team"])}):
+            key = team, row["league"], row["map"]
+            games, wins, last = groups.get(key, (0, 0, row["date"]))
+            groups[key] = games + 1, wins + int(bool(row["won"])), max(last, row["date"])
+    return [{"team": team, "league": league, "map": name, "date": last, "won": wins > games - wins}
+            for (team, league, name), (games, wins, last) in groups.items() if games >= rules["pool"]["min_games"]]
+
+
 def keep(row: dict, h: dict, rules: dict, ids: set, opp_ids: set | None, since: str | None, unit: str) -> bool:
     if ids is not None and row["team"] not in ids:
         return False
@@ -300,7 +316,7 @@ def hit(row: dict, h: dict, rules: dict) -> bool:
     m = h["measure"]
     k = m["kind"]
     pistol = row.get("pos") == rules["rounds"]["pistol_in_half"]
-    if k in ("win", "map_win"):
+    if k in ("win", "map_win", "map_pool"):
         return row["won"]
     if k == "plant":
         return row["planted"]
@@ -366,17 +382,22 @@ def label(h: dict, data: dict, meta: dict, rules: dict) -> dict:
     if not h["observable"]:
         return {"stamp": "CAN'T OBSERVE", "reason": h["reason"]}
     unit = h["unit"]
-    table = data["maps"] if unit == "map" else data["rows"]
     ids = meta["team_ids"].get(h["team"])
     if not ids:
         return {"stamp": "CAN'T OBSERVE", "reason": "team not in the data"}
     opp_ids = meta["team_ids"].get(h["opponent"], set()) if h["opponent"] else None
     last = max((r["date"] for r in data["rows"] if r["team"] in ids), default=None)
     since = (datetime.fromisoformat(last) - timedelta(days=rules["recent_days"])).date().isoformat() if last else None
-    pop = [r for r in table if keep(r, h, rules, ids, opp_ids, since if h["recent"] else None, unit)]
+    table = pool_rows(data["maps"], meta, rules) if unit == "pool" else data["maps"] if unit == "map" else data["rows"]
+    if unit == "pool":
+        pop = [r for r in table if r["team"] == h["team"] and
+               (not h["recent"] or not since or r["date"] >= since)]
+    else:
+        pop = [r for r in table if keep(r, h, rules, ids, opp_ids, since if h["recent"] else None, unit)]
     x, n = sum(hit(r, h, rules) for r in pop), len(pop)
     leagues = {r["league"] for r in pop}
-    bpop = [r for r in table if r["league"] in leagues and keep(r, h, rules, None, opp_ids, None, unit)]
+    bpop = [r for r in table if r["league"] in leagues and
+            (unit == "pool" or keep(r, h, rules, None, opp_ids, None, unit))]
     bx, bn = sum(hit(r, h, rules) for r in bpop), len(bpop)
     base = bx / bn if bn else None
     stamp, lo, hi = core_stamp(x, n, h["claim"], base, rules)

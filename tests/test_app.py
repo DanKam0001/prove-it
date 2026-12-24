@@ -115,7 +115,21 @@ def test_datagrip_writes_the_query_file(client, tmp_path):
     assert "WHERE team = 'Alpha'" in body
 
 
-def test_eval_page_shows_what_the_cli_prints(client):
+def test_eval_page_shows_what_the_cli_prints(client, tmp_path, monkeypatch):
+    reading = {"observable": True, "team": "Alpha", "unit": "pool", "measure": {"kind": "map_pool"},
+               "claim": {"op": "above_league"}}
+    card = {"stamp": "TOO FEW ROUNDS", "x": 1, "n": 2}
+    cache = {"sha256": {"synthetic": "test"}, "made_at": "test", "cold_run": {"lines": 1},
+             "items": {"test": {"readings": [reading], "cards": [card], "hand_cards": [card]}}}
+    labels = {"made_by": "synthetic", "stamps": {"TOO FEW ROUNDS": 1}, "labels": {"test": [card]}}
+    cache_path, labels_path = tmp_path / "cache.json", tmp_path / "labels.json"
+    cache_path.write_text(json.dumps(cache), encoding="utf-8")
+    labels_path.write_text(json.dumps(labels), encoding="utf-8")
+    monkeypatch.setattr(ev, "CACHE", cache_path)
+    monkeypatch.setattr(ev, "LABELS", labels_path)
+    monkeypatch.setattr(ev, "inputs_sha256", lambda: {"synthetic": "test"})
+    monkeypatch.setattr(ev, "load_items", lambda: [{"id": "test", "source": "public", "text": "Alpha's pool",
+                                                    "hand": [reading]}])
     page = client.get("/eval.html")
     assert page.status_code == 200 and "static/eval.js" in page.text
     assert client.get("/static/eval.js").status_code == 200
@@ -123,6 +137,7 @@ def test_eval_page_shows_what_the_cli_prints(client):
     want = json.loads(json.dumps(ev.evaluate(rebuild=False)))
     for k in ("parse", "stamp", "misses", "stamp_misses", "engine_vs_labels", "committed", "cold_run", "note"):
         assert got[k] == want[k]
+    assert got["parse"]["public"]["lines_right"] == got["stamp"]["public"]["agree"] == 1
 
 
 def test_eval_page_never_rebuilds_a_stale_cache(client, monkeypatch):

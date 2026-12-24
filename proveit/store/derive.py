@@ -1,7 +1,8 @@
-"""Turn raw rounds into the two tables every claim is checked against, and each map's minimap frame.
+"""Turn raw rounds into the tables claims are checked against, and each map's minimap frame.
 
 team_rounds: one row per team per round (each round appears twice, once from each side).
 team_maps:   one row per team per map.
+team_pool:   one row per team, league and qualifying map.
 map_frames:  one schematic outline per map, drawn from the store's own positions (proveit/minimap.py).
 
 Every cut-off (buy types, round positions, plant clock) comes from rules.md through proveit.rules. The rules file's
@@ -41,6 +42,13 @@ CREATE TABLE team_maps (
     team TEXT, team_id TEXT, opponent TEXT, opponent_id TEXT,
     rounds_won INTEGER, rounds_lost INTEGER, won INTEGER,
     agents TEXT, duelists INTEGER, initiators INTEGER, controllers INTEGER, sentinels INTEGER
+)"""
+
+TEAM_POOL = """
+CREATE TABLE team_pool (
+    team TEXT, team_id TEXT, league TEXT, map TEXT,
+    games INTEGER, maps_won INTEGER, maps_lost INTEGER, winning INTEGER,
+    played_on TEXT, series_id TEXT, game_id TEXT
 )"""
 
 
@@ -138,8 +146,10 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
             ))
     con.execute("DROP TABLE IF EXISTS team_rounds")
     con.execute("DROP TABLE IF EXISTS team_maps")
+    con.execute("DROP TABLE IF EXISTS team_pool")
     con.execute(TEAM_ROUNDS)
     con.execute(TEAM_MAPS)
+    con.execute(TEAM_POOL)
     con.executemany(f"INSERT INTO team_rounds VALUES ({','.join('?' * 38)})", out)
     con.executemany("UPDATE rounds SET plant_site=? WHERE game_id=? AND round_num=?",
                     [(s, g, r) for (g, r), s in sites.items()])
@@ -160,17 +170,37 @@ def derive(con: sqlite3.Connection, rules: Rules | None = None) -> dict:
         maps.append((r[0], gid, r[2], r[3], r[4], r[5], r[10], tid, r[12], r[13], m["won"], m["lost"],
                      int(m["won"] > m["lost"]), comp, *_roles(agents)))
     con.executemany(f"INSERT INTO team_maps VALUES ({','.join('?' * 18)})", maps)
+    con.execute("""
+        INSERT INTO team_pool
+        SELECT team, team_id, league, map, games, maps_won, games - maps_won,
+               CAST(maps_won > games - maps_won AS INTEGER), played_on, series_id, game_id
+        FROM (
+            SELECT tm.team, tm.team_id, tm.league, tm.map, tm.played_on, tm.series_id, tm.game_id,
+                   count(*) OVER pool AS games, sum(tm.won) OVER pool AS maps_won,
+                   row_number() OVER (
+                       PARTITION BY tm.team, tm.league, tm.map
+                       ORDER BY coalesce(g.started_at, tm.played_on) DESC, tm.series_id DESC, tm.game_id DESC
+                   ) AS latest
+            FROM team_maps tm LEFT JOIN games g ON g.game_id = tm.game_id
+            WINDOW pool AS (PARTITION BY tm.team, tm.league, tm.map)
+        )
+        WHERE latest = 1 AND games >= ?""", (rules.pool["min_games"],))
+    pools = con.execute("SELECT count(*) FROM team_pool").fetchone()[0]
     for ix in ("team", "league", "map", "opponent"):
         con.execute(f"CREATE INDEX ix_tr_{ix} ON team_rounds ({ix})")
         con.execute(f"CREATE INDEX ix_tm_{ix} ON team_maps ({ix})")
+    for ix in ("team", "league", "map"):
+        con.execute(f"CREATE INDEX ix_tp_{ix} ON team_pool ({ix})")
     frames = minimap.build_all(con)
     con.execute("CREATE TABLE IF NOT EXISTS store_meta (key TEXT PRIMARY KEY, value TEXT)")
     con.executemany("INSERT OR REPLACE INTO store_meta VALUES (?,?)", [
         ("rules_sha256", rules_hash()), ("derived_at", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())),
-        ("team_rounds", str(len(out))), ("team_maps", str(len(maps))), ("rounds_without_sides", str(skipped)),
+        ("team_rounds", str(len(out))), ("team_maps", str(len(maps))), ("team_pool", str(pools)),
+        ("rounds_without_sides", str(skipped)),
         ("maps_score_impossible", ",".join(sorted(bad_score))), ("maps_renumbered", ",".join(sorted(renumbered)))])
     con.commit()
-    return {"team_rounds": len(out), "team_maps": len(maps), "map_frames": frames, "rounds_without_sides": skipped,
+    return {"team_rounds": len(out), "team_maps": len(maps), "team_pool": pools, "map_frames": frames,
+            "rounds_without_sides": skipped,
             "maps_score_impossible": len(bad_score), "maps_renumbered": len(renumbered),
             "seconds": round(time.time() - t0, 1)}
 

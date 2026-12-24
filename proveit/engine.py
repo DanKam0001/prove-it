@@ -26,6 +26,7 @@ AFTER_SQL = {
 }
 ROLE_COLUMN = {"duelist": "duelists", "initiator": "initiators", "controller": "controllers", "sentinel": "sentinels"}
 STRIP_COLUMNS = ("series_id", "game_id", "played_on", "map", "round_num", "site", "buy", "won", "hit", "opponent")
+POOL_STRIP_COLUMNS = STRIP_COLUMNS + ("league", "maps_won", "maps_lost")
 
 
 class DataError(Exception):
@@ -50,6 +51,8 @@ def hit_sql(measure: dict) -> str:
     k = measure["kind"]
     if k in ("win", "map_win"):
         return "won"
+    if k == "map_pool":
+        return "winning"
     if k == "plant":
         return "planted"
     if k == "site":
@@ -95,13 +98,13 @@ def cast_match(measure: dict) -> str:
 
 def build_sql(r: dict) -> str:
     """The claim as one query over every team. The team and league are applied around it."""
-    unit_map = r.get("unit") == "map"
+    unit = r.get("unit", "round")
     where = []
-    if r.get("opponent"):
+    if unit != "pool" and r.get("opponent"):
         where.append(f"opponent = {lit(r['opponent'])}")
     if r.get("map"):
         where.append(f"map = {lit(r['map'])}")
-    if not unit_map:
+    if unit == "round":
         k = r["measure"]["kind"]
         side = r.get("side") or ("attack" if k in ("site", "plant_time") else None)
         if side:
@@ -124,7 +127,8 @@ def build_sql(r: dict) -> str:
             where.append(f"instr(agents, {lit(',' + r['measure']['agent'] + ',')}) > 0")
         if k == "cast":
             where.append("EXISTS (SELECT 1 FROM casts c WHERE c.game_id = team_rounds.game_id)")
-    sql = f"SELECT *, {hit_sql(r['measure'])} AS hit\nFROM {'team_maps' if unit_map else 'team_rounds'}"
+    table = {"round": "team_rounds", "map": "team_maps", "pool": "team_pool"}[unit]
+    sql = f"SELECT *, {hit_sql(r['measure'])} AS hit\nFROM {table}"
     if where:
         sql += "\nWHERE " + "\n  AND ".join(where)
     return sql
@@ -190,7 +194,7 @@ def counted(con: sqlite3.Connection, reading: dict, sql: str | None = None,
     rules = rules or load_rules()
     team = reading["team"]
     sql = clean_user_sql(sql) if sql else build_sql(reading)
-    order = "played_on, series_id, game_id" + (", round_num" if reading.get("unit") != "map" else "")
+    order = "played_on, series_id, game_id" + (", round_num" if reading.get("unit", "round") == "round" else "")
     rows = run(con, f"SELECT * FROM ({sql}) WHERE team = ? ORDER BY {order}", (team,))
     if rows and "hit" not in rows[0].keys():
         raise DataError("the query must return a column named hit (1 when the claim held)")
@@ -218,6 +222,8 @@ def check(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules:
         base_n, base_x = b[0], b[1]
     base = base_x / base_n if base_n else None
     stamp, lo, hi, why = stamps.core(x, n, claim, base, rules)
+    if reading.get("unit") == "pool":
+        why = why.replace("rounds", "pool maps")
     recent = None
     if not reading.get("recent") and since:
         rrows = [r for r in rows if r["played_on"] >= since]
@@ -230,6 +236,7 @@ def check(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules:
         "team": team, "sql": sql, "x": x, "n": n, "rate": x / n if n else None, "lo": lo, "hi": hi,
         "target": stamps.target(claim, rules), "base": base, "base_x": base_x, "base_n": base_n, "leagues": leagues,
         "stamp": final, "core_stamp": stamp, "why": why, "recent": recent, "unit": reading.get("unit", "round"),
-        "rounds": [{c: r[c] for c in STRIP_COLUMNS if c in r.keys()} for r in rows],
+        "rounds": [{c: r[c] for c in (POOL_STRIP_COLUMNS if reading.get("unit") == "pool" else STRIP_COLUMNS)
+                    if c in r.keys()} for r in rows],
         "ms": round((time.perf_counter() - t0) * 1000, 1),
     }

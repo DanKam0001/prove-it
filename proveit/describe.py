@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from . import abilities, stamps
+from .rules import load_rules
 
 BUY_WORDS = {"eco": "eco", "semi-eco": "semi-eco", "semi-buy": "semi-buy", "full": "full-buy", "pistol": "pistol"}
 AFTER_WORDS = {"pistol_win": "after a pistol win", "pistol_loss": "after a pistol loss",
@@ -19,11 +20,14 @@ def _a(word: str) -> str:
     return f"{'an' if word[:1].lower() in 'aeiou' else 'a'} {word}"
 
 
-def scope(r: dict) -> str:
+def scope(r: dict, rules=None) -> str:
     """The rounds (or maps) a reading counts, e.g. 'Cloud9 attack post-pistol rounds after a pistol win, with a plant'."""
     unit = r.get("unit") or "round"
     m = r["measure"]
     words = [r["team"]]
+    if unit == "pool":
+        rules = rules or load_rules()
+        return f"maps in {r['team']}'s pool (played at least {rules.pool['min_games']} times in a league)"
     if unit == "map":
         words.append("maps")
     else:
@@ -61,7 +65,7 @@ def event(m: dict) -> str:
     k = m["kind"]
     return {
         "win": "won", "map_win": "won the map", "plant": "planted", "first_kill": "got the first kill",
-        "first_death": "died first",
+        "first_death": "died first", "map_pool": "with a winning record",
     }.get(k) or {
         "site": lambda: f"planted {str(m.get('site')).upper()}",
         "fk_weapon": lambda: f"opened with the {str(m.get('weapon')).title()}",
@@ -108,8 +112,10 @@ def claim_words(c: dict, quantifiers: dict[str, float]) -> str:
 
 
 def headline(r: dict, v: dict) -> str:
-    unit = "maps" if v.get("unit") == "map" else "rounds"
+    unit = {"map": "maps", "pool": "pool maps"}.get(v.get("unit"), "rounds")
     e = event(r["measure"])
+    if v.get("unit") == "pool":
+        return f"Pool maps with a winning record: {v['x']} of {v['n']}"
     return f"{e[:1].upper()}{e[1:]} in {v['x']} of {v['n']} {unit}"  # not capitalize(): it lowers the site letter
 
 
@@ -120,7 +126,7 @@ def prepare(r: dict, v: dict, rules) -> str:
         if v.get("reason") == "in the data, no detector yet":
             return f"Prepare from VOD: {v.get('what')} is in the data, but Prove It does not count it yet."
         return f"Prepare from VOD: the data cannot show {v.get('what')}."
-    unit = "maps" if v.get("unit") == "map" else "rounds"
+    unit = {"map": "maps", "pool": "pool maps"}.get(v.get("unit"), "rounds")
     h = headline(r, v)
     h = h[:1].lower() + h[1:]
     league = f"the league rate {v['base']:.3f} ({v['base_x']} of {v['base_n']})" if v.get("base") is not None else ""
@@ -140,7 +146,7 @@ def prepare(r: dict, v: dict, rules) -> str:
             return f"Do not prepare on this alone: {v['n']} {unit}, a verdict needs {rules.sample_floor}{more}."
         t = v.get("target")
         if t is None and v.get("base") is None:
-            return f"Prepare for either way: {h}, and there are no league rounds to compare with."
+            return f"Prepare for either way: {h}, and there are no league {unit} to compare with."
         mark = f"{t:g}" if t is not None else league
         return f"Prepare for either way: {h}; the 90% interval {v['lo']:.3f}-{v['hi']:.3f} still contains {mark}."
     return f"Prepare for it: {h}, 90% interval {v['lo']:.3f}-{v['hi']:.3f}."

@@ -19,6 +19,15 @@ _STEMS = {"dominant": r"domina(?:n|t)\w*", "excels": r"excel\w*", "struggles": r
 @lru_cache(maxsize=1)
 def claim_words() -> tuple[tuple[re.Pattern, dict, str], ...]:
     """(pattern, claim, word) for every word in rules.md section 4, longest first."""
+    return _claim_words(pool=False)
+
+
+@lru_cache(maxsize=1)
+def pool_claim_words() -> tuple[tuple[re.Pattern, dict, str], ...]:
+    return _claim_words(pool=True)
+
+
+def _claim_words(pool: bool) -> tuple[tuple[re.Pattern, dict, str], ...]:
     text = RULES_PATH.read_text(encoding="utf-8")
     sec = text.split("## 4. Word meanings", 1)[1].split("\n## ", 1)[0]
     out = []
@@ -27,6 +36,8 @@ def claim_words() -> tuple[tuple[re.Pattern, dict, str], ...]:
         if len(cells) != 3 or cells[0].startswith(("Word", "---")):
             continue
         words, op, rate = cells
+        if ("(with map pool)" in words) != pool:
+            continue
         rate = rate.strip("`")
         if op in ("at least", "at most"):
             claim = {"op": op.replace(" ", "_"), "q": rate}
@@ -38,7 +49,7 @@ def claim_words() -> tuple[tuple[re.Pattern, dict, str], ...]:
             w = w.strip()
             if not w or w.startswith(("no quantifier", "negated", "a number")):
                 continue
-            if w in _STEMS:
+            if not pool and w in _STEMS:
                 pat = _STEMS[w]
             elif w == "can":
                 pat = r"can(?!['’]t|not)"
@@ -107,7 +118,6 @@ NO_DETECTOR = [
     (r"\blurk\w*", "lurks"),
     (r"\brotat(?:e|es|ed|ing|ion|ions)\b", "rotations"),
     (r"\bset-?ups?\b", "setups"),
-    (r"\bmap pool\b", "map pool share"),
     (r"\bstack(?:s|ed|ing)?\b", "stacks"),
     (r"\bprotect\w*\s+(?:\w+\s+){0,2}leads?\b|\bclos(?:e|es|ed|ing) out\b", "protecting a lead"),
     (r"\bdefault\w*|\bfast[- ]paced\b|\bfast hits?\b", "pace (fast hits and default rounds)"),

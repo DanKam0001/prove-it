@@ -38,6 +38,10 @@ AGENT_AND = re.compile(r"(?<![\w/])(" + "|".join(re.escape(a) for a in _AG) + r"
 SITE_PAIR = re.compile(r"\b([ABC])((?:[- ]sites?)?)\s+(and|or|&|\+)\s+([ABC])(?:[- ]sites?)?\b(?!['’\-])")
 MAP = re.compile(r"\b(" + "|".join(vocab.MAPS) + r")\b", re.I)
 AMBIGUOUS_MAPS = {"split", "bind", "breeze", "sunset", "summit", "haven"}  # ordinary words in lower case
+MAP_POOL = re.compile(r"\bmap\s+pool\b")
+POOL_CONDITION = re.compile(
+    r"\b(?:sides?|half|halves|rounds?|pistols?|bonus|overtime|buys?|buying|bought|ecos?|sav(?:e|es|ed|ing)|"
+    r"forc(?:e|es|ed|ing)|opponents?|enemies|enemy|against|versus|vs|plant(?:s|ed|ing)?|retak(?:e|es|ing))\b")
 
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
 CLAUSE_BREAK = re.compile(r"\s*[,;:()]\s*|\s+[-–—]\s+|\s+(?:and|but|then|while|whereas|although|though|so)\s+")
@@ -269,6 +273,9 @@ class Grammar:
         ctx = {"teams": teams or ([doc_team] if doc_team else []), "doc_team": doc_team, "mentions": mentions,
                "recent": bool(W.RECENT.search(low)), "maps": self._maps(text, mentions),
                "the_map": ctx_map if THE_MAP.search(low) else None}
+        pool = self._pool(text, low, ctx)
+        if pool is not None:
+            return [pool]
         ctx["line_side"], low = self._opponent_side(text, low, mentions, ctx)
         st = _Line()
         pos = 0
@@ -298,6 +305,37 @@ class Grammar:
                 uniq.append(r)
         return uniq or [X(NOT_READ, "no claim the grammar can read: try a team, a side or round, and a verb such as "
                                     "win, plant, go B or play")]
+
+    def _pool(self, text: str, low: str, ctx: dict) -> dict | None:
+        named_map = False
+        for m in MAP.finditer(text):
+            if any(start <= m.start() < end for start, end, _, _ in ctx["mentions"]):
+                continue
+            w, before = m.group(1), low[:m.start()]
+            if w.islower() and w in AMBIGUOUS_MAPS and not re.search(r"\b(?:on|in|at|for|like)\s+$", before):
+                continue
+            named_map = True
+            break
+        if not MAP_POOL.search(low):
+            return X(NO_DETECTOR, "map pool share") if named_map and re.search(r"\bstaple\b", low) else None
+        who = self.players.opens(text) or ("a player" if W.PLAYER_PRONOUN.search(low) else None)
+        if who:
+            return X(PLAYER, f"{who} (one player, not the team)" if who != "a player" else "one player")
+        for pat, what in W.NO_DETECTOR:
+            if re.search(pat, low):
+                return X(NOT_IN_DATA if what in W.NOT_IN_DATA_CLAUSE else NO_DETECTOR, what)
+        subjects = self._subject(text, low, _Line(), ctx)
+        team = subjects[0] if subjects else None
+        teams = {pick(cands, ctx["teams"]) for _, _, _, cands in ctx["mentions"]}
+        claims = {claim["op"] for pat, claim, _ in W.pool_claim_words() if pat.search(low)}
+        side = any(re.search(rf"\b(?:{pat})\b", low) for pat in W.SIDE_WORDS.values())
+        if (named_map or len(teams) > 1 or (team and any(t != team for t in teams)) or BOTH.search(low)
+                or POOL_CONDITION.search(low) or side or W.NEGATION.search(low) or re.search(r"\b(?:no|never)\b", low)
+                or len(claims) != 1):
+            return X(NO_DETECTOR, "map pool share")
+        if not team:
+            return X(NO_TEAM, "name the team at the start of the line, or in a heading line")
+        return self._reading(team, None, {}, None, None, {"kind": "map_pool"}, {"op": claims.pop()}, ctx["recent"])
 
     def _maps(self, text: str, mentions) -> list[tuple[int, str]]:
         ends = {e for _, e, _, _ in mentions}
@@ -542,7 +580,7 @@ class Grammar:
 
     @staticmethod
     def _reading(team, opp, f, side, map_, measure, claim, recent) -> dict:
-        unit = "map" if measure["kind"] in vocab.MAP_MEASURES else "round"
+        unit = "pool" if measure["kind"] == "map_pool" else "map" if measure["kind"] in vocab.MAP_MEASURES else "round"
         r = {"observable": True, "team": team, "opponent": opp, "side": None, "map": map_, "half": None,
              "round_type": None, "after": None, "buy": None, "opp_buy": None, "planted": None,
              "recent": True if recent else None, "unit": unit, "measure": dict(measure), "claim": dict(claim)}

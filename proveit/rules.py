@@ -26,6 +26,7 @@ class Rules:
     fast_plant_max_s: float
     late_plant_min_s: float
     early_cast_s: float
+    pool: dict[str, int]
     raw: dict
 
     def buy_type(self, loadout: float | None) -> str | None:
@@ -83,6 +84,7 @@ def parse_rules_text(text: str) -> Rules:
         fast_plant_max_s=float(d["time"]["fast_plant_max_s"]),
         late_plant_min_s=float(d["time"]["late_plant_min_s"]),
         early_cast_s=float(d["time"]["early_cast_s"]),
+        pool={"min_games": int(d["pool"]["min_games"])},
         raw=d,
     )
 
