@@ -188,6 +188,16 @@ act. It refuses to build unless every card equals [proof_results/demo.json](proo
 cannot run a query; it says "Run it locally to edit claims, chips or SQL". Its eval page shows
 [proof_results/eval.json](proof_results/eval.json) as it is.
 
+```bash
+.venv\Scripts\python.exe -m proveit.deploy             # check site/ and stage it; uploads nothing
+.venv\Scripts\python.exe -m proveit.deploy --preview   # Vercel preview, behind Vercel login
+.venv\Scripts\python.exe -m proveit.deploy --prod      # the public copy
+```
+
+The upload refuses unless `site/` holds exactly the seven files the builder writes, the cards still equal the proof
+run, and no file carries a series, game or round id, a match date, a position, a local path, an email address or
+anything shaped like a key. The page is served with `X-Robots-Tag: noindex`.
+
 ## From the IDE: the MCP server
 
 ```bash
