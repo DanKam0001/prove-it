@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
- "made_at": "2026-12-26T18:27:05+00:00",
+ "made_at": "2026-12-26T19:22:28+00:00",
  "doc": "# Cloud9\n- Their Breach uses Fault Line early on attack.\n- Their Sova recons early on defense.\n- They are strong on attack.\n- They go B on attack.\n- They always have an Operator on defense.\n- They save after losing the pistol.\n- They win the pistol on defense.\n- They fake A then hit B on Lotus.\n",
  "error": null,
  "cards": [
@@ -24,7 +24,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "Plan for it: their Breach used Fault Line in the first 20 s in 98 of 130 rounds (75%), against the league's 64% (1142 of 1793).",
    "unit": "round",
-   "ms": 74.0,
+   "ms": 78.4,
    "reading": {
     "observable": true,
     "team": "Cloud9",
@@ -897,7 +897,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "Plan for it: their Sova used Recon Bolt in the first 20 s in 125 of 183 rounds (68%), against the league's 61% (1313 of 2144).",
    "unit": "round",
-   "ms": 89.7,
+   "ms": 84.7,
    "reading": {
     "observable": true,
     "team": "Cloud9",
@@ -2093,7 +2093,7 @@
    "why": "the interval still contains the league rate",
    "prepare": "Can't tell yet: won in 250 of 475 rounds (53%); the 90% range 49%-56% still includes the league's 51% (2798 of 5540).",
    "unit": "round",
-   "ms": 33.3,
+   "ms": 34.9,
    "reading": {
     "observable": true,
     "team": "Cloud9",
@@ -5055,7 +5055,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Don't plan for it: planted B in 129 of 364 rounds (35%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 31.4,
+   "ms": 30.4,
    "reading": {
     "observable": true,
     "team": "Cloud9",
@@ -7353,7 +7353,7 @@
    "why": "the whole interval is below 0.85",
    "prepare": "Don't plan for it: had an Operator in 96 of 486 rounds (20%), not \"always\" (at least 85%).",
    "unit": "round",
-   "ms": 32.4,
+   "ms": 34.2,
    "reading": {
     "observable": true,
     "team": "Cloud9",
@@ -10383,7 +10383,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "No special plan: it is true (76%), but the league's 87% (456 of 527) is beyond this team's 90% range 64%-85%, so plan for it as for any team.",
    "unit": "round",
-   "ms": 16.4,
+   "ms": 18.3,
    "reading": {
     "observable": true,
     "team": "Cloud9",
@@ -10746,7 +10746,7 @@
    "why": "the interval still straddles 0.5",
    "prepare": "Can't tell yet: won in 26 of 45 rounds (58%); the 90% range 46%-69% still includes 50%.",
    "unit": "round",
-   "ms": 18.8,
+   "ms": 18.2,
    "reading": {
     "observable": true,
     "team": "Cloud9",

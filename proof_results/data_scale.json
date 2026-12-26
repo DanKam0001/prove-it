@@ -1,9 +1,9 @@
 {
  "made_by": "python -m proveit.proof",
- "made_at": "2026-12-26T18:26:45+00:00",
+ "made_at": "2026-12-26T19:22:05+00:00",
  "store": {
-  "rules_sha256": "8798bad91c1c1991451a025f5c6182d64948457b7960af136f30b57cb45af05f",
-  "derived_at": "2026-12-26T18:17:29Z"
+  "rules_sha256": "a6636ce606cb3be8569fc90063de9c5ad6e6fb0114f73151af10a1c5f12e8f58",
+  "derived_at": "2026-12-26T19:21:49Z"
  },
  "series": 857,
  "series_ingested_ok": 856,

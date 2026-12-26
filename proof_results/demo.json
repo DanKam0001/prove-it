@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
- "made_at": "2026-12-26T18:27:04+00:00",
+ "made_at": "2026-12-26T19:22:27+00:00",
  "doc": "# G2 Esports\n- They are strong on defense.\n- They are strong on Ascent.\n- They go B after winning the pistol on attack.\n- They win most pistol rounds against Cloud9.\n- They love to fake A before hitting B.\n- Their Sova recons early on attack.\n",
  "error": null,
  "cards": [
@@ -24,7 +24,7 @@
    "why": "the whole interval is above the league rate",
    "prepare": "Plan for it: won in 442 of 760 rounds (58%), against the league's 49% (3327 of 6775).",
    "unit": "round",
-   "ms": 50.0,
+   "ms": 55.3,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4701,7 +4701,7 @@
    "why": "the whole interval is above the league rate",
    "prepare": "Plan for it: won the map in 11 of 12 maps (92%), against the league's 50% (26 of 52).",
    "unit": "map",
-   "ms": 5.7,
+   "ms": 8.5,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4828,7 +4828,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Don't plan for it: planted B in 12 of 34 rounds (35%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 20.4,
+   "ms": 23.0,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5151,7 +5151,7 @@
    "why": "the interval still straddles 0.5",
    "prepare": "Can't tell yet: won in 10 of 14 rounds (71%); the 90% range 49%-86% still includes 50%.",
    "unit": "round",
-   "ms": 8.2,
+   "ms": 13.6,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5342,7 +5342,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "Plan for it: their Sova used Recon Bolt in the first 20 s in 141 of 169 rounds (83%), against the league's 75% (2061 of 2741).",
    "unit": "round",
-   "ms": 96.8,
+   "ms": 126.5,
    "reading": {
     "observable": true,
     "team": "G2 Esports",

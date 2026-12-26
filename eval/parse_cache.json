@@ -1,17 +1,17 @@
 {
  "made_by": "python -m proveit.eval --cold",
- "made_at": "2026-12-26T18:18:21+00:00",
+ "made_at": "2026-12-26T19:21:58+00:00",
  "sha256": {
-  "code": "89b9747ea2871a0a4df35aa2ac859ba7c6f0bc7eeb0ab28d0d9b4167bdb7f44a",
-  "rules": "8798bad91c1c1991451a025f5c6182d64948457b7960af136f30b57cb45af05f",
+  "code": "0237157de25d75a66f66d163817960e1daaf567f98c625c3290fc2b9563036f0",
+  "rules": "a6636ce606cb3be8569fc90063de9c5ad6e6fb0114f73151af10a1c5f12e8f58",
   "hunches": "dee80a93a95ee835318b8f5d5053ae65a8495417bfc84dc8224b529cd75f230e"
  },
  "cold_run": {
   "lines": 91,
   "readings_parsed": 103,
-  "parse_s": 0.074,
-  "check_s": 3.275,
-  "total_s": 3.349
+  "parse_s": 0.131,
+  "check_s": 3.432,
+  "total_s": 3.563
  },
  "items": {
   "p01": {

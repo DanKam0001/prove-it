@@ -85,11 +85,17 @@ SITE = re.compile(r"\b(?:go|goes|going|went|hit|hits|hitting|take|takes|took|tak
                   r"\b([ABC])[- ](?:site|hit|execute|take|plant)s?\b")
 FK_WEAPON = re.compile(rf"\bopen(?:s|ed|ing)?\s+(?:up\s+|rounds\s+|the round\s+)?with\s+(?:the\s+|an?\s+|their\s+)?{WEAPON}\b|"
                        rf"\bfirst\s+(?:kill|blood|pick)s?\s+(?:\w+\s+){{0,2}}?with\s+(?:the\s+|an?\s+|their\s+)?{WEAPON}\b|"
-                       rf"\b{WEAPON}\s+(?:opening\s+(?:kill|pick)s?|first\s+(?:kill|blood|pick)s?)\b")
+                       rf"\b{WEAPON}\s+(?:opening\s+(?:kill|pick)s?|first\s+(?:kill|blood|pick)s?)\b|"
+                       rf"\b{WEAPON}\s+(?:gets?|got|takes?|took|has|had|makes?|made|finds?|found)\s+"
+                       rf"(?:the\s+|most\s+|their\s+|a\s+lot\s+of\s+)?(?:opening\s+(?:kill|pick)s?|first\s+(?:kill|blood|pick)s?)\b")
 FIRST_DEATH = (r"\bgive(?:s)?\s+up\s+(?:the\s+)?first\s+(?:kill|blood|pick)s?\b|\bgave\s+up\s+(?:the\s+)?first\b|"
                r"\bdie(?:s)?\s+first\b|\bfirst\s+deaths?\b|\blose(?:s)?\s+(?:the\s+)?opening\s+duels?\b|"
                r"\bfirst\s+to\s+die\b")
 FIRST_KILL = r"\bfirst\s+(?:kill|blood|pick)s?\b|\bopening\s+(?:kill|duel|pick)s?\b|\bentry\s+kills?\b"
+LOSE_WORD = r"\b(?:lose|loses|lost|losing)\b"
+# "win the opening duel" is the first kill itself, not a win claim about the round
+WIN_DUEL = r"\b(?:win|wins|won|winning)\s+(?:the\s+|most\s+|their\s+|more\s+|many\s+|a\s+lot\s+of\s+)?(?:\w+\s+)?" \
+           r"(?:opening|first|entry)\s+(?:duel|fight|kill|pick)s?\b"
 ROLE_COUNT = re.compile(r"\b(zero|no|one|single|two|double|three|triple|[0-3])[- ](duelist|initiator|controller|smoker|"
                         r"sentinel)s?\b|\b(duelist|initiator|controller|smoker|sentinel)[- ]?less\b")
 PLAY_WORD = (r"\b(?:play|plays|played|playing|run|runs|ran|running|field|fields|fielded|fielding|pick|picks|picked|"
@@ -460,6 +466,18 @@ class Grammar:
         if f["after"] == "pistol_loss" and T.has(r"\bbonus(?:es)?\b"):
             f["cant"] = X(NOT_READ, "a bonus round after a lost pistol (the bonus follows a pistol win)")
             return f
+        # not read yet (tasks/parser-lose-opening-duel-and-agent-first-kill.md): a card on another count is worse
+        # than none, so these say so until the parser reads them
+        duel = T.has(FIRST_KILL) or T.has(FIRST_DEATH)
+        if duel and re.search(WIN_WORD, re.sub(WIN_DUEL, " ", T.t)):
+            f["cant"] = X(NOT_READ, "a win claim about the rounds after the opening duel")
+            return f
+        if T.has(LOSE_WORD) and not T.has(FIRST_DEATH):
+            f["cant"] = X(NOT_READ, 'a "lose" claim (say it as a win claim, for example "win at most half")')
+            return f
+        if duel and not FK_WEAPON.search(T.t) and _named_agent(T):
+            f["cant"] = X(NOT_READ, "one agent's first kills (the team's first kills are read)")
+            return f
         if T.take(r"\bretak(?:e|es|ing)\b"):
             f.update(side="defense", planted=True)
         if T.take(r"\bpost[- ]?plants?\b|\b(?:after|once)\s+(?:the\s+|a\s+|their\s+)?(?:plant|planting|spike\s+"
@@ -553,6 +571,8 @@ class Grammar:
             if pat.search(T.t):
                 key = "strength" if claim["op"].endswith("_league") else "quant"
                 f[key] = f[key] or claim
+                if key == "strength":  # "less often than other teams" is not also "often"
+                    T.take(pat)
         if W.NEGATION.search(T.t):
             f["neg"] = NEGATED
         m = W.PERCENT.search(T.t)

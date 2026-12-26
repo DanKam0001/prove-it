@@ -117,6 +117,8 @@ A claim's quantifier fixes the rate it asserts. A claim with no quantifier ("the
 | a number ("70%", "9 of 10", a score such as "8-4") | about | that number (a score x-y is x / (x + y)) |
 | strong, good, great, best, dominant, excels (vs the league) | above | league base rate |
 | weak, bad, poor, worst, struggles (vs the league) | below | league base rate |
+| more than other teams, more than most teams, more than the league, more often than other teams, more than anyone | above | league base rate |
+| less than other teams, less often than other teams, less than most teams, less than the league | below | league base rate |
 | big, bigger, biggest, deep, deeper, wide, wider, broad, versatile, strong, good, better, best, great (with map pool) | above | league base rate |
 | small, smaller, shallow, narrow, thin, weak, bad, worse, worst, limited (with map pool) | below | league base rate |
 
