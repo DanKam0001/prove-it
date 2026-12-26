@@ -2,6 +2,24 @@
 
 Paste your scouting notes. Get back a checked game plan.
 
+## Judge in 60 seconds
+
+- **Try it:** [prove-it-brown.vercel.app](https://prove-it-brown.vercel.app). Paste a few lines of scouting notes
+  (a first line like `# Cloud9` sets the team), press **Check my plan**, and click any card for the rounds behind it.
+  Or press **Scout yourself: Cloud9** to see what a rival's notes on Cloud9 get right.
+- **Video:** linked on the Devpost entry.
+- **Does a call mean anything next match?** Calls frozen before each series and scored on the next one: PLAN FOR IT
+  lines held 73% of the time, against 61% for the same lines on any team (28,024 checks, [below](#does-the-call-hold-next-series-the-forward-test)).
+- **Does it read notes right?** On 91 hand-labelled lines it parses 83 and its stamps agree with an independent
+  raw-feed count on 98 of 104 ([eval page](https://prove-it-brown.vercel.app/eval.html)).
+- **How it was built with JetBrains AI:** [AI_SHOWCASE.md](AI_SHOWCASE.md): the app writes a task for a claim it
+  cannot count yet, Junie builds the detector in a data-free worktree, the CI eval gate keeps every score from dropping.
+- **Not claimed:** it does not predict who wins. It cannot see fakes, intent, comms or where an ability landed, and
+  says CHECK THE VOD instead of guessing. It checks teams, sides, agents and roles, never a player. The live box runs
+  on the builder's PC, which holds the licensed data; when that PC is off, the page shows the frozen example.
+
+![Six lines of scouting notes on Cloud9, checked on the live box: two habits to plan for, two lines that are wrong, one too close to call, one to check on the VOD](docs/plan.png)
+
 Every line of the notes is counted on real GRID pro VALORANT rounds, compared with the league, and comes back as a
 call: **PLAN FOR IT**, **WRONG**, **CAN'T TELL YET** or **CHECK THE VOD**, each with a one-line action built from its
 own numbers. Thin Game Changers samples get "can't tell yet", not a guess.
@@ -85,6 +103,8 @@ So of eight plausible notes, two are habits a rival can really use, and the rest
 not yet readable. The wording is a second template per call in `proveit/describe.py` (`prepare(..., you=True)`),
 with no model involved.
 
+![The Breach card opened: 98 of 130 rounds, the binned chart of where the casts came from on Lotus, and the round strip](docs/card.png)
+
 ## The stamps
 
 The rules are fixed in [rules.md](rules.md) before any claim is checked, and `proveit/rules.py` is the only place the
@@ -101,6 +121,9 @@ code reads a threshold from. The values in force ([rules.json](proof_results/rul
 - **CAN'T OBSERVE**, with a reason: "not in the data" (fakes, intent, comms, map bans, where an ability landed),
   "in the data, no detector yet" (lurks, setups, one map's place in a pool), or "about a player" (Prove It checks teams, sides, agents
   and roles only).
+- A line in words the grammar does not read yet ("they lose most rounds on an eco", "their Jett gets the first
+  kill") comes back CAN'T OBSERVE with what is not read, never a confident card on a different count
+  ([tests/test_parse_guard.py](tests/test_parse_guard.py)).
 - A stopped store or bad SQL gives a **DATA ERROR** card with the message, never a blank page.
 
 Each stamp maps to a coach's call: SUPPORTED is **PLAN FOR IT**, CONTRADICTED is **WRONG**, TRUE BUT NOT A TELL is
@@ -209,6 +232,8 @@ from the sheet) shows the same run: the confusion matrix beside the always-SUPPO
 miss with the hand reading and the parsed one, and the git dates of the lines, the labels and the parser. It reads
 `/api/eval`, which returns what `python -m proveit.eval` prints, from the committed parse cache.
 
+![The eval page: confusion matrix beside the always-SUPPORTED baseline, both scores and every miss](docs/eval.png)
+
 ## Run it on your own machine
 
 You need Python 3.12 (the proof run used 3.12.10, [timings.json](proof_results/timings.json)) and your own clone of
@@ -312,10 +337,20 @@ those maps than it lost), then the `team_pool` table, the engine and parser, the
 independent count in `eval/label_by_count.py`, and tests on synthetic fixtures (200 passed in its run). The diff was reviewed and
 merged as is; only the DataGrip query file was adjusted afterwards for pool and map columns (one more test, 201).
 
+![Junie's session: one failing test, Junie's fix, then 200 passed](docs/junie_session.png)
+
 On the round store the claim now gets a verdict: Cloud9 have a winning record on 3 of their 9 pool maps (90% interval
-14-60%) against a league rate of 41% (44 of 108), so it is TOO FEW to call either way, and nothing in the data
+14-60%) against a league rate of 41% (44 of 108), so it is CAN'T TELL YET either way, and nothing in the data
 backs "much better". The raw-feed labels agree with the store on all 104 hand readings, and "Haven has been a staple
 of the G2 map pool" stays CAN'T OBSERVE: it is about one map's place in a pool.
+
+Every card's "Open in DataGrip" writes its SQL with the team filled in; in the DataGrip window the demo card's file
+returns the card's own 12 of 34:
+
+![DataGrip returning the demo card's 12 of 34](docs/datagrip.png)
+
+The whole workflow, step by step with its limits, is in [AI_SHOWCASE.md](AI_SHOWCASE.md); the setup checklist is
+[JETBRAINS.md](JETBRAINS.md).
 
 ## Continuous eval
 

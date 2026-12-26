@@ -1,9 +1,10 @@
 # Results
 
 Every number here is copied from a file in [proof_results/](proof_results/), written by `python -m proveit.proof`
-(run of 2026-12-07T14:26:11+00:00 UTC, [SUMMARY.md](proof_results/SUMMARY.md)). That command runs the real product
-on the round store built from the GRID feeds: it starts the app, sends the example doc and a second doc of
-ability-cast and economy claims through `/api/check`, scores the eval, runs the tests and checks the store. What
+(run of 2026-12-26T19:22:05+00:00 UTC, [SUMMARY.md](proof_results/SUMMARY.md)). That command runs the real product
+on the round store built from the GRID feeds: it starts the app, sends the example doc, a second doc of
+ability-cast and economy claims and a rival's notes on Cloud9 through `/api/check`, replays the season for the
+forward test, stamps the frozen chat-model report, scores the eval, runs the tests and checks the store. What
 failed or is not done yet is listed at the end.
 
 ## 1. The example doc
@@ -11,15 +12,17 @@ failed or is not done yet is listed at the end.
 [demo.json](proof_results/demo.json) holds each card as the app returned it, with every counted round by reference
 (series id, map, round number, whether it matched).
 
-| Line | Stamp | x of n | Rate | 90% interval | League rate |
-|---|---|---:|---:|---:|---:|
-| They are strong on defense. | SUPPORTED | 442 of 760 rounds | 0.582 | 0.552-0.611 | 0.491 (3327 of 6775) |
-| They are strong on Ascent. | SUPPORTED | 11 of 12 maps | 0.917 | 0.699-0.981 | 0.500 (26 of 52) |
-| They go B after winning the pistol on attack. | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
-| They win most pistol rounds against Cloud9. | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
-| They love to fake A before hitting B. | CAN'T OBSERVE | | | | not in the data |
+| Line | Call | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---|---:|---:|---:|---:|
+| They are strong on defense. | PLAN FOR IT | SUPPORTED | 442 of 760 rounds | 0.582 | 0.552-0.611 | 0.491 (3327 of 6775) |
+| They are strong on Ascent. | PLAN FOR IT | SUPPORTED | 11 of 12 maps | 0.917 | 0.699-0.981 | 0.500 (26 of 52) |
+| They go B after winning the pistol on attack. | WRONG | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
+| They win most pistol rounds against Cloud9. | CAN'T TELL YET | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
+| They love to fake A before hitting B. | CHECK THE VOD | CAN'T OBSERVE | | | | not in the data |
+| Their Sova recons early on attack. | PLAN FOR IT | SUPPORTED | 141 of 169 rounds | 0.834 | 0.782-0.876 | 0.752 (2061 of 2741) |
 
-An empty paste gets 0 cards and the message "Nothing to check: paste one or more scouting lines.".
+The Sova card also carries a binned map chart (`chart` in demo.json): Ascent, 56 casts that made the claim hold in
+the 72 rounds counted there. An empty paste gets 0 cards and the message "Nothing to check: paste one or more scouting lines.".
 
 ## 1b. The forward test: did the calls hold next series?
 
@@ -43,6 +46,36 @@ shrink toward the league, as expected. WRONG adds little beyond the line itself 
 are wrong for nearly every team. The per-line table is in [SUMMARY.md](proof_results/SUMMARY.md). Published pundit
 lines from the eval set: 33 scorable, 24 CAN'T TELL YET on the day, 7 firm calls of which 3 held as called; too few
 to score.
+
+## 1c. Scout yourself: a rival's notes on Cloud9
+
+[self_scout.json](proof_results/self_scout.json): eight lines a rival might write about Cloud9, through the same
+`/api/check` with each action worded for the team the notes are about. Calls: PLAN FOR IT 2, WRONG 2, EVERY TEAM
+DOES IT 1, CAN'T TELL YET 2, CHECK THE VOD 1. The two real tells: their Breach uses Fault Line in the first 20 s in
+98 of 130 attack rounds (75%, league 64%), and their Sova recons early in 125 of 183 defense rounds (68%, league
+61%). "They go B on attack" is WRONG (B on 129 of 364 plants, 35%), and "they save after losing the pistol" is true
+(32 of 42) but the league saves more (87%), so it gives nothing away. The full table is in
+[SUMMARY.md](proof_results/SUMMARY.md).
+
+## 1d. Lines it cannot read yet
+
+Pasting ordinary notes into the live box on 27 Dec found four lines that came back as a confident card on a
+different count: "they lose most rounds on an eco" (counted as being on an eco), "they win most rounds when they get
+the first kill" and "their Jett gets the first kill" (both counted as the team's first kills), and "their Operator
+gets the first kill on defense more than other teams" (weapon and comparison dropped). The first three now come back
+CHECK THE VOD with what is not read yet; the Operator line is read as an opening kill with the Operator compared with
+the league (16 of 271 rounds, 6%, against the league's 9%: WRONG). `tests/test_parse_guard.py` holds these lines.
+Reading them properly ("lose" as a win claim with the complement rate, rounds after the opening duel, one agent's
+first kills) is written up as a task in [tasks/](tasks/parser-lose-opening-duel-and-agent-first-kill.md). The eval
+scores did not change.
+
+## 1e. Second act: a chat model's scouting report
+
+[second_act.json](proof_results/second_act.json): ten confident tendencies of Cloud9 written by claude-sonnet-5-5 on
+8 Dec 2026 from [eval/second_act/prompt.txt](eval/second_act/prompt.txt) alone (no field list, no rounds), frozen
+once and pasted as written. Its ten lines read as 17 claims: 16 CAN'T OBSERVE (fast executes, rotations, stacks,
+"disciplined economy" said as plans) and 1 TRUE BUT NOT A TELL (a controller, an initiator and a sentinel in 783 of
+961 rounds, 81%, against the league's 82%).
 
 ## 2. Parser and stamps against the hand labels (parsing accuracy on a development set)
 
@@ -136,8 +169,8 @@ A second doc goes through `/api/check` in the proof run ([upgrades.json](proof_r
 or semi-eco against a full buy (rules.md sections 1, 2 and 2b). None of the 91 eval lines uses these words, so the
 eval scores above say nothing about how well they are read.
 
-Every card now ends with a line built from its own numbers, e.g. "Prepare instead for what the rounds show: planted
-B in 12 of 34 rounds (0.353), not at least 0.5 (usually)."
+Every card now ends with a coach's call and one action built from its own numbers, e.g. "Don't plan for it: planted
+B in 12 of 34 rounds (35%), not "usually" (at least 50%)."
 
 ## 7. The minimap
 
@@ -171,25 +204,26 @@ shaded cells on a 24-cell grid of the card's top map; the proof run keeps its ma
 
 ## 8. Speed
 
-From [timings.json](proof_results/timings.json), on the app's own route: start-up 387.0 ms; the first Check of the
-example doc 105.0 ms in the server (120.8 ms round trip); the next 10 Checks a median of 78.9 ms (max 82.3 ms).
+From [timings.json](proof_results/timings.json), on the app's own route with the 7-line example doc (six cards, one
+with a map chart): start-up 458.2 ms; the first Check 235.6 ms in the server (254.8 ms round trip); the next 10
+Checks a median of 197.2 ms (max 217.2 ms). Python 3.12.10 on Windows.
 
 ## 9. Tests
 
-[tests.json](proof_results/tests.json): `115 passed in 5.13s`, exit code 0. They run on synthetic fixtures and pass
-with no data folder.
+[tests.json](proof_results/tests.json): `272 passed in 12.37s`, exit code 0. They run on synthetic fixtures and pass
+with no data folder. The same tests and the eval gate (`--no-worse-than proof_results/eval.json`) run on every push in
+[.github/workflows/eval.yml](.github/workflows/eval.yml).
 
 ## 10. Not done or not verified yet
 
-- The sheet at 1920x1080 and its print preview have not been checked yet, and neither has the minimap in a browser.
-- No card in the two proof docs is a first-kill or opening-weapon claim, so the minimap's first-duel positions are
-  checked only by the synthetic tests (`tests/test_minimap.py`).
-- The Cloud9 second act has no report yet, so there is no `second_act.json` and no number from it. The prompt is
-  frozen, and the code that sends only the prompt, freezes the reply and stamps it line by line is built and tested
-  (`tests/test_second_act.py`); the one model run needs a person with a free model, since this entry has no paid one
-  ([eval/second_act/README.md](eval/second_act/README.md)). SUMMARY.md says "No frozen report yet".
-- The cast and economy claims are checked only on the proof doc above and the unit tests; no labelled eval lines
-  cover them.
+- The four kinds of line in section 1d are refused, not read. The task for reading them is written and has not
+  been run yet.
+- No card in the proof docs is a first-kill or opening-weapon claim, so the minimap's first-duel positions are
+  checked only by the synthetic tests (`tests/test_minimap.py`); the binned chart for them is checked on the live box
+  by hand.
+- The cast and economy claims are checked only on the proof doc above, the self-scout doc and the unit tests; no
+  labelled eval lines cover them.
+- The forward test scores 19 fixed lines, not the pundit lines (too few could be scored).
 - `miks` has no role in `proveit/agents.py`, so it counts toward no role count.
-- The JetBrains tool steps (DataGrip data source, MCP in the IDE, the Air detector session, the headless Junie CI
-  agent and branch protection) are listed in [JETBRAINS_TODO.md](JETBRAINS_TODO.md); the code side of each is built.
+- What still needs a person at the IDE (the DataGrip window, the MCP server in PyCharm AI Assistant, the optional
+  Junie CI step) is listed in [JETBRAINS.md](JETBRAINS.md); the code side of each is built.
