@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof",
- "made_at": "2026-12-24T14:57:16+00:00",
+ "made_at": "2026-12-26T17:31:26+00:00",
  "machine": {
   "python": "3.12.10",
   "system": "Windows",
@@ -8,73 +8,73 @@
  },
  "lines": 6,
  "cards": 5,
- "start_up_ms": 376.8,
+ "start_up_ms": 445.9,
  "first_check": {
-  "server_ms": 107.4,
-  "parse_ms": 28.3,
-  "round_trip_ms": 123.6
+  "server_ms": 127.6,
+  "parse_ms": 41.3,
+  "round_trip_ms": 144.6
  },
  "repeat_checks": {
   "calls": 10,
-  "server_ms_median": 84.3,
-  "server_ms_max": 100.3,
-  "round_trip_ms_median": 100.6
+  "server_ms_median": 92.2,
+  "server_ms_max": 109.2,
+  "round_trip_ms_median": 110.8
  },
  "calls": [
   {
-   "server_ms": 107.4,
-   "parse_ms": 28.3,
-   "round_trip_ms": 123.6
-  },
-  {
-   "server_ms": 80.5,
-   "parse_ms": 2.4,
-   "round_trip_ms": 95.8
-  },
-  {
-   "server_ms": 86.9,
-   "parse_ms": 2.4,
-   "round_trip_ms": 102.0
-  },
-  {
-   "server_ms": 81.9,
-   "parse_ms": 2.7,
-   "round_trip_ms": 96.6
-  },
-  {
-   "server_ms": 80.6,
-   "parse_ms": 2.4,
-   "round_trip_ms": 96.1
+   "server_ms": 127.6,
+   "parse_ms": 41.3,
+   "round_trip_ms": 144.6
   },
   {
    "server_ms": 85.2,
    "parse_ms": 2.3,
-   "round_trip_ms": 100.9
+   "round_trip_ms": 101.4
   },
   {
-   "server_ms": 88.6,
+   "server_ms": 90.3,
+   "parse_ms": 3.4,
+   "round_trip_ms": 109.8
+  },
+  {
+   "server_ms": 87.6,
+   "parse_ms": 2.6,
+   "round_trip_ms": 106.0
+  },
+  {
+   "server_ms": 88.8,
    "parse_ms": 2.4,
-   "round_trip_ms": 104.6
+   "round_trip_ms": 105.3
   },
   {
-   "server_ms": 83.0,
-   "parse_ms": 2.4,
-   "round_trip_ms": 100.3
+   "server_ms": 90.9,
+   "parse_ms": 2.6,
+   "round_trip_ms": 107.9
   },
   {
-   "server_ms": 90.0,
-   "parse_ms": 2.4,
-   "round_trip_ms": 105.8
+   "server_ms": 93.4,
+   "parse_ms": 2.9,
+   "round_trip_ms": 111.8
   },
   {
-   "server_ms": 100.3,
-   "parse_ms": 3.1,
-   "round_trip_ms": 118.0
+   "server_ms": 96.0,
+   "parse_ms": 2.7,
+   "round_trip_ms": 114.4
   },
   {
-   "server_ms": 83.4,
-   "parse_ms": 2.8,
-   "round_trip_ms": 99.4
+   "server_ms": 102.1,
+   "parse_ms": 3.4,
+   "round_trip_ms": 119.9
+  },
+  {
+   "server_ms": 109.2,
+   "parse_ms": 3.0,
+   "round_trip_ms": 129.6
+  },
+  {
+   "server_ms": 94.2,
+   "parse_ms": 2.3,
+   "round_trip_ms": 114.0
   }
  ]
 }

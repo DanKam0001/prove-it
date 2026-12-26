@@ -200,8 +200,8 @@ def _ref(row: dict) -> dict:
 
 
 def _card(c: dict) -> dict:
-    keep = ("id", "line", "stamp", "core_stamp", "headline", "scope", "asserts", "x", "n", "rate", "lo", "hi", "base",
-            "base_x", "base_n", "why", "reason", "what", "message", "prepare", "unit", "ms")
+    keep = ("id", "line", "call", "stamp", "core_stamp", "headline", "scope", "asserts", "x", "n", "rate", "lo", "hi",
+            "base", "base_x", "base_n", "why", "reason", "what", "message", "prepare", "unit", "ms")
     out = {k: c[k] for k in keep if k in c}
     out["reading"] = c.get("reading")
     if c.get("recent"):

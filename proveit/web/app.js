@@ -26,6 +26,15 @@ function stampClass(s) {
   }[s] || "s-error";
 }
 
+// The coach's call, in plan order: what to plan for first, what the notes got wrong second, the rest after.
+const CALL_ORDER = ["PLAN FOR IT", "WRONG", "CHANGED LATELY", "EVERY TEAM DOES IT", "CAN'T TELL YET", "CHECK THE VOD"];
+const CALL_CLASS = {
+  "PLAN FOR IT": "c-plan", "WRONG": "c-wrong", "CHANGED LATELY": "c-changed", "EVERY TEAM DOES IT": "c-every",
+  "CAN'T TELL YET": "c-tell", "CHECK THE VOD": "c-vod",
+};
+const callOf = (c) => c.call || c.stamp;
+const callRank = (c) => { const i = CALL_ORDER.indexOf(callOf(c)); return i < 0 ? CALL_ORDER.length : i; };
+
 function bar(c) {
   if (c.lo == null && c.rate == null) return "";
   const pct = (v) => `${(Math.max(0, Math.min(1, v)) * 100).toFixed(2)}%`;
@@ -60,15 +69,42 @@ function numbers(c) {
 }
 
 function cardHtml(c) {
-  const sub = c.stamp === "TRUE BUT NOT A TELL" || c.stamp === "STALE" ? `<span class="sub">${esc(c.core_stamp || "")}</span>` : "";
+  const call = callOf(c);
+  const evidence = c.stamp && c.stamp !== call ? `<span class="evidence">evidence: <b>${esc(c.stamp)}</b></span>` : "";
   let mid = `<p class="quote">“${esc(c.line)}”</p>`;
+  if (c.prepare) mid += `<p class="action">${esc(c.prepare)}</p>`;
   if (c.scope) mid += `<p class="scope">${esc(c.headline || "")} · ${esc(c.scope)}</p>`;
   if (c.why) mid += `<p class="reason">${esc(c.why)}</p>`;
   if (c.stamp === "CAN'T OBSERVE") mid += `<p class="reason">${esc(c.what || "")}: ${esc(c.reason)}.</p>`;
   if (c.stamp === "DATA ERROR") mid += `<p class="reason">${esc(c.message)}</p>`;
-  if (c.prepare) mid += `<p class="prepare">${esc(c.prepare)}</p>`;
-  return `<div class="stampcol"><span class="stamp ${stampClass(c.stamp)}">${esc(c.stamp)}</span>${sub}</div>
+  return `<div class="stampcol"><span class="call ${CALL_CLASS[call] || "c-error"}">${esc(call)}</span>${evidence}</div>
     <div>${mid}</div>${numbers(c)}`;
+}
+
+function teamOf(list) {
+  const n = {};
+  list.forEach((c) => { const t = c.team || (c.reading && c.reading.team); if (t) n[t] = (n[t] || 0) + 1; });
+  return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || "";
+}
+
+function planText(list) {
+  const team = teamOf(list);
+  const NL = "\n";
+  let t = `Game plan${team ? ` vs ${team}` : ""} (Prove It, ${list.length} line${list.length === 1 ? "" : "s"} checked)` + NL;
+  CALL_ORDER.concat(["DATA ERROR"]).forEach((call) => {
+    const these = list.filter((c) => callOf(c) === call);
+    if (!these.length) return;
+    t += NL + call + NL + these.map((c) => `- "${c.line}"` + NL + `  ${c.prepare || c.message || ""}`).join(NL) + NL;
+  });
+  return t;
+}
+
+function planHead(list) {
+  const team = teamOf(list);
+  const counts = CALL_ORDER.map((call) => [call, list.filter((c) => callOf(c) === call).length]).filter(([, n]) => n);
+  const pills = counts.map(([call, n]) => `<span class="pill ${CALL_CLASS[call]}"><b>${n}</b> ${esc(call)}</span>`).join("");
+  return `<div class="planhead"><div><h2>Game plan${team ? ` vs ${esc(team)}` : ""}</h2>` +
+    `<div class="pills">${pills}</div></div><button id="copyplan" class="ghost" type="button">Copy plan</button></div>`;
 }
 
 function renderSheet(res) {
@@ -82,7 +118,9 @@ function renderSheet(res) {
     sheet.innerHTML = '<div class="banner">No claims found in that text.</div>';
     return;
   }
-  sheet.innerHTML = "";
+  // plan order, stable within a call, so the detail view's index follows the sheet
+  cards = cards.map((c, i) => [c, i]).sort((a, b) => callRank(a[0]) - callRank(b[0]) || a[1] - b[1]).map(([c]) => c);
+  sheet.innerHTML = planHead(cards);
   cards.forEach((c, i) => {
     const b = document.createElement("button");
     b.className = "card";
@@ -90,10 +128,22 @@ function renderSheet(res) {
     b.addEventListener("click", () => openDetail(i));
     sheet.appendChild(b);
   });
+  $("copyplan").addEventListener("click", copyPlan);
   const key = document.createElement("div");
   key.className = "keyline";
   key.innerHTML = 'Bars: <i class="k-ci"></i>90% interval of the team <i class="k-tgt"></i>rate the claim asserts <i class="k-base"></i>league base rate';
   sheet.appendChild(key);
+}
+
+async function copyPlan() {
+  const text = planText(cards);
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copyplan").textContent = "Plan copied";
+  } catch (e) {
+    $("copyplan").textContent = "Copy failed";
+  }
+  setTimeout(() => { if ($("copyplan")) $("copyplan").textContent = "Copy plan"; }, 1600);
 }
 
 async function api(path, body) {

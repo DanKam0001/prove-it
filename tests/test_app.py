@@ -63,15 +63,16 @@ def test_a_paste_gets_one_stamped_card_per_claim(client, tmp_path):
     assert log[-1]["stamps"] == stamps and log[-1]["ms"] >= 0
 
 
-def test_every_stamp_says_what_to_prepare_for(client):
+def test_every_card_makes_a_call_with_one_action(client):
     out = check(client, "Alpha go B on attack.\nAlpha lurk a lot\nAlpha win the pistol round.\n"
                         "Alpha often open with the Operator.")
+    assert [c["call"] for c in out["cards"]] == ["EVERY TEAM DOES IT", "CHECK THE VOD", "CAN'T TELL YET", "WRONG"]
     p = [c["prepare"] for c in out["cards"]]
-    assert p[0].startswith("Prepare for it as for any team in the league: the league rate 0.667 (32 of 48)")
-    assert p[1] == "Prepare from VOD: lurks is in the data, but Prove It does not count it yet."
-    assert p[2] == "Prepare for either way: won in 6 of 8 rounds; the 90% interval 0.460-0.913 still contains 0.5."
-    assert p[3].startswith("Prepare instead for what the rounds show: opened with the Operator in 8 of 48 rounds "
-                           "(0.167), not at least")
+    assert p[0].startswith("No special plan: it is true (67%), but the league's 67% (32 of 48) is inside")
+    assert p[1] == "Check the VOD: lurks is in the data, but Prove It does not count it yet."
+    assert p[2] == "Can't tell yet: won in 6 of 8 rounds (75%); the 90% range 46%-91% still includes 50%."
+    assert p[3] == ("Don't plan for it: opened with the Operator in 8 of 48 rounds (17%), "
+                    "not \"often\" (at least 35%).")
 
 
 def test_no_store_is_a_data_error_card_not_a_crash(client, tmp_path, monkeypatch):

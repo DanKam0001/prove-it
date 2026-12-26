@@ -1,9 +1,12 @@
 # Prove It
 
-Coaches' scouting hunches, fact-checked on real GRID rounds: rate, n, 90% interval and league base rate per claim.
-Thin Game Changers samples get "too few rounds", not a guess.
+Paste your scouting notes. Get back a checked game plan.
 
-Paste a scouting doc. Every line becomes a claim and every claim gets a stamped card. The card shows the rate, n,
+Every line of the notes is counted on real GRID pro VALORANT rounds, compared with the league, and comes back as a
+call: **PLAN FOR IT**, **WRONG**, **CAN'T TELL YET** or **CHECK THE VOD**, each with a one-line action built from its
+own numbers. Thin Game Changers samples get "can't tell yet", not a guess.
+
+Every line becomes a claim and every claim gets a card. The card shows the rate, n,
 the 90% Wilson interval, the league's base rate for the same thing, the SQL that counted it, and one tile per round
 behind it. Prove It checks claims; it does not write them. When the data cannot see something, it says so instead
 of guessing.
@@ -16,13 +19,13 @@ Every number in this file comes from [proof_results/SUMMARY.md](proof_results/SU
 The sheet opens with a scouting doc about G2 Esports. Checked through the app's own `/api/check` route
 ([demo.json](proof_results/demo.json)):
 
-| Line | Stamp | x of n | Rate | 90% interval | League rate |
-|---|---|---:|---:|---:|---:|
-| They are strong on defense. | SUPPORTED | 442 of 760 rounds | 0.582 | 0.552-0.611 | 0.491 (3327 of 6775) |
-| They are strong on Ascent. | SUPPORTED | 11 of 12 maps | 0.917 | 0.699-0.981 | 0.500 (26 of 52) |
-| They go B after winning the pistol on attack. | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
-| They win most pistol rounds against Cloud9. | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
-| They love to fake A before hitting B. | CAN'T OBSERVE | | | | not in the data |
+| Line | Call | Stamp | x of n | Rate | 90% interval | League rate |
+|---|---|---|---:|---:|---:|---:|
+| They are strong on defense. | PLAN FOR IT | SUPPORTED | 442 of 760 rounds | 0.582 | 0.552-0.611 | 0.491 (3327 of 6775) |
+| They are strong on Ascent. | PLAN FOR IT | SUPPORTED | 11 of 12 maps | 0.917 | 0.699-0.981 | 0.500 (26 of 52) |
+| They go B after winning the pistol on attack. | WRONG | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
+| They win most pistol rounds against Cloud9. | CAN'T TELL YET | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
+| They love to fake A before hitting B. | CHECK THE VOD | CAN'T OBSERVE | | | | not in the data |
 
 10 of 14 looks like "most", but the interval still reaches below half, so the card refuses to call it. A fake is a
 plan, and GRID records what happened, not what a team meant.
@@ -45,9 +48,12 @@ code reads a threshold from. The values in force ([rules.json](proof_results/rul
   and roles only).
 - A stopped store or bad SQL gives a **DATA ERROR** card with the message, never a blank page.
 
-Every card ends with a line built from its own numbers, no model involved: "Prepare for it", "Prepare instead for
-what the rounds show: planted B in 12 of 34 rounds (0.353), not at least 0.5 (usually)", "Prepare for either way",
-or, for CAN'T OBSERVE, "Prepare from VOD".
+Each stamp maps to a coach's call: SUPPORTED is **PLAN FOR IT**, CONTRADICTED is **WRONG**, TRUE BUT NOT A TELL is
+**EVERY TEAM DOES IT**, STALE is **CHANGED LATELY**, TOO FEW ROUNDS is **CAN'T TELL YET** and CAN'T OBSERVE is
+**CHECK THE VOD**. The sheet lists the calls in that order, as a game plan, and "Copy plan" puts it on the clipboard.
+Every card's action is built from its own numbers, no model involved: "Plan for it: won in 442 of 760 rounds (58%),
+against the league's 49% (3327 of 6775)", "Don't plan for it: planted B in 12 of 34 rounds (35%), not "usually" (at
+least 50%)", "Can't tell yet", or "Check the VOD".
 
 What it can count: wins by side, map and half; map wins; pistol, post-pistol (anti-eco) and bonus rounds after a
 pistol win or loss; rounds after a round win, a round loss or the team's own eco; plant site and plant timing; first

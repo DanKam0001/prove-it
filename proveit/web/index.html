@@ -10,24 +10,24 @@
 <header>
   <div class="brand">
     <h1>Prove It</h1>
-    <p class="tagline">Coaches' scouting hunches, fact-checked on real GRID rounds: rate, n, 90% interval and league
-      base rate per claim. Thin Game Changers samples get 'too few rounds', not a guess.</p>
-    <a class="navlink" href="eval.html">How well it reads claims: the eval &rarr;</a>
+    <p class="tagline">Paste your scouting notes. Get back a checked game plan: every line is counted on real GRID pro
+      VALORANT rounds and compared with the league, then told what to plan for.</p>
+    <a class="navlink" href="eval.html">How well it reads notes: the eval &rarr;</a>
   </div>
-  <ul class="legend" aria-label="Stamps">
-    <li><span class="stamp s-supported">SUPPORTED</span>the whole 90% interval clears the claimed rate</li>
-    <li><span class="stamp s-contradicted">CONTRADICTED</span>the whole interval misses it</li>
-    <li><span class="stamp s-toofew">TOO FEW ROUNDS</span>under 8 rounds, or the interval straddles it</li>
-    <li><span class="stamp s-cant">CAN'T OBSERVE</span>the data does not record it</li>
+  <ul class="legend" aria-label="Calls">
+    <li><span class="call c-plan">PLAN FOR IT</span>the rounds back it, clear of the league</li>
+    <li><span class="call c-wrong">WRONG</span>the rounds say the opposite</li>
+    <li><span class="call c-tell">CAN'T TELL YET</span>too few rounds to call it</li>
+    <li><span class="call c-vod">CHECK THE VOD</span>the data does not record it</li>
   </ul>
 </header>
 
 <main>
   <section class="paste">
-    <label for="doc">Paste a scouting doc, one claim per line</label>
+    <label for="doc">Your scouting notes, one line per hunch</label>
     <textarea id="doc" spellcheck="false" placeholder="Cloud9 go B after winning the pistol on attack."></textarea>
     <div class="row">
-      <button id="check" class="primary">Check</button>
+      <button id="check" class="primary">Check my plan</button>
       <button id="example" class="ghost">Load example</button>
       <button id="second-act" class="ghost" hidden>Load the LLM report</button>
       <span id="timer" class="timer" aria-live="polite"></span>
@@ -37,8 +37,8 @@
   </section>
 
   <section id="sheet" class="sheet" aria-live="polite">
-    <p class="empty">Paste lines and press Check. Each claim gets a stamp, the rounds it was counted on, and the
-      league rate for the same query.</p>
+    <p class="empty">Paste notes and press Check my plan. Each line comes back as a call (plan for it, wrong, can't
+      tell yet), with the rounds it was counted on and the league rate for the same query.</p>
   </section>
 
   <section id="detail" class="detail" hidden>

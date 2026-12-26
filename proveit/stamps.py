@@ -13,6 +13,21 @@ NOT_A_TELL = "TRUE BUT NOT A TELL"
 STALE = "STALE"
 LEGEND = (SUPPORTED, CONTRADICTED, TOO_FEW, CANT)
 
+# The coach's call: the same verdict in game-plan words. The stamp stays on the card as the evidence.
+PLAN = "PLAN FOR IT"
+WRONG = "WRONG"
+EVERY_TEAM = "EVERY TEAM DOES IT"
+CHANGED = "CHANGED LATELY"
+CANT_TELL = "CAN'T TELL YET"
+VOD = "CHECK THE VOD"
+CALL = {SUPPORTED: PLAN, CONTRADICTED: WRONG, NOT_A_TELL: EVERY_TEAM, STALE: CHANGED, TOO_FEW: CANT_TELL, CANT: VOD}
+CALL_ORDER = (PLAN, WRONG, CHANGED, EVERY_TEAM, CANT_TELL, VOD)
+
+
+def call(stamp: str) -> str:
+    """The call for a stamp; a stamp with no call (a data error) is its own call."""
+    return CALL.get(stamp, stamp)
+
 
 def wilson(x: int, n: int, z: float) -> tuple[float, float]:
     p = x / n

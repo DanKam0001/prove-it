@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.second_act (POST /api/check)",
- "made_at": "2026-12-24T14:57:16+00:00",
+ "made_at": "2026-12-26T17:31:26+00:00",
  "model": "claude-sonnet-5-5",
  "generated_on": "2026-12-08",
  "how": "made elsewhere from prompt.txt, pasted into a file and frozen with --freeze",
@@ -15,10 +15,11 @@
   {
    "id": "on-attack-cloud9-favors-fast-coordinated-4e45b3",
    "line": "On attack, Cloud9 favors fast, coordinated executes with flash and smoke support over slow defaults, so expect an early site hit within the first 30 seconds, and a late-round reset or fake only when the first look is denied.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "fakes",
-   "prepare": "Prepare from VOD: the data cannot show fakes.",
+   "prepare": "Check the VOD: the data cannot show fakes.",
    "reading": {
     "observable": false,
     "reason": "not in the data",
@@ -28,10 +29,11 @@
   {
    "id": "on-defense-they-play-a-standard-anchored-6993cf",
    "line": "On defense, they play a standard anchored setup with one or two aggressive early-info plays, then rotate and retake with grouped utility instead of holding every post to the death.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "playstyle",
-   "prepare": "Prepare from VOD: the data cannot show playstyle.",
+   "prepare": "Check the VOD: the data cannot show playstyle.",
    "reading": {
     "observable": false,
     "reason": "not in the data",
@@ -41,10 +43,11 @@
   {
    "id": "they-split-their-attack-between-both-sit-2478bb",
    "line": "They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "an even split between sites (name one site and a rate instead)",
-   "prepare": "Prepare from VOD: an even split between sites (name one site and a rate instead) is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: an even split between sites (name one site and a rate instead) is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -54,10 +57,11 @@
   {
    "id": "they-split-their-attack-between-both-sit-2478bb-2",
    "line": "They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "mid control",
-   "prepare": "Prepare from VOD: mid control is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: mid control is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -67,10 +71,11 @@
   {
    "id": "they-split-their-attack-between-both-sit-2478bb-3",
    "line": "They split their attack between both sites with no strong lean, and A-site and B-site executes both come off the same mid-control looks, so prepare to defend a late rotate rather than commit early.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "rotations",
-   "prepare": "Prepare from VOD: rotations is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: rotations is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -80,10 +85,11 @@
   {
    "id": "on-defense-they-stack-a-or-b-in-short-bu-0c6c85",
    "line": "On defense, they stack A or B in short bursts when they are up on economy, so treat any round after two straight wins as a likely stack and avoid predictable rotations.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "stacks",
-   "prepare": "Prepare from VOD: stacks is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: stacks is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -93,10 +99,11 @@
   {
    "id": "on-defense-they-stack-a-or-b-in-short-bu-0c6c85-2",
    "line": "On defense, they stack A or B in short bursts when they are up on economy, so treat any round after two straight wins as a likely stack and avoid predictable rotations.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "rotations",
-   "prepare": "Prepare from VOD: rotations is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: rotations is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -106,10 +113,11 @@
   {
    "id": "on-pistol-rounds-they-favor-a-coordinate-7a7fcc",
    "line": "On pistol rounds, they favor a coordinated fast hit with full utility, often a quick execute on the site they showed on the previous half, so buy armor, play for trades, and be ready to retake.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "pace (fast hits and default rounds)",
-   "prepare": "Prepare from VOD: pace (fast hits and default rounds) is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: pace (fast hits and default rounds) is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -119,10 +127,11 @@
   {
    "id": "on-pistol-rounds-they-favor-a-coordinate-7a7fcc-2",
    "line": "On pistol rounds, they favor a coordinated fast hit with full utility, often a quick execute on the site they showed on the previous half, so buy armor, play for trades, and be ready to retake.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "trades",
-   "prepare": "Prepare from VOD: trades is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: trades is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -132,10 +141,11 @@
   {
    "id": "after-winning-pistol-they-convert-the-fo-358b52",
    "line": "After winning pistol, they convert the follow-up round with a full-buy-style aggressive push, and after losing it they usually take a disciplined eco and save for the third round rather than force.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "playstyle",
-   "prepare": "Prepare from VOD: the data cannot show playstyle.",
+   "prepare": "Check the VOD: the data cannot show playstyle.",
    "reading": {
     "observable": false,
     "reason": "not in the data",
@@ -145,10 +155,11 @@
   {
    "id": "they-run-disciplined-economy-saving-afte-dfbc2a",
    "line": "They run disciplined economy, saving after a lost round and rarely force-buying on a partial budget, so a lost pistol and eco usually means a bonus-round full buy from them.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "playstyle",
-   "prepare": "Prepare from VOD: the data cannot show playstyle.",
+   "prepare": "Check the VOD: the data cannot show playstyle.",
    "reading": {
     "observable": false,
     "reason": "not in the data",
@@ -158,10 +169,11 @@
   {
    "id": "their-force-buys-are-coordinated-pushes-4ae0cf",
    "line": "Their force buys are coordinated pushes that rely on stacked flashes and close-range pressure at a single site, so hold angles that punish fast, tight entries rather than stand in the open.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "stacks",
-   "prepare": "Prepare from VOD: stacks is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: stacks is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -171,6 +183,7 @@
   {
    "id": "their-agent-picks-are-conventional-and-b-7cf998",
    "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "call": "EVERY TEAM DOES IT",
    "stamp": "TRUE BUT NOT A TELL",
    "core_stamp": "SUPPORTED",
    "headline": "Used a flash in 783 of 961 rounds",
@@ -185,9 +198,9 @@
    "base_x": 9054,
    "base_n": 11080,
    "why": "the whole interval is at or above 0.5",
-   "prepare": "Prepare for it as for any team in the league: the league rate 0.817 (9054 of 11080) is inside this team's interval 0.793-0.834, so it says little about this team.",
+   "prepare": "No special plan: it is true (81%), but the league's 82% (9054 of 11080) is inside this team's 90% range 79%-83%, so plan for it as for any team.",
    "unit": "round",
-   "ms": 261.9,
+   "ms": 283.5,
    "reading": {
     "observable": true,
     "team": "Cloud9",
@@ -6000,10 +6013,11 @@
   {
    "id": "their-agent-picks-are-conventional-and-b-7cf998-2",
    "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "trades",
-   "prepare": "Prepare from VOD: trades is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: trades is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -6013,10 +6027,11 @@
   {
    "id": "their-agent-picks-are-conventional-and-b-7cf998-3",
    "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "in the data, no detector yet",
    "what": "setups",
-   "prepare": "Prepare from VOD: setups is in the data, but Prove It does not count it yet.",
+   "prepare": "Check the VOD: setups is in the data, but Prove It does not count it yet.",
    "reading": {
     "observable": false,
     "reason": "in the data, no detector yet",
@@ -6026,10 +6041,11 @@
   {
    "id": "their-agent-picks-are-conventional-and-b-7cf998-4",
    "line": "Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "mid-round decisions",
-   "prepare": "Prepare from VOD: the data cannot show mid-round decisions.",
+   "prepare": "Check the VOD: the data cannot show mid-round decisions.",
    "reading": {
     "observable": false,
     "reason": "not in the data",
@@ -6039,10 +6055,11 @@
   {
    "id": "on-maps-they-are-most-comfortable-on-the-33ec70",
    "line": "On maps, they are most comfortable on the ones that reward mid control and fast site takes and weakest on the ones that demand slow, patient play, so ban toward their strengths and make them play longer rounds on the others.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "map bans",
-   "prepare": "Prepare from VOD: the data cannot show map bans.",
+   "prepare": "Check the VOD: the data cannot show map bans.",
    "reading": {
     "observable": false,
     "reason": "not in the data",

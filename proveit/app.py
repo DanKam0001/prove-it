@@ -66,7 +66,12 @@ def claim_id(line: str, k: int = 0) -> str:
 
 
 def card(cid: str, line: str, reading: dict, sql: str | None = None, con=None) -> dict:
-    """One card. Never raises: a failure becomes a DATA ERROR card with the reason in words."""
+    """One card with its coach's call (PLAN FOR IT, WRONG, ...). Never raises: a failure is a DATA ERROR card."""
+    out = _card(cid, line, reading, sql, con)
+    return {**out, "call": stamps.call(out["stamp"])}
+
+
+def _card(cid: str, line: str, reading: dict, sql: str | None = None, con=None) -> dict:
     out = {"id": cid, "line": line, "reading": reading}
     rules = load_rules()
     if not reading.get("observable", True):
@@ -120,7 +125,7 @@ def check_text(text: str) -> dict:
                 cid = claim_id(item["line"], k)
                 # without the store no team name is known, so "no team named" is the store's fault too
                 if con is None and (r.get("observable", True) or r.get("reason") == "no team named"):
-                    cards.append({"id": cid, "line": item["line"], "reading": r, "stamp": DATA_ERROR,
+                    cards.append({"id": cid, "line": item["line"], "reading": r, "stamp": DATA_ERROR, "call": DATA_ERROR,
                                   "message": store_error, "sql": _safe_sql(r) if r.get("observable", True) else ""})
                 else:
                     cards.append(card(cid, item["line"], r, con=con))

@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-24T14:57:04+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-26T17:31:10+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -112,9 +112,9 @@ Written by claude-sonnet-5-5 on 2026-12-08 from `eval/second_act/prompt.txt` (ma
 
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 376.8 ms.
-- First Check of the 6-line doc: 107.4 ms in the server, 123.6 ms round trip.
-- Next 10 Checks: median 84.3 ms in the server (max 100.3 ms), median 100.6 ms round trip.
+- Start-up (name tables and grammar): 445.9 ms.
+- First Check of the 6-line doc: 127.6 ms in the server, 144.6 ms round trip.
+- Next 10 Checks: median 92.2 ms in the server (max 109.2 ms), median 110.8 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -126,8 +126,8 @@ The grammar was written with these lines in view: this is a development set, not
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
 - Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
-- Cold run (parse + check every line): 3.106 s; this run used the cache: 0.01 s.
+- Cold run (parse + check every line): 3.568 s; this run was cold: 4.038 s.
 
 ## Tests (tests.json)
 
-`201 passed in 8.02s` (exit code 0).
+`201 passed in 9.02s` (exit code 0).

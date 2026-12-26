@@ -1,12 +1,13 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
- "made_at": "2026-12-24T14:57:15+00:00",
+ "made_at": "2026-12-26T17:31:26+00:00",
  "doc": "# G2 Esports\n- They are strong on defense.\n- They are strong on Ascent.\n- They go B after winning the pistol on attack.\n- They win most pistol rounds against Cloud9.\n- They love to fake A before hitting B.\n",
  "error": null,
  "cards": [
   {
    "id": "they-are-strong-on-defense-45bbe4",
    "line": "They are strong on defense.",
+   "call": "PLAN FOR IT",
    "stamp": "SUPPORTED",
    "core_stamp": "SUPPORTED",
    "headline": "Won in 442 of 760 rounds",
@@ -21,9 +22,9 @@
    "base_x": 3327,
    "base_n": 6775,
    "why": "the whole interval is above the league rate",
-   "prepare": "Prepare for it: won in 442 of 760 rounds, 90% interval 0.552-0.611.",
+   "prepare": "Plan for it: won in 442 of 760 rounds (58%), against the league's 49% (3327 of 6775).",
    "unit": "round",
-   "ms": 43.9,
+   "ms": 51.6,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4683,6 +4684,7 @@
   {
    "id": "they-are-strong-on-ascent-f37c30",
    "line": "They are strong on Ascent.",
+   "call": "PLAN FOR IT",
    "stamp": "SUPPORTED",
    "core_stamp": "SUPPORTED",
    "headline": "Won the map in 11 of 12 maps",
@@ -4697,9 +4699,9 @@
    "base_x": 26,
    "base_n": 52,
    "why": "the whole interval is above the league rate",
-   "prepare": "Prepare for it: won the map in 11 of 12 maps, 90% interval 0.699-0.981.",
+   "prepare": "Plan for it: won the map in 11 of 12 maps (92%), against the league's 50% (26 of 52).",
    "unit": "map",
-   "ms": 6.2,
+   "ms": 6.0,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -4809,6 +4811,7 @@
   {
    "id": "they-go-b-after-winning-the-pistol-on-at-a2a1af",
    "line": "They go B after winning the pistol on attack.",
+   "call": "WRONG",
    "stamp": "CONTRADICTED",
    "core_stamp": "CONTRADICTED",
    "headline": "Planted B in 12 of 34 rounds",
@@ -4823,9 +4826,9 @@
    "base_x": 113,
    "base_n": 290,
    "why": "the whole interval is below 0.5",
-   "prepare": "Prepare instead for what the rounds show: planted B in 12 of 34 rounds (0.353), not at least 0.5 (usually).",
+   "prepare": "Don't plan for it: planted B in 12 of 34 rounds (35%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 18.7,
+   "ms": 18.2,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5131,6 +5134,7 @@
   {
    "id": "they-win-most-pistol-rounds-against-clou-8c8a75",
    "line": "They win most pistol rounds against Cloud9.",
+   "call": "CAN'T TELL YET",
    "stamp": "TOO FEW ROUNDS",
    "core_stamp": "TOO FEW ROUNDS",
    "headline": "Won in 10 of 14 rounds",
@@ -5145,9 +5149,9 @@
    "base_x": 42,
    "base_n": 90,
    "why": "the interval still straddles 0.5",
-   "prepare": "Prepare for either way: won in 10 of 14 rounds; the 90% interval 0.494-0.865 still contains 0.5.",
+   "prepare": "Can't tell yet: won in 10 of 14 rounds (71%); the 90% range 49%-86% still includes 50%.",
    "unit": "round",
-   "ms": 8.2,
+   "ms": 8.3,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5307,10 +5311,11 @@
   {
    "id": "they-love-to-fake-a-before-hitting-b-425e23",
    "line": "They love to fake A before hitting B.",
+   "call": "CHECK THE VOD",
    "stamp": "CAN'T OBSERVE",
    "reason": "not in the data",
    "what": "fakes",
-   "prepare": "Prepare from VOD: the data cannot show fakes.",
+   "prepare": "Check the VOD: the data cannot show fakes.",
    "reading": {
     "observable": false,
     "reason": "not in the data",

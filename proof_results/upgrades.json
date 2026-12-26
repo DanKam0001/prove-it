@@ -1,12 +1,13 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
- "made_at": "2026-12-24T14:57:16+00:00",
+ "made_at": "2026-12-26T17:31:26+00:00",
  "doc": "# G2 Esports\n- Their Sova recons early on attack.\n- They smoke in the buy phase on defense.\n- Their Viper mollies after the plant.\n- They force after losing a round.\n- They get a lot of thrifties.\n",
  "error": null,
  "cards": [
   {
    "id": "their-sova-recons-early-on-attack-85342a",
    "line": "Their Sova recons early on attack.",
+   "call": "PLAN FOR IT",
    "stamp": "SUPPORTED",
    "core_stamp": "SUPPORTED",
    "headline": "Their Sova used Recon Bolt in the first 20 s in 141 of 169 rounds",
@@ -21,9 +22,9 @@
    "base_x": 2061,
    "base_n": 2741,
    "why": "the whole interval is at or above 0.5",
-   "prepare": "Prepare for it: their Sova used Recon Bolt in the first 20 s in 141 of 169 rounds, 90% interval 0.782-0.876.",
+   "prepare": "Plan for it: their Sova used Recon Bolt in the first 20 s in 141 of 169 rounds (83%), against the league's 75% (2061 of 2741).",
    "unit": "round",
-   "ms": 96.6,
+   "ms": 114.2,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -1118,6 +1119,7 @@
   {
    "id": "they-smoke-in-the-buy-phase-on-defense-17193b",
    "line": "They smoke in the buy phase on defense.",
+   "call": "WRONG",
    "stamp": "CONTRADICTED",
    "core_stamp": "CONTRADICTED",
    "headline": "Used a smoke in the buy phase in 242 of 760 rounds",
@@ -1132,9 +1134,9 @@
    "base_x": 2189,
    "base_n": 6775,
    "why": "the whole interval is below 0.5",
-   "prepare": "Prepare instead for what the rounds show: used a smoke in the buy phase in 242 of 760 rounds (0.318), not at least 0.5 (usually).",
+   "prepare": "Don't plan for it: used a smoke in the buy phase in 242 of 760 rounds (32%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 243.0,
+   "ms": 288.2,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5805,6 +5807,7 @@
   {
    "id": "their-viper-mollies-after-the-plant-8da70a",
    "line": "Their Viper mollies after the plant.",
+   "call": "WRONG",
    "stamp": "CONTRADICTED",
    "core_stamp": "CONTRADICTED",
    "headline": "Their Viper used Snake Bite after the plant in 17 of 241 rounds",
@@ -5819,9 +5822,9 @@
    "base_x": 247,
    "base_n": 2196,
    "why": "the whole interval is below 0.5",
-   "prepare": "Prepare instead for what the rounds show: their Viper used Snake Bite after the plant in 17 of 241 rounds (0.071), not at least 0.5 (usually).",
+   "prepare": "Don't plan for it: their Viper used Snake Bite after the plant in 17 of 241 rounds (7%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 113.6,
+   "ms": 115.8,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -7343,6 +7346,7 @@
   {
    "id": "they-force-after-losing-a-round-63a862",
    "line": "They force after losing a round.",
+   "call": "WRONG",
    "stamp": "CONTRADICTED",
    "core_stamp": "CONTRADICTED",
    "headline": "Were on a semi-eco/semi-buy in 205 of 596 rounds",
@@ -7357,9 +7361,9 @@
    "base_x": 2031,
    "base_n": 6021,
    "why": "the whole interval is below 0.5",
-   "prepare": "Prepare instead for what the rounds show: were on a semi-eco/semi-buy in 205 of 596 rounds (0.344), not at least 0.5 (usually).",
+   "prepare": "Don't plan for it: were on a semi-eco/semi-buy in 205 of 596 rounds (34%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 40.3,
+   "ms": 47.4,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -11040,6 +11044,7 @@
   {
    "id": "they-get-a-lot-of-thrifties-7f18fc",
    "line": "They get a lot of thrifties.",
+   "call": "CAN'T TELL YET",
    "stamp": "TOO FEW ROUNDS",
    "core_stamp": "TOO FEW ROUNDS",
    "headline": "Won in 23 of 81 rounds",
@@ -11054,9 +11059,9 @@
    "base_x": 142,
    "base_n": 713,
    "why": "the interval still straddles 0.35",
-   "prepare": "Prepare for either way: won in 23 of 81 rounds; the 90% interval 0.210-0.372 still contains 0.35.",
+   "prepare": "Can't tell yet: won in 23 of 81 rounds (28%); the 90% range 21%-37% still includes 35%.",
    "unit": "round",
-   "ms": 23.2,
+   "ms": 24.4,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
