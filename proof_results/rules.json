@@ -1,7 +1,7 @@
 {
  "made_by": "python -m proveit.proof",
- "made_at": "2026-12-26T18:12:37+00:00",
- "rules_sha256": "4fb10103674ba20b01bdb7a61899bc6f4d077cf21145cd65cb15e4756bb7e188",
+ "made_at": "2026-12-26T18:18:12+00:00",
+ "rules_sha256": "8798bad91c1c1991451a025f5c6182d64948457b7960af136f30b57cb45af05f",
  "sample_floor": 8,
  "interval_z": 1.6448536269514722,
  "interval_level": 0.9,

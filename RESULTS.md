@@ -32,13 +32,13 @@ comparisons on the real store gave 0 mismatches.
 
 | Call, frozen before the series | Lines | Held next series | The same lines on any team |
 |---|---:|---:|---:|
-| PLAN FOR IT | 2258 | 1685/2258 (74.6%) | 64% |
+| PLAN FOR IT | 2048 | 1501/2048 (73.3%) | 61% |
 | WRONG | 10415 | 1409/10415 (13.5%) | 15% |
 | CHANGED LATELY | 12 | 7/12 (58.3%) | 63% |
-| EVERY TEAM DOES IT | 2673 | 2415/2673 (90.3%) | 90% |
+| EVERY TEAM DOES IT | 2883 | 2599/2883 (90.1%) | 90% |
 | CAN'T TELL YET | 12666 | 6180/12666 (48.8%) | 49% |
 
-PLAN FOR IT lines said 71% on average when frozen and the next series gave 66% (1355 lines with a rate): a small
+PLAN FOR IT lines said 72% on average when frozen and the next series gave 65% (1145 lines with a rate): a small
 shrink toward the league, as expected. WRONG adds little beyond the line itself (13.5% vs 15%): it flags lines that
 are wrong for nearly every team. The per-line table is in [SUMMARY.md](proof_results/SUMMARY.md). Published pundit
 lines from the eval set: 33 scorable, 24 CAN'T TELL YET on the day, 7 firm calls of which 3 held as called; too few

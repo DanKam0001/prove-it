@@ -132,8 +132,9 @@ rate `b` is the same query over every team in the leagues the team's rounds come
 4. Claim "about v": `v` inside `[lo, hi]` -> **SUPPORTED**; otherwise **CONTRADICTED**.
 5. Claim "above the league": `lo > b` -> **SUPPORTED**; `hi < b` -> **CONTRADICTED**; otherwise **TOO FEW ROUNDS**.
    "Below the league" is the mirror image.
-6. A SUPPORTED threshold claim whose 90% interval also contains `b` becomes **TRUE BUT NOT A TELL**: the habit is real
-   but every team in the league does it about as often, so it tells a coach nothing about this opponent. (The league's
+6. A SUPPORTED threshold claim whose 90% interval also contains `b`, or sits below `b` on the claim's own side (for
+   "at least t": `b >= lo`; for "at most t": `b <= hi`), becomes **TRUE BUT NOT A TELL**: the habit is real but
+   every team in the league does it about as often or more, so it tells a coach nothing about this opponent. (The league's
    own interval is so narrow, with thousands of rounds, that testing the team's rate against it would almost never fire;
    testing the league rate against the team's interval asks the useful question.)
 7. **STALE**: the same claim is checked again on the team's last `recent_days` days of data (counted back from the

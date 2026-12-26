@@ -171,3 +171,18 @@ def test_closed_up_rounds_keep_their_own_players(con):
 def test_wilson_matches_a_known_value():
     lo, hi = stamps.wilson(32, 48, load_rules().z)
     assert (round(lo, 3), round(hi, 3)) == (0.549, 0.767)
+
+
+@pytest.mark.parametrize("op,lo,hi,base,want", [
+    ("at_least", 0.65, 0.85, 0.75, True),    # the league inside the team's range
+    ("at_least", 0.65, 0.85, 0.87, True),    # the league does it more often: true, but not this team's habit
+    ("at_least", 0.65, 0.85, 0.55, False),   # clear of the league: a tell
+    ("at_most", 0.05, 0.15, 0.10, True),
+    ("at_most", 0.05, 0.15, 0.03, True),     # the league does it even less often
+    ("at_most", 0.05, 0.15, 0.30, False),
+    ("at_least", 0.65, 0.85, None, False),
+])
+def test_true_but_not_a_tell_when_the_league_does_it_at_least_as_often(op, lo, hi, base, want):
+    assert stamps.not_a_tell(lo, hi, {"op": op}, base) is want
+    assert stamps.final(stamps.SUPPORTED, lo, hi, {"op": op}, base, None) == (stamps.NOT_A_TELL if want
+                                                                              else stamps.SUPPORTED)

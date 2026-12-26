@@ -42,12 +42,12 @@ before each series (the team's and the league's), then counts the same line on t
 
 | Call, frozen before the series | Lines | Held next series | The same lines on any team |
 |---|---:|---:|---:|
-| PLAN FOR IT | 2258 | 1685 (74.6%) | 64% |
+| PLAN FOR IT | 2048 | 1501 (73.3%) | 61% |
 | WRONG | 10415 | 1409 (13.5%) | 15% |
-| EVERY TEAM DOES IT | 2673 | 2415 (90.3%) | 90% |
+| EVERY TEAM DOES IT | 2883 | 2599 (90.1%) | 90% |
 | CAN'T TELL YET | 12666 | 6180 (48.8%) | 49% |
 
-- **PLAN FOR IT is the call that carries information.** Those lines held on the next series 75% of the time, 11
+- **PLAN FOR IT is the call that carries information.** Those lines held on the next series 73% of the time, 12
   points above the same lines on any team. The biggest gains: first kill on attack 60% vs 41%, strong on defense 68%
   vs 52%, strong on attack 64% vs 50%, first kill on defense 78% vs 65%, pistol rounds 77% vs 66%.
 - **WRONG says "drop this line", not "this team is unusual".** It mostly catches lines that are wrong for nearly every

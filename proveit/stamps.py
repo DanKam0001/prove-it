@@ -79,9 +79,17 @@ def core(x: int, n: int, claim: dict, base: float | None, rules: Rules) -> tuple
     return TOO_FEW, lo, hi, "the interval still contains the league rate"
 
 
+def not_a_tell(lo, hi, claim: dict, base: float | None) -> bool:
+    """A threshold claim that holds, where the league does it at least as often: the league rate is inside the team's
+    interval or beyond it on the claim's own side (at or above lo for "at least", at or below hi for "at most")."""
+    if base is None:
+        return False
+    return (claim["op"] == "at_least" and base >= lo) or (claim["op"] == "at_most" and base <= hi)
+
+
 def final(stamp: str, lo, hi, claim: dict, base: float | None, recent_stamp: str | None) -> str:
     out = stamp
-    if stamp == SUPPORTED and claim["op"] in ("at_least", "at_most") and base is not None and lo <= base <= hi:
+    if stamp == SUPPORTED and not_a_tell(lo, hi, claim, base):
         out = NOT_A_TELL
     if recent_stamp is not None and {stamp, recent_stamp} == {SUPPORTED, CONTRADICTED}:
         out = STALE

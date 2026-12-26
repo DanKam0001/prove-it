@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (proveit.forward)",
- "made_at": "2026-12-26T18:12:30+00:00",
+ "made_at": "2026-12-26T18:18:05+00:00",
  "rule": "Frozen on the rounds played before the day, the team's and the league's; counted on the next series alone. Held = the next series' rate is on the line's own side: at least the word's rate for usually/always, at most it for rarely/never, above (below) the frozen league rate for strong (weak).",
  "sheet_lines": [
   "They go A on attack.",
@@ -23,7 +23,7 @@
   "They force buy after losing the pistol.",
   "They save after losing the pistol."
  ],
- "headline": "1685 of 2258 PLAN FOR IT lines held next series (75%; the same lines on any team held 64%); raw hunches held 11696 of 28024 (42%); lines called WRONG held 1409 of 10415 (14%)",
+ "headline": "1501 of 2048 PLAN FOR IT lines held next series (73%; the same lines on any team held 61%); raw hunches held 11696 of 28024 (42%); lines called WRONG held 1409 of 10415 (14%)",
  "public_headline": "2 of 4 PLAN FOR IT lines held next series (50%); raw hunches held 19 of 33 (58%); lines called WRONG held 2 of 3 (67%)",
  "sheet": {
   "lines": 19,
@@ -36,10 +36,10 @@
   },
   "by_call": {
    "PLAN FOR IT": {
-    "lines": 2258,
-    "held": 1685,
-    "share": 0.746,
-    "same_lines": 0.64
+    "lines": 2048,
+    "held": 1501,
+    "share": 0.733,
+    "same_lines": 0.61
    },
    "WRONG": {
     "lines": 10415,
@@ -54,10 +54,10 @@
     "same_lines": 0.634
    },
    "EVERY TEAM DOES IT": {
-    "lines": 2673,
-    "held": 2415,
-    "share": 0.903,
-    "same_lines": 0.901
+    "lines": 2883,
+    "held": 2599,
+    "share": 0.901,
+    "same_lines": 0.904
    },
    "CAN'T TELL YET": {
     "lines": 12666,
@@ -67,14 +67,14 @@
    }
   },
   "calls_right": {
-   "lines": 12673,
-   "held": 10691,
-   "share": 0.844
+   "lines": 12463,
+   "held": 10507,
+   "share": 0.843
   },
   "plan_said_vs_next": {
-   "lines": 1355,
-   "said": 0.714,
-   "next": 0.661
+   "lines": 1145,
+   "said": 0.717,
+   "next": 0.647
   },
   "per_line": [
    {
@@ -175,9 +175,9 @@
      "share": 0.934
     },
     "plan": {
-     "lines": 102,
-     "held": 101,
-     "share": 0.99
+     "lines": 84,
+     "held": 83,
+     "share": 0.988
     },
     "wrong": {
      "lines": 0,
@@ -337,9 +337,9 @@
      "share": 0.907
     },
     "plan": {
-     "lines": 315,
-     "held": 289,
-     "share": 0.917
+     "lines": 213,
+     "held": 205,
+     "share": 0.962
     },
     "wrong": {
      "lines": 9,
@@ -409,9 +409,9 @@
      "share": 0.96
     },
     "plan": {
-     "lines": 156,
-     "held": 147,
-     "share": 0.942
+     "lines": 66,
+     "held": 65,
+     "share": 0.985
     },
     "wrong": {
      "lines": 0,

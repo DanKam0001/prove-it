@@ -151,8 +151,10 @@ def prepare(r: dict, v: dict, rules) -> str:
             return f"Don't plan for it: {h}{rate}, {'below' if op == 'above_league' else 'above'} {league}."
         return f"Don't plan for it: {h}{rate}, not {_wanted(r['claim'], rules)}."
     if st == stamps.NOT_A_TELL:
-        return (f"No special plan: it is true{rate}, but {league} is inside this team's 90% range "
-                f"{_pct(v['lo'])}-{_pct(v['hi'])}, so plan for it as for any team.")
+        inside = v["lo"] <= v["base"] <= v["hi"]
+        return (f"No special plan: it is true{rate}, but {league} is "
+                f"{'inside' if inside else 'beyond'} this team's 90% range {_pct(v['lo'])}-{_pct(v['hi'])}, so plan "
+                "for it as for any team.")
     if st == stamps.STALE:
         rc = v["recent"]
         return (f"Plan from the last {rules.recent_days} days: {rc['x']} of {rc['n']} {unit} since {rc['since']}, "

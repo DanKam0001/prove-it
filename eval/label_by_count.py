@@ -402,8 +402,10 @@ def label(h: dict, data: dict, meta: dict, rules: dict) -> dict:
     base = bx / bn if bn else None
     stamp, lo, hi = core_stamp(x, n, h["claim"], base, rules)
     final = stamp
-    if stamp == "SUPPORTED" and h["claim"]["op"] in ("at_least", "at_most") and base is not None and lo <= base <= hi:
-        final = "TRUE BUT NOT A TELL"
+    op = h["claim"]["op"]
+    if stamp == "SUPPORTED" and base is not None and ((op == "at_least" and base >= lo) or
+                                                      (op == "at_most" and base <= hi)):
+        final = "TRUE BUT NOT A TELL"  # the league does it at least as often
     out = {"x": x, "n": n, "rate": round(x / n, 4) if n else None, "lo": lo and round(lo, 4),
            "hi": hi and round(hi, 4), "base_x": bx, "base_n": bn, "base": base and round(base, 4),
            "leagues": sorted(leagues)}
