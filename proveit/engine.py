@@ -183,42 +183,50 @@ def known_names(con: sqlite3.Connection) -> tuple[tuple[str, ...], tuple[str, ..
     return teams, players
 
 
-def latest_day(con: sqlite3.Connection, team: str) -> str | None:
-    row = run(con, "SELECT max(played_on) FROM team_rounds WHERE team = ?", (team,))
+def latest_day(con: sqlite3.Connection, team: str, before: str | None = None) -> str | None:
+    if before:
+        row = run(con, "SELECT max(played_on) FROM team_rounds WHERE team = ? AND played_on < ?", (team, before))
+    else:
+        row = run(con, "SELECT max(played_on) FROM team_rounds WHERE team = ?", (team,))
     return row[0][0] if row else None
 
 
-def counted(con: sqlite3.Connection, reading: dict, sql: str | None = None,
-            rules: Rules | None = None) -> tuple[str, list[sqlite3.Row], str | None]:
-    """(query, the team's counted rows, start of the recent window). Only the recent rows when the reading asks."""
+def counted(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules: Rules | None = None,
+            before: str | None = None) -> tuple[str, list[sqlite3.Row], str | None]:
+    """(query, the team's counted rows, start of the recent window). Only the recent rows when the reading asks.
+    `before` (YYYY-MM-DD) keeps only rounds played before that day: the verdict as it stood then."""
     rules = rules or load_rules()
     team = reading["team"]
     sql = clean_user_sql(sql) if sql else build_sql(reading)
     order = "played_on, series_id, game_id" + (", round_num" if reading.get("unit", "round") == "round" else "")
-    rows = run(con, f"SELECT * FROM ({sql}) WHERE team = ? ORDER BY {order}", (team,))
+    when, args = (" AND played_on < ?", (team, before)) if before else ("", (team,))
+    rows = run(con, f"SELECT * FROM ({sql}) WHERE team = ?{when} ORDER BY {order}", args)
     if rows and "hit" not in rows[0].keys():
         raise DataError("the query must return a column named hit (1 when the claim held)")
-    last = latest_day(con, team)
+    last = latest_day(con, team, before)
     since = (date.fromisoformat(last) - timedelta(days=rules.recent_days)).isoformat() if last else None
     if reading.get("recent") and since:
         rows = [r for r in rows if r["played_on"] >= since]
     return sql, rows, since
 
 
-def check(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules: Rules | None = None) -> dict:
-    """Verdict for one observable reading. `sql` replaces the built query when the user edited it."""
+def check(con: sqlite3.Connection, reading: dict, sql: str | None = None, rules: Rules | None = None,
+          before: str | None = None) -> dict:
+    """Verdict for one observable reading. `sql` replaces the built query when the user edited it. `before`
+    (YYYY-MM-DD) gives the verdict as it stood that morning: only earlier rounds, for the team and the league."""
     rules = rules or load_rules()
     t0 = time.perf_counter()
     team = reading["team"]
     claim = reading["claim"]
-    sql, rows, since = counted(con, reading, sql, rules)
+    sql, rows, since = counted(con, reading, sql, rules, before)
     x, n = sum(int(bool(r["hit"])) for r in rows), len(rows)
     leagues = sorted({r["league"] for r in rows})
     base_x = base_n = 0
     if leagues:
         marks = ",".join("?" * len(leagues))
-        b = run(con, f"SELECT COUNT(*), COALESCE(SUM(hit != 0), 0) FROM ({sql}) WHERE league IN ({marks})",
-                tuple(leagues))[0]
+        when, args = (" AND played_on < ?", (*leagues, before)) if before else ("", tuple(leagues))
+        b = run(con, f"SELECT COUNT(*), COALESCE(SUM(hit != 0), 0) FROM ({sql}) WHERE league IN ({marks}){when}",
+                args)[0]
         base_n, base_x = b[0], b[1]
     base = base_x / base_n if base_n else None
     stamp, lo, hi, why = stamps.core(x, n, claim, base, rules)

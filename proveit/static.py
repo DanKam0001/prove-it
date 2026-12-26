@@ -18,7 +18,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import charts, engine
+from . import charts, engine, forward
 from .config import PROOF_DIR, ROOT
 from .proof import DEMO_DOC
 
@@ -130,6 +130,9 @@ def main(argv=None) -> int:
         print("\n".join(f"  {d}" for d in diff))
         return 1
     data["timer"] = timer(timings, proof)
+    fwd = PROOF_DIR / "forward.json"
+    if fwd.exists():
+        data["forward"] = forward.banner(json.loads(fwd.read_text(encoding="utf-8")))
     eval_res = json.loads((PROOF_DIR / "eval.json").read_text(encoding="utf-8"))
     build(a.out, data, eval_res)
     print(f"wrote {a.out} ({len(data['cards'])} cards, "

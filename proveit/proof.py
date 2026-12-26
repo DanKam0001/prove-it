@@ -11,6 +11,8 @@ player name:
                    /api/minimap drew for it as counts only (rounds placed, points, points on the drawn floor);
 - upgrades.json    the same for a doc of ability-cast and economy claims;
 - second_act.json  the same for the frozen LLM scouting report in eval/second_act/, once one has been made;
+- forward.json     `proveit.forward`: verdicts frozen on earlier rounds only, then scored on each team's next series
+                   (counts per call and per line, never a series, a date or a team);
 - timings.json     how long Check takes on that route: the first call after start-up and repeat calls;
 - eval.json        `python -m proveit.eval` (parser and stamps against the hand labels);
 - tests.json       the pytest summary, failures included;
@@ -31,7 +33,7 @@ import sys
 import time
 from datetime import datetime, timezone
 
-from . import engine, second_act, stamps
+from . import engine, forward, second_act, stamps
 from .abilities import OWNER
 from . import charts
 from .minimap import UNIT
@@ -328,8 +330,33 @@ def _card_rows(cards: list[dict]) -> list[str]:
     return out
 
 
+def forward_rows(fwd: dict) -> list[str]:
+    s, p = fwd["sheet"], fwd["public"]
+
+    def pc(t):
+        return _pct(t["held"], t["lines"]) if t["lines"] else "0 of 0"
+    out = ["## Forward test: did the calls hold next series? (forward.json)", "", fwd["rule"], "",
+           f"- The sheet ({s['lines']} fixed lines, every one of {s['teams']} teams, frozen before each series it "
+           f"played; {s['checks']} checks): {fwd['headline']}.",
+           f"- Calls right (PLAN FOR IT held, or WRONG did not): {pc(s['calls_right'])}. PLAN FOR IT lines said "
+           f"{round(100 * s['plan_said_vs_next']['said'])}% on average and the next series gave "
+           f"{round(100 * s['plan_said_vs_next']['next'])}% ({s['plan_said_vs_next']['lines']} lines with a rate).",
+           "", "| Call | Lines | Held next series | The same lines on any team |", "|---|---:|---:|---:|"]
+    for call in stamps.CALL_ORDER:
+        t = s["by_call"].get(call)
+        if t:
+            out.append(f"| {call} | {t['lines']} | {pc(t)} | {round(100 * t['same_lines'])}% |")
+    out += ["", "| Line | Raw (every team) | PLAN FOR IT | WRONG |", "|---|---:|---:|---:|"]
+    out += [f"| {x['line']} | {pc(x['raw'])} | {pc(x['plan'])} | {pc(x['wrong'])} |" for x in s["per_line"]]
+    sk = p["skipped"]
+    out += ["", f"- Published pundit lines in eval/hunches.jsonl, frozen the day after they were published: "
+            f"{p['raw']['lines']} could be scored; {fwd['public_headline']}. Calls right {pc(p['calls_right'])}. "
+            f"Too few to score a call on. Not scored: " + "; ".join(f"{k} {v}" for k, v in sk.items()) + ".", ""]
+    return out
+
+
 def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | None, tests: dict | None,
-               integ: dict, rules: dict, upgrades: dict, act: dict | None = None) -> str:
+               integ: dict, rules: dict, upgrades: dict, act: dict | None = None, fwd: dict | None = None) -> str:
     out = ["# Proof results", "",
            f"Made by `python -m proveit.proof` on {scale['made_at']} (UTC). Every number below is copied from the "
            "JSON file named in its section heading.", ""]
@@ -400,6 +427,8 @@ def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | 
     else:
         out += [f"No frozen report yet: `{second_act.REPORT.relative_to(ROOT).as_posix()}` does not exist "
                 "(`python -m proveit.second_act --help`).", ""]
+    if fwd:
+        out += forward_rows(fwd)
     r = timings["repeat_checks"]
     out += ["## Check timings (timings.json)", "",
             f"- Start-up (name tables and grammar): {timings['start_up_ms']} ms.",
@@ -442,8 +471,10 @@ def main(argv=None) -> int:
     con = engine.connect()
     try:
         scale, integ = data_scale(con), integrity(con)
+        fwd = {"made_by": "python -m proveit.proof (proveit.forward)", "made_at": _now(), **forward.run(con)}
     finally:
         con.close()
+    _write("forward.json", fwd)
     rules = rules_in_force()
     _write("data_scale.json", scale)
     _write("integrity.json", integ)
@@ -469,7 +500,7 @@ def main(argv=None) -> int:
     elif (PROOF_DIR / "tests.json").exists():
         tests = json.loads((PROOF_DIR / "tests.json").read_text(encoding="utf-8"))
     (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ, rules, upgrades,
-                                                     act), encoding="utf-8", newline="\n")
+                                                     act, fwd), encoding="utf-8", newline="\n")
     print("wrote proof_results/SUMMARY.md")
     bad = [k for k, v in integ["checks"].items() if v["rows"]]
     if bad:

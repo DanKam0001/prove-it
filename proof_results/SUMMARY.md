@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-26T17:57:32+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-26T18:12:22+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -112,11 +112,50 @@ Written by claude-sonnet-5-5 on 2026-12-08 from `eval/second_act/prompt.txt` (ma
 | Their agent picks are conventional and balanced, with a controller, an initiator for info and flashes, and a sentinel on defense, and they lean on utility trades, retake setups, and mid-round information over solo-carry compositions. | CAN'T OBSERVE | | | | not in the data |
 | On maps, they are most comfortable on the ones that reward mid control and fast site takes and weakest on the ones that demand slow, patient play, so ban toward their strengths and make them play longer rounds on the others. | CAN'T OBSERVE | | | | not in the data |
 
+## Forward test: did the calls hold next series? (forward.json)
+
+Frozen on the rounds played before the day, the team's and the league's; counted on the next series alone. Held = the next series' rate is on the line's own side: at least the word's rate for usually/always, at most it for rarely/never, above (below) the frozen league rate for strong (weak).
+
+- The sheet (19 fixed lines, every one of 159 teams, frozen before each series it played; 28024 checks): 1685 of 2258 PLAN FOR IT lines held next series (75%; the same lines on any team held 64%); raw hunches held 11696 of 28024 (42%); lines called WRONG held 1409 of 10415 (14%).
+- Calls right (PLAN FOR IT held, or WRONG did not): 10691/12673 (84.4%). PLAN FOR IT lines said 71% on average and the next series gave 66% (1355 lines with a rate).
+
+| Call | Lines | Held next series | The same lines on any team |
+|---|---:|---:|---:|
+| PLAN FOR IT | 2258 | 1685/2258 (74.6%) | 64% |
+| WRONG | 10415 | 1409/10415 (13.5%) | 15% |
+| CHANGED LATELY | 12 | 7/12 (58.3%) | 63% |
+| EVERY TEAM DOES IT | 2673 | 2415/2673 (90.3%) | 90% |
+| CAN'T TELL YET | 12666 | 6180/12666 (48.8%) | 49% |
+
+| Line | Raw (every team) | PLAN FOR IT | WRONG |
+|---|---:|---:|---:|
+| They go A on attack. | 800/1632 (49.0%) | 27/45 (60.0%) | 143/310 (46.1%) |
+| They go B on attack. | 335/1632 (20.5%) | 0/3 (0.0%) | 210/1110 (18.9%) |
+| They go B after winning the pistol on attack. | 509/1190 (42.8%) | 0/3 (0.0%) | 89/208 (42.8%) |
+| They win most pistol rounds. | 1078/1634 (66.0%) | 161/210 (76.7%) | 39/73 (53.4%) |
+| They win the bonus round. | 742/1461 (50.8%) | 53/87 (60.9%) | 66/134 (49.3%) |
+| They win anti-eco rounds. | 1438/1539 (93.4%) | 101/102 (99.0%) | 0 of 0 |
+| They are strong on attack. | 735/1475 (49.8%) | 272/423 (64.3%) | 91/227 (40.1%) |
+| They are strong on defense. | 769/1475 (52.1%) | 309/456 (67.8%) | 78/221 (35.3%) |
+| They are strong on Ascent. | 132/262 (50.4%) | 4/7 (57.1%) | 0 of 0 |
+| They rarely win retakes. | 494/1632 (30.3%) | 7/17 (41.2%) | 260/970 (26.8%) |
+| They get the first kill on attack. | 668/1634 (40.9%) | 83/138 (60.1%) | 144/434 (33.2%) |
+| They get the first kill on defense. | 1069/1634 (65.4%) | 232/296 (78.4%) | 42/85 (49.4%) |
+| They open with the Operator on defense. | 4/1633 (0.2%) | 0 of 0 | 4/1431 (0.3%) |
+| They always have an Operator on defense. | 0/1634 (0.0%) | 0 of 0 | 0/1474 (0.0%) |
+| Their Sova recons early on attack. | 1102/1215 (90.7%) | 289/315 (91.7%) | 4/9 (44.4%) |
+| They plant fast on attack. | 53/1632 (3.2%) | 0 of 0 | 50/1426 (3.5%) |
+| They plant late on attack. | 143/1632 (8.8%) | 0 of 0 | 86/1302 (6.6%) |
+| They force buy after losing the pistol. | 147/1539 (9.6%) | 0 of 0 | 103/1001 (10.3%) |
+| They save after losing the pistol. | 1478/1539 (96.0%) | 147/156 (94.2%) | 0 of 0 |
+
+- Published pundit lines in eval/hunches.jsonl, frozen the day after they were published: 33 could be scored; 2 of 4 PLAN FOR IT lines held next series (50%); raw hunches held 19 of 33 (58%); lines called WRONG held 2 of 3 (67%). Calls right 3/7 (42.9%). Too few to score a call on. Not scored: quoted percentage or map pool 18; not in the data 24; no later series 5.
+
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 427.5 ms.
-- First Check of the 7-line doc: 234.0 ms in the server, 255.6 ms round trip.
-- Next 10 Checks: median 198.9 ms in the server (max 223.4 ms), median 217.4 ms round trip.
+- Start-up (name tables and grammar): 407.3 ms.
+- First Check of the 7-line doc: 197.8 ms in the server, 217.5 ms round trip.
+- Next 10 Checks: median 191.9 ms in the server (max 203.5 ms), median 211.4 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -128,8 +167,8 @@ The grammar was written with these lines in view: this is a development set, not
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
 - Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
-- Cold run (parse + check every line): 3.568 s; this run used the cache: 0.012 s.
+- Cold run (parse + check every line): 3.401 s; this run used the cache: 0.013 s.
 
 ## Tests (tests.json)
 
-`218 passed in 9.68s` (exit code 0).
+`235 passed in 10.26s` (exit code 0).

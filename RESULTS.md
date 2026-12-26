@@ -21,7 +21,30 @@ failed or is not done yet is listed at the end.
 
 An empty paste gets 0 cards and the message "Nothing to check: paste one or more scouting lines.".
 
-## 2. Parser and stamps against the hand labels
+## 1b. The forward test: did the calls hold next series?
+
+[forward.json](proof_results/forward.json), made inside `python -m proveit.proof` by
+[proveit/forward.py](proveit/forward.py). For 19 fixed lines and every one of 159 teams, the call is frozen on the
+rounds played before each series (the team's and the league's, the recent window too), then the same line is counted
+on that series alone: 28,024 checks. A fast path computes the frozen calls; a test compares it with
+`engine.check(..., before=day)` on every sheet line, three teams and every series day (all identical), and 110 random
+comparisons on the real store gave 0 mismatches.
+
+| Call, frozen before the series | Lines | Held next series | The same lines on any team |
+|---|---:|---:|---:|
+| PLAN FOR IT | 2258 | 1685/2258 (74.6%) | 64% |
+| WRONG | 10415 | 1409/10415 (13.5%) | 15% |
+| CHANGED LATELY | 12 | 7/12 (58.3%) | 63% |
+| EVERY TEAM DOES IT | 2673 | 2415/2673 (90.3%) | 90% |
+| CAN'T TELL YET | 12666 | 6180/12666 (48.8%) | 49% |
+
+PLAN FOR IT lines said 71% on average when frozen and the next series gave 66% (1355 lines with a rate): a small
+shrink toward the league, as expected. WRONG adds little beyond the line itself (13.5% vs 15%): it flags lines that
+are wrong for nearly every team. The per-line table is in [SUMMARY.md](proof_results/SUMMARY.md). Published pundit
+lines from the eval set: 33 scorable, 24 CAN'T TELL YET on the day, 7 firm calls of which 3 held as called; too few
+to score.
+
+## 2. Parser and stamps against the hand labels (parsing accuracy on a development set)
 
 The eval set is 91 lines: 67 real public lines, each with its verbatim quote, source URL and capture date, and 24
 constructed lines, marked `source: "constructed"` and scored separately ([eval.json](proof_results/eval.json)). The

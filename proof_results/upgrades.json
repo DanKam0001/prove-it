@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
- "made_at": "2026-12-26T17:57:46+00:00",
+ "made_at": "2026-12-26T18:12:42+00:00",
  "doc": "# G2 Esports\n- Their Sova recons early on attack.\n- They smoke in the buy phase on defense.\n- Their Viper mollies after the plant.\n- They force after losing a round.\n- They get a lot of thrifties.\n",
  "error": null,
  "cards": [
@@ -24,7 +24,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "Plan for it: their Sova used Recon Bolt in the first 20 s in 141 of 169 rounds (83%), against the league's 75% (2061 of 2741).",
    "unit": "round",
-   "ms": 103.9,
+   "ms": 111.3,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5834,7 +5834,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Don't plan for it: their Viper used Snake Bite after the plant in 17 of 241 rounds (7%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 116.7,
+   "ms": 108.5,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -11076,7 +11076,7 @@
    "why": "the interval still straddles 0.35",
    "prepare": "Can't tell yet: won in 23 of 81 rounds (28%); the 90% range 21%-37% still includes 35%.",
    "unit": "round",
-   "ms": 23.9,
+   "ms": 24.6,
    "reading": {
     "observable": true,
     "team": "G2 Esports",

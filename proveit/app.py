@@ -299,6 +299,18 @@ def fields() -> dict:
     return vocab.field_list()
 
 
+@app.get("/api/forward")
+def api_forward() -> dict:
+    """The forward test's one line, from the last proof run (proof_results/forward.json)."""
+    from . import forward
+    from .config import PROOF_DIR
+
+    path = PROOF_DIR / "forward.json"
+    if not path.exists():
+        return {}
+    return {"line": forward.banner(json.loads(path.read_text(encoding="utf-8")))}
+
+
 @app.post("/api/check")
 def api_check(body: CheckIn) -> JSONResponse:
     try:

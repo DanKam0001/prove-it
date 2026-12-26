@@ -33,6 +33,36 @@ plan, and GRID records what happened, not what a team meant. The Sova line clear
 interval sits above it), and its card shows where: on Ascent, where Sova stood for the 56 early recon casts in the 72
 rounds counted there, binned on the map.
 
+## Does the call hold next series? The forward test
+
+A check on past rounds is only worth having if it says something about the next match. The forward test
+([proveit/forward.py](proveit/forward.py), run by `python -m proveit.proof`, [forward.json](proof_results/forward.json))
+replays the season: for 19 fixed scouting lines and every one of 159 teams, it freezes the call on the rounds played
+before each series (the team's and the league's), then counts the same line on that series alone. 28,024 checks.
+
+| Call, frozen before the series | Lines | Held next series | The same lines on any team |
+|---|---:|---:|---:|
+| PLAN FOR IT | 2258 | 1685 (74.6%) | 64% |
+| WRONG | 10415 | 1409 (13.5%) | 15% |
+| EVERY TEAM DOES IT | 2673 | 2415 (90.3%) | 90% |
+| CAN'T TELL YET | 12666 | 6180 (48.8%) | 49% |
+
+- **PLAN FOR IT is the call that carries information.** Those lines held on the next series 75% of the time, 11
+  points above the same lines on any team. The biggest gains: first kill on attack 60% vs 41%, strong on defense 68%
+  vs 52%, strong on attack 64% vs 50%, first kill on defense 78% vs 65%, pistol rounds 77% vs 66%.
+- **WRONG says "drop this line", not "this team is unusual".** It mostly catches lines that are wrong for nearly every
+  team (an Operator on most defense rounds, fast plants); they held 14% next series, about what those lines do
+  anyway (15%).
+- **CAN'T TELL YET is a coin flip next series** (49%), which is why the card refuses to call it.
+- All 28,024 raw lines held 42% of the time, pulled down by lines almost no team does, so the matched column is the
+  fair comparison.
+- Real pundit lines from the eval set, frozen the day after they were published: 33 could be scored, 24 of them were
+  CAN'T TELL YET on the day, and only 7 got a firm call (3 held as called). Too few to score.
+
+Held means the next series' rate is on the line's own side: at least the word's rate for usually and always, at most
+it for rarely and never, above (below) the frozen league rate for strong (weak). Lines that quote an exact percentage
+or a map pool are left out. The page header quotes the PLAN FOR IT line.
+
 ## The stamps
 
 The rules are fixed in [rules.md](rules.md) before any claim is checked, and `proveit/rules.py` is the only place the
@@ -136,9 +166,10 @@ The round store is built from the GRID VALORANT feeds in the hackathon's starter
 The Game Changers leagues are much thinner than VCT: GC Oceania has 300 rounds, VCT Americas 2025 has 5540. The
 sample floor and the interval are what keep a thin league from producing a confident verdict.
 
-## How well it reads claims
+## How well it reads notes: parsing accuracy on a development set
 
-`python -m proveit.eval` scores the parser and the stamps against hand labels on 91 lines: 67 real public lines
+This section measures reading, not prediction (the forward test above measures that). `python -m proveit.eval`
+scores the parser and the stamps against hand labels on 91 lines: 67 real public lines
 (match previews, articles, forum posts, each with its quote, URL and capture date in
 [eval/hunches.jsonl](eval/hunches.jsonl)) and 24 constructed ones, scored separately
 ([eval.json](proof_results/eval.json)). The labels come from a separate counting script

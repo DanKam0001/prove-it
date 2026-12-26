@@ -429,6 +429,7 @@ async function init() {
   $("back").addEventListener("click", closeDetail);
   $("copysql").addEventListener("click", copySql);
   $("doc").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) check(); });
+  showForward();
   if (STATIC) {
     $("doc").value = STATIC.doc;
     ["rerun", "datagrip"].forEach((id) => { $(id).disabled = true; $(id).hidden = true; });
@@ -452,6 +453,15 @@ async function init() {
   } catch (e) { fields = null; }
   if (location.hash === "#example") { $("doc").value = EXAMPLE; check(); }
   secondAct();
+}
+
+// The forward test's result under the tagline: from the build on the hosted copy, from the last proof run locally.
+async function showForward() {
+  let line = STATIC ? STATIC.forward : null;
+  if (!STATIC) {
+    try { line = (await (await fetch("api/forward")).json()).line; } catch (e) { line = null; }
+  }
+  if (line) { $("forward").textContent = line; $("forward").hidden = false; }
 }
 
 // ------------------------------------------------------------ the hosted copy: is the live checker on?

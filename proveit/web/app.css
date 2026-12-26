@@ -181,6 +181,8 @@ main.show-detail .detail { display: grid; grid-template-rows: auto 1fr; min-heig
 
 footer { padding: 8px 32px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 
+.forward { margin: 8px 0 0; max-width: 820px; font-size: 14px; line-height: 1.4; color: var(--ink);
+  border-left: 3px solid var(--go); padding-left: 10px; font-variant-numeric: tabular-nums; }
 .navlink { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
 .navlink:hover { color: var(--accent); }
 
