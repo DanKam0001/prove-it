@@ -63,6 +63,28 @@ Held means the next series' rate is on the line's own side: at least the word's 
 it for rarely and never, above (below) the frozen league rate for strong (weak). Lines that quote an exact percentage
 or a map pool are left out. The page header quotes the PLAN FOR IT line.
 
+## Scout yourself: what a rival's notes on you get right
+
+Turn it around. Press **Scout yourself: Cloud9** (or open the page with `#self`) and it checks eight lines a rival
+might write about Cloud9. Tick **Notes about my own team** on any paste to get the same view: the calls and numbers
+stay the same, and each action says what the rival can read about you
+([proof_results/self_scout.json](proof_results/self_scout.json)):
+
+| A rival's line on Cloud9 | Call | Rounds | What it means for Cloud9 |
+|---|---|---:|---|
+| Their Breach uses Fault Line early on attack. | PLAN FOR IT | 98 of 130 | A real tell (75% against the league's 64%): break it or bait it |
+| Their Sova recons early on defense. | PLAN FOR IT | 125 of 183 | Also a tell (68% against 61%) |
+| They go B on attack. | WRONG | 129 of 364 | B on 35% of plants: a rival who stacks B is wrong |
+| They always have an Operator on defense. | WRONG | 96 of 486 | 20% of rounds, nowhere near "always" |
+| They save after losing the pistol. | EVERY TEAM DOES IT | 32 of 42 | True, but the league saves more (87%): no read |
+| They are strong on attack. | CAN'T TELL YET | 250 of 475 | 53% against the league's 51%: too close to read |
+| They win the pistol on defense. | CAN'T TELL YET | 26 of 45 | Too few rounds to tell |
+| They fake A then hit B on Lotus. | CHECK THE VOD | | GRID does not record fakes |
+
+So of eight plausible notes, two are habits a rival can really use, and the rest are wrong, true of every team, or
+not yet readable. The wording is a second template per call in `proveit/describe.py` (`prepare(..., you=True)`),
+with no model involved.
+
 ## The stamps
 
 The rules are fixed in [rules.md](rules.md) before any claim is checked, and `proveit/rules.py` is the only place the

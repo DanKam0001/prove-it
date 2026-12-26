@@ -17,7 +17,7 @@ def site(tmp_path_factory, monkeypatch, tmp_path):
     monkeypatch.setattr(engine, "connect", lambda path=store: connect(path))
     monkeypatch.setattr(app_mod, "DB_PATH", store)
     monkeypatch.setattr(app_mod, "_NAMES", None)
-    data = static.payload(DOC)
+    data = static.payload(DOC, "# Alpha\n- They go A on attack.")
     data["timer"] = "Checked 3 claims in 40 ms · proof run 2026-12-07T14:40:25+00:00"
     return static.build(tmp_path / "site", data,
                         {"run_at": "2026-12-07T14:40:25+00:00", "labels_committed": "2026-12-01"})

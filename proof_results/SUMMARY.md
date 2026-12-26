@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-26T18:17:57+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-26T18:26:45+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -69,6 +69,21 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 | Their Viper mollies after the plant. | CONTRADICTED | 17 of 241 rounds | 0.071 | 0.048-0.103 | 0.112 (247 of 2196) |
 | They force after losing a round. | CONTRADICTED | 205 of 596 rounds | 0.344 | 0.313-0.377 | 0.337 (2031 of 6021) |
 | They get a lot of thrifties. | TOO FEW ROUNDS | 23 of 81 rounds | 0.284 | 0.210-0.372 | 0.199 (142 of 713) |
+
+## Self-scout: a rival's notes on Cloud9 (self_scout.json)
+
+The same /api/check, with each action worded for the team the notes are about. Calls: PLAN FOR IT 2, CAN'T TELL YET 2, WRONG 2, EVERY TEAM DOES IT 1, CHECK THE VOD 1.
+
+| Line | Call | x of n | What a rival can read from it |
+|---|---|---:|---|
+| Their Breach uses Fault Line early on attack. | PLAN FOR IT | 98 of 130 | A rival can plan for this: their Breach used Fault Line in the first 20 s in 98 of 130 rounds (75%), against the league's 64% (1142 of 1793). Break the habit or bait it. |
+| Their Sova recons early on defense. | PLAN FOR IT | 125 of 183 | A rival can plan for this: their Sova used Recon Bolt in the first 20 s in 125 of 183 rounds (68%), against the league's 61% (1313 of 2144). Break the habit or bait it. |
+| They are strong on attack. | CAN'T TELL YET | 250 of 475 | Too close for a rival to read: won in 250 of 475 rounds (53%); the 90% range 49%-56% still includes the league's 51% (2798 of 5540). |
+| They go B on attack. | WRONG | 129 of 364 | A rival who plans for this is wrong about you: planted B in 129 of 364 rounds (35%), not "usually" (at least 50%). |
+| They always have an Operator on defense. | WRONG | 96 of 486 | A rival who plans for this is wrong about you: had an Operator in 96 of 486 rounds (20%), not "always" (at least 85%). |
+| They save after losing the pistol. | EVERY TEAM DOES IT | 32 of 42 | No read for a rival: it is true (76%), but the league's 87% (456 of 527) is beyond your 90% range 64%-85%, so it gives away no more than any team does. |
+| They win the pistol on defense. | CAN'T TELL YET | 26 of 45 | Too close for a rival to read: won in 26 of 45 rounds (58%); the 90% range 46%-69% still includes 50%. |
+| They fake A then hit B on Lotus. | CHECK THE VOD |  | Check your own VODs: the data cannot show fakes. |
 
 ## Minimap per card (demo.json, upgrades.json)
 
@@ -153,9 +168,9 @@ Frozen on the rounds played before the day, the team's and the league's; counted
 
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 408.0 ms.
-- First Check of the 7-line doc: 219.5 ms in the server, 239.6 ms round trip.
-- Next 10 Checks: median 194.4 ms in the server (max 222.6 ms), median 212.2 ms round trip.
+- Start-up (name tables and grammar): 400.1 ms.
+- First Check of the 7-line doc: 188.0 ms in the server, 207.7 ms round trip.
+- Next 10 Checks: median 189.8 ms in the server (max 208.6 ms), median 207.2 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -167,8 +182,8 @@ The grammar was written with these lines in view: this is a development set, not
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
 - Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
-- Cold run (parse + check every line): 3.349 s; this run was cold: 3.791 s.
+- Cold run (parse + check every line): 3.349 s; this run used the cache: 0.012 s.
 
 ## Tests (tests.json)
 
-`242 passed in 9.61s` (exit code 0).
+`253 passed in 10.47s` (exit code 0).

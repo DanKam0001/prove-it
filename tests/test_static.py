@@ -18,7 +18,7 @@ def data(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(engine, "connect", lambda path=store: connect(path))
     monkeypatch.setattr(app_mod, "DB_PATH", store)
     monkeypatch.setattr(app_mod, "_NAMES", None)
-    return static.payload(DOC)
+    return static.payload(DOC, "# Alpha\n- They go A on attack.")
 
 
 def test_only_aggregates_and_strip_tiles_go_in(data):

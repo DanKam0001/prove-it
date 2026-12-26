@@ -1,13 +1,13 @@
-"""Build the hosted read-only copy: the example doc's cards and their round strips, nothing else.
+"""Build the hosted read-only copy: the example docs' cards and their round strips, nothing else.
 
     python -m proveit.static             # needs local_data/rounds.sqlite and a current proof_results/
     python -m proveit.static --out DIR   # default site/ (gitignored); upload that folder as a static site
 
-It sends the example doc through the app's own /api/check on the local store and keeps only what the cards show:
+It sends the example doc (and the self-scout doc, a rival's notes on Cloud9) through the app's own /api/check on the local store and keeps only what the cards show:
 aggregates (stamp, x of n, interval, league rate, the reading and its SQL) and, per counted round, the strip tile
 (map, round number, site, buy, won, whether the claim held). No series ids, opponents, dates, round tables or store
-go in, and the page cannot run a query. Every card must equal proof_results/demo.json (same stamp, counts and
-counted rounds), so the hosted numbers are the proof run's; run `python -m proveit.proof` first. The eval page
+go in, and the page cannot run a query. Every card must equal proof_results/demo.json (the self-scout's,
+proof_results/self_scout.json: same stamp, counts and counted rounds), so the hosted numbers are the proof run's; run `python -m proveit.proof` first. The eval page
 (eval.html) shows proof_results/eval.json as it is.
 """
 from __future__ import annotations
@@ -20,13 +20,13 @@ from pathlib import Path
 
 from . import charts, engine, forward
 from .config import PROOF_DIR, ROOT
-from .proof import DEMO_DOC
+from .proof import DEMO_DOC, SELF_DOC
 
 SITE_DIR = ROOT / "site"
 WEB = Path(__file__).with_name("web")
 CARD_KEYS = ("id", "line", "call", "stamp", "core_stamp", "headline", "scope", "asserts", "target", "x", "n", "rate",
-             "lo", "hi", "base", "base_x", "base_n", "why", "reason", "what", "message", "prepare", "unit", "team",
-             "sql", "reading", "chart")
+             "lo", "hi", "base", "base_x", "base_n", "why", "reason", "what", "message", "prepare", "self_prepare",
+             "unit", "team", "sql", "reading", "chart")
 ROUND_KEYS = ("map", "round_num", "site", "buy", "won", "hit", "league", "maps_won", "maps_lost")
 RECENT_KEYS = ("since", "x", "n", "stamp")
 
@@ -41,18 +41,24 @@ def trim(card: dict) -> dict:
     return out
 
 
-def payload(doc: str = DEMO_DOC) -> dict:
+def payload(doc: str = DEMO_DOC, self_doc: str | None = SELF_DOC) -> dict:
+    """The page's data: the example doc's cards, and under "self" the self-scout doc's cards (none when None)."""
     from fastapi.testclient import TestClient
 
     from . import app as appmod
 
     client = TestClient(appmod.app)
-    res = client.post("/api/check", json={"text": doc}).json()
-    if res.get("error"):
-        raise RuntimeError(res["error"])
-    cards = [trim(c) for c in res.get("cards", [])]
-    with_charts(cards)
-    return {"doc": doc, "cards": cards, "fields": client.get("/api/fields").json()}
+
+    def cards_of(text: str) -> list[dict]:
+        res = client.post("/api/check", json={"text": text}).json()
+        if res.get("error"):
+            raise RuntimeError(res["error"])
+        return with_charts([trim(c) for c in res.get("cards", [])])
+
+    out = {"doc": doc, "cards": cards_of(doc), "fields": client.get("/api/fields").json()}
+    if self_doc:
+        out["self"] = {"doc": self_doc, "cards": cards_of(self_doc)}
+    return out
 
 
 def with_charts(cards: list[dict], most: int | None = None) -> list[dict]:
@@ -71,7 +77,7 @@ def with_charts(cards: list[dict], most: int | None = None) -> list[dict]:
 
 
 def differences(cards: list[dict], proof: dict) -> list[str]:
-    """Where the cards differ from proof_results/demo.json; empty when the hosted numbers are the proof run's."""
+    """Where the cards differ from a proof run file (demo.json, self_scout.json); empty when they are its numbers."""
     want = proof.get("cards", [])
     if len(cards) != len(want):
         return [f"{len(cards)} cards, the proof run has {len(want)}"]
@@ -123,19 +129,26 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     proof = json.loads((PROOF_DIR / "demo.json").read_text(encoding="utf-8"))
     timings = json.loads((PROOF_DIR / "timings.json").read_text(encoding="utf-8"))
+    me = PROOF_DIR / "self_scout.json"
+    if not me.exists():
+        print("not built: proof_results/self_scout.json is missing; run python -m proveit.proof first")
+        return 1
+    self_proof = json.loads(me.read_text(encoding="utf-8"))
     data = payload()
-    diff = differences(data["cards"], proof)
+    diff = differences(data["cards"], proof) + [f"self-scout {d}" for d in differences(data["self"]["cards"],
+                                                                                      self_proof)]
     if diff:
         print("not built: the store no longer gives the proof run's cards; run python -m proveit.proof first")
         print("\n".join(f"  {d}" for d in diff))
         return 1
     data["timer"] = timer(timings, proof)
+    data["self"]["timer"] = f"{len(data['self']['cards'])} claims · frozen proof run {self_proof['made_at']}"
     fwd = PROOF_DIR / "forward.json"
     if fwd.exists():
         data["forward"] = forward.banner(json.loads(fwd.read_text(encoding="utf-8")))
     eval_res = json.loads((PROOF_DIR / "eval.json").read_text(encoding="utf-8"))
     build(a.out, data, eval_res)
-    print(f"wrote {a.out} ({len(data['cards'])} cards, "
+    print(f"wrote {a.out} ({len(data['cards'])} cards + {len(data['self']['cards'])} self-scout cards, "
           f"{sum(len(c.get('rounds', [])) for c in data['cards'])} strip tiles; eval page from proof_results/eval.json"
           f" of {eval_res['run_at']}); proof run {proof['made_at']}")
     return 0

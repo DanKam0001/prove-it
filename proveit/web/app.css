@@ -233,3 +233,9 @@ table.misses td:last-child { white-space: nowrap; }
   .card:hover { box-shadow: none; }
   .stamp, .tile.hit, .bar .ci, .bar .tgt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* the self-scout: the same calls, read as what a rival can see in notes about you */
+.paste label.selfview { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px;
+  color: var(--muted); cursor: pointer; }
+.selfview input { width: 16px; height: 16px; accent-color: var(--go); margin: 0; }
+.selfnote { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); max-width: 760px; }

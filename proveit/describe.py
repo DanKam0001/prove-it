@@ -132,13 +132,17 @@ def _wanted(c: dict, rules) -> str:
     return "above the league" if c["op"] == "above_league" else "below the league"
 
 
-def prepare(r: dict, v: dict, rules) -> str:
-    """The call's one-line action, from the verdict's own numbers. A template, no model."""
+def prepare(r: dict, v: dict, rules, you: bool = False) -> str:
+    """The call's one-line action, from the verdict's own numbers. A template, no model.
+
+    you=True words it for a self-scout: the notes are a rival's about your own team, so the action says what the
+    rival can read from them instead of what to plan for."""
     st = v["stamp"]
     if st == stamps.CANT:
+        lead = "Check your own VODs" if you else "Check the VOD"
         if v.get("reason") == "in the data, no detector yet":
-            return f"Check the VOD: {v.get('what')} is in the data, but Prove It does not count it yet."
-        return f"Check the VOD: the data cannot show {v.get('what')}."
+            return f"{lead}: {v.get('what')} is in the data, but Prove It does not count it yet."
+        return f"{lead}: the data cannot show {v.get('what')}."
     unit = {"map": "maps", "pool": "pool maps"}.get(v.get("unit"), "rounds")
     h = headline(r, v)
     h = h[:1].lower() + h[1:]
@@ -146,28 +150,39 @@ def prepare(r: dict, v: dict, rules) -> str:
     league = (f"the league's {_pct(v['base'])} ({v['base_x']} of {v['base_n']})"
               if v.get("base") is not None else "")
     if st == stamps.CONTRADICTED:
+        lead = "A rival who plans for this is wrong about you" if you else "Don't plan for it"
         op = r["claim"]["op"]
         if op in ("above_league", "below_league") and league:
-            return f"Don't plan for it: {h}{rate}, {'below' if op == 'above_league' else 'above'} {league}."
-        return f"Don't plan for it: {h}{rate}, not {_wanted(r['claim'], rules)}."
+            return f"{lead}: {h}{rate}, {'below' if op == 'above_league' else 'above'} {league}."
+        return f"{lead}: {h}{rate}, not {_wanted(r['claim'], rules)}."
     if st == stamps.NOT_A_TELL:
-        inside = v["lo"] <= v["base"] <= v["hi"]
-        return (f"No special plan: it is true{rate}, but {league} is "
-                f"{'inside' if inside else 'beyond'} this team's 90% range {_pct(v['lo'])}-{_pct(v['hi'])}, so plan "
-                "for it as for any team.")
+        where = "inside" if v["lo"] <= v["base"] <= v["hi"] else "beyond"
+        if you:
+            return (f"No read for a rival: it is true{rate}, but {league} is {where} your 90% range "
+                    f"{_pct(v['lo'])}-{_pct(v['hi'])}, so it gives away no more than any team does.")
+        return (f"No special plan: it is true{rate}, but {league} is {where} this team's 90% range "
+                f"{_pct(v['lo'])}-{_pct(v['hi'])}, so plan for it as for any team.")
     if st == stamps.STALE:
         rc = v["recent"]
-        return (f"Plan from the last {rules.recent_days} days: {rc['x']} of {rc['n']} {unit} since {rc['since']}, "
-                f"which on its own says {stamps.call(rc['stamp'])}.")
+        recent = (f"{rc['x']} of {rc['n']} {unit} since {rc['since']}, which on its own says "
+                  f"{stamps.call(rc['stamp'])}")
+        if you:
+            return f"Your last {rules.recent_days} days changed it: {recent}; notes from older rounds are out of date."
+        return f"Plan from the last {rules.recent_days} days: {recent}."
     if st == stamps.TOO_FEW:
+        lead = "Too close for a rival to read" if you else "Can't tell yet"
         if v["n"] < rules.sample_floor:
+            if you:
+                return f"Too few {unit} for a rival to read: {v['n']}, a verdict needs {rules.sample_floor}."
             more = f"; {league} is the better guide for now" if league else ""
             return f"Don't build a plan on it yet: {v['n']} {unit}, a verdict needs {rules.sample_floor}{more}."
         t = v.get("target")
         if t is None and v.get("base") is None:
-            return f"Can't tell yet: {h}, and there are no league {unit} to compare with."
+            return f"{lead}: {h}, and there are no league {unit} to compare with."
         mark = _pct(t) if t is not None else league
-        return (f"Can't tell yet: {h}{rate}; the 90% range {_pct(v['lo'])}-{_pct(v['hi'])} "
+        return (f"{lead}: {h}{rate}; the 90% range {_pct(v['lo'])}-{_pct(v['hi'])} "
                 f"still includes {mark}.")
     vs = f", against {league}" if league else ""
+    if you:
+        return f"A rival can plan for this: {h}{rate}{vs}. Break the habit or bait it."
     return f"Plan for it: {h}{rate}{vs}."

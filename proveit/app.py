@@ -77,7 +77,8 @@ def _card(cid: str, line: str, reading: dict, sql: str | None = None, con=None) 
     if not reading.get("observable", True):
         out.update(stamp=stamps.CANT, reason=reading.get("reason"), what=reading.get("what"),
                    detector=reading.get("reason") == "in the data, no detector yet")
-        return {**out, "prepare": describe.prepare(reading, out, rules)}
+        return {**out, "prepare": describe.prepare(reading, out, rules),
+                "self_prepare": describe.prepare(reading, out, rules, you=True)}
     try:
         out["scope"] = describe.scope(reading, rules)
         out["asserts"] = describe.claim_words(reading["claim"], rules.quantifiers)
@@ -94,7 +95,8 @@ def _card(cid: str, line: str, reading: dict, sql: str | None = None, con=None) 
         return {**out, "stamp": DATA_ERROR, "message": f"this reading cannot be checked: {e}",
                 "sql": sql or _safe_sql(reading)}
     out = {**out, **v, "headline": describe.headline(reading, v), "edited": bool(sql)}
-    return {**out, "prepare": describe.prepare(reading, out, rules)}
+    return {**out, "prepare": describe.prepare(reading, out, rules),
+                "self_prepare": describe.prepare(reading, out, rules, you=True)}
 
 
 def _safe_sql(reading: dict) -> str:

@@ -1,9 +1,9 @@
 {
- "made_by": "python -m proveit.eval --cold",
- "run_at": "2026-12-26T18:18:21+00:00",
+ "made_by": "python -m proveit.eval",
+ "run_at": "2026-12-26T18:27:05+00:00",
  "note": "The grammar was written with these lines in view: this is a development set, not a held-out test. Public and constructed lines are scored separately.",
  "cache": {
-  "used": false,
+  "used": true,
   "made_at": "2026-12-26T18:18:21+00:00",
   "sha256": {
    "code": "89b9747ea2871a0a4df35aa2ac859ba7c6f0bc7eeb0ab28d0d9b4167bdb7f44a",
@@ -18,7 +18,7 @@
   "check_s": 3.275,
   "total_s": 3.349
  },
- "this_run_s": 3.791,
+ "this_run_s": 0.012,
  "labels": {
   "made_by": "eval/label_by_count.py",
   "stamps": {

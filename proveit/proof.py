@@ -10,6 +10,7 @@ player name:
 - demo.json        the example doc checked through the app's own /api/check route, one entry per card, with what
                    /api/minimap drew for it as counts only (rounds placed, points, points on the drawn floor);
 - upgrades.json    the same for a doc of ability-cast and economy claims;
+- self_scout.json  the same for a rival's notes on Cloud9 (the self-scout: what those notes get right about you);
 - second_act.json  the same for the frozen LLM scouting report in eval/second_act/, once one has been made;
 - forward.json     `proveit.forward`: verdicts frozen on earlier rounds only, then scored on each team's next series
                    (counts per call and per line, never a series, a date or a team);
@@ -56,6 +57,17 @@ UPGRADE_DOC = """# G2 Esports
 - Their Viper mollies after the plant.
 - They force after losing a round.
 - They get a lot of thrifties.
+"""
+# The self-scout: lines a rival might write about Cloud9, read the other way round (what they get right about you).
+SELF_DOC = """# Cloud9
+- Their Breach uses Fault Line early on attack.
+- Their Sova recons early on defense.
+- They are strong on attack.
+- They go B on attack.
+- They always have an Operator on defense.
+- They save after losing the pistol.
+- They win the pistol on defense.
+- They fake A then hit B on Lotus.
 """
 REPEATS = 10
 TWO_SESSION_FILES = ("2855006", "2890336", "2885343")  # FIELDS.md: one series file, two GRID sessions
@@ -231,8 +243,10 @@ def _drawn(m: dict) -> dict:
             "maps": [{"map": x["map"], "rounds": x["rounds"], "rounds_placed": x["placed"]} for x in m["maps"]]}
 
 
-def run_product() -> tuple[dict, dict, dict, dict]:
-    """Start the app as `python -m proveit.app` does, then call its routes. Returns health, demo, timings, upgrades."""
+def run_product() -> tuple[dict, dict, dict, dict, dict]:
+    """Start the app as `python -m proveit.app` does, then call its routes.
+
+    Returns health, demo, timings, upgrades and the self-scout."""
     from fastapi.testclient import TestClient
 
     from . import app as appmod
@@ -255,6 +269,7 @@ def run_product() -> tuple[dict, dict, dict, dict]:
         first = first or res
     empty = client.post("/api/check", json={"text": "   "}).json()
     up = client.post("/api/check", json={"text": UPGRADE_DOC}).json()
+    me = client.post("/api/check", json={"text": SELF_DOC}).json()
 
     def doc_out(doc, res):
         cards = []
@@ -273,6 +288,8 @@ def run_product() -> tuple[dict, dict, dict, dict]:
     demo = {**doc_out(DEMO_DOC, first),
             "empty_paste": {"message": empty.get("message"), "cards": len(empty.get("cards", []))}}
     upgrades = doc_out(UPGRADE_DOC, up)
+    self_scout = {**doc_out(SELF_DOC, me), "calls": [c.get("call") for c in me.get("cards", [])],
+                  "self_prepare": [c.get("self_prepare") for c in me.get("cards", [])]}
     repeat = calls[1:]
     timings = {"made_by": "python -m proveit.proof", "made_at": _now(),
                "machine": {"python": platform.python_version(), "system": platform.system(),
@@ -286,7 +303,7 @@ def run_product() -> tuple[dict, dict, dict, dict]:
                                  "server_ms_max": max(c["server_ms"] for c in repeat),
                                  "round_trip_ms_median": round(statistics.median(c["round_trip_ms"] for c in repeat), 1)},
                "calls": calls}
-    return health, demo, timings, upgrades
+    return health, demo, timings, upgrades, self_scout
 
 
 def run_eval() -> dict:
@@ -330,6 +347,22 @@ def _card_rows(cards: list[dict]) -> list[str]:
     return out
 
 
+def self_rows(me: dict) -> list[str]:
+    """The self-scout section: each line of a rival's notes on Cloud9, its call and what the rival can read from it."""
+    team = me["doc"].splitlines()[0].lstrip("# ").strip()
+    calls = {}
+    for c in me["calls"]:
+        calls[c] = calls.get(c, 0) + 1
+    out = [f"## Self-scout: a rival's notes on {team} (self_scout.json)", "",
+           "The same /api/check, with each action worded for the team the notes are about. Calls: "
+           + ", ".join(f"{k} {v}" for k, v in calls.items()) + ".", "",
+           "| Line | Call | x of n | What a rival can read from it |", "|---|---|---:|---|"]
+    for c, call, said in zip(me["cards"], me["calls"], me["self_prepare"]):
+        xn = f"{c['x']} of {c['n']}" if c.get("n") else ""
+        out.append(f"| {c['line']} | {call} | {xn} | {said} |")
+    return out + [""]
+
+
 def forward_rows(fwd: dict) -> list[str]:
     s, p = fwd["sheet"], fwd["public"]
 
@@ -356,7 +389,8 @@ def forward_rows(fwd: dict) -> list[str]:
 
 
 def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | None, tests: dict | None,
-               integ: dict, rules: dict, upgrades: dict, act: dict | None = None, fwd: dict | None = None) -> str:
+               integ: dict, rules: dict, upgrades: dict, act: dict | None = None, fwd: dict | None = None,
+               self_scout: dict | None = None) -> str:
     out = ["# Proof results", "",
            f"Made by `python -m proveit.proof` on {scale['made_at']} (UTC). Every number below is copied from the "
            "JSON file named in its section heading.", ""]
@@ -402,6 +436,8 @@ def summary_md(scale: dict, health: dict, demo: dict, timings: dict, ev: dict | 
             f"- Cast in the buy phase: {ac['share_in_buy_phase']}. Also in GRID's own feed: "
             f"{ac['share_reported_by_grid']}. Never cast in any file: {', '.join(ac['abilities_never_cast'])}.", ""]
     out += _card_rows(upgrades["cards"]) + [""]
+    if self_scout:
+        out += self_rows(self_scout)
     mf = scale["map_frames"]
     out += ["## Minimap per card (demo.json, upgrades.json)", "",
             f"- Outlines in the store: {len(mf)} maps, each drawn from {min(mf.values(), default=0)} to "
@@ -479,10 +515,11 @@ def main(argv=None) -> int:
     _write("data_scale.json", scale)
     _write("integrity.json", integ)
     _write("rules.json", rules)
-    health, demo, timings, upgrades = run_product()
+    health, demo, timings, upgrades, self_scout = run_product()
     demo["health"] = health
     _write("demo.json", demo)
     _write("upgrades.json", upgrades)
+    _write("self_scout.json", self_scout)
     _write("timings.json", timings)
     act = None
     if second_act.REPORT.exists():
@@ -500,7 +537,7 @@ def main(argv=None) -> int:
     elif (PROOF_DIR / "tests.json").exists():
         tests = json.loads((PROOF_DIR / "tests.json").read_text(encoding="utf-8"))
     (PROOF_DIR / "SUMMARY.md").write_text(summary_md(scale, health, demo, timings, ev, tests, integ, rules, upgrades,
-                                                     act, fwd), encoding="utf-8", newline="\n")
+                                                     act, fwd, self_scout), encoding="utf-8", newline="\n")
     print("wrote proof_results/SUMMARY.md")
     bad = [k for k, v in integ["checks"].items() if v["rows"]]
     if bad:

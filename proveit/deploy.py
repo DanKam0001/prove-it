@@ -7,7 +7,8 @@
 
 Build site/ first with `python -m proveit.static`. The check refuses to upload unless:
 - site/ holds exactly the seven files the builder writes;
-- the sheet's cards equal proof_results/demo.json and carry only the keys the builder keeps;
+- the sheet's cards equal proof_results/demo.json (the self-scout's, self_scout.json) and carry only the keys the
+  builder keeps;
 - no file holds a series, game or round id, a date, a position, a local path, an email address or anything shaped
   like a key or token.
 It then copies site/ to runs/deploy/prove-it/ (gitignored) with a vercel.json that asks search engines not to index
@@ -61,18 +62,23 @@ def _load_js(path: Path, var: str) -> dict:
 
 
 def _sheet_text(data: dict, sql: bool = True) -> str:
-    """The sheet's data as text, minus the dates it shows on purpose: the timer line (when the proof run was made)
+    """The sheet's data as text, minus the dates it shows on purpose: the timer lines (when the proof run was made)
     and each card's recent-form window start (the store's last day minus the rule's days, not a match date). With
     sql=False the cards' SQL text goes too: a query names columns such as game_id to join on, which is not data."""
+    def cards(cs: list[dict]) -> list[dict]:
+        cs = [{**c, "recent": {k: v for k, v in c["recent"].items() if k != "since"}} if c.get("recent") else c
+              for c in cs]
+        return cs if sql else [{k: v for k, v in c.items() if k != "sql"} for c in cs]
+
     data = {k: v for k, v in data.items() if k != "timer"}
-    data["cards"] = [{**c, "recent": {k: v for k, v in c["recent"].items() if k != "since"}} if c.get("recent") else c
-                     for c in data.get("cards", [])]
-    if not sql:
-        data["cards"] = [{k: v for k, v in c.items() if k != "sql"} for c in data["cards"]]
+    data["cards"] = cards(data.get("cards", []))
+    if isinstance(data.get("self"), dict):
+        data["self"] = {k: v for k, v in data["self"].items() if k != "timer"}
+        data["self"]["cards"] = cards(data["self"].get("cards", []))
     return json.dumps(data, ensure_ascii=False)
 
 
-def check_site(site: Path, proof: dict | None = None) -> list[str]:
+def check_site(site: Path, proof: dict | None = None, self_proof: dict | None = None) -> list[str]:
     """Problems that stop an upload; empty when site/ is the cards, their strip tiles and the eval page only."""
     if not site.is_dir():
         return [f"{site} does not exist; run python -m proveit.static first"]
@@ -88,7 +94,10 @@ def check_site(site: Path, proof: dict | None = None) -> list[str]:
     try:
         data = _load_js(site / "static" / "data.js", "PROVEIT_STATIC")
         cards = data.get("cards", [])
-        for c in cards:
+        mine = (data.get("self") or {}).get("cards", [])
+        if set(data.get("self") or {}) - {"doc", "cards", "timer"}:
+            problems.append(f"self carries {sorted(set(data['self']) - {'doc', 'cards', 'timer'})}")
+        for c in cards + mine:
             extra = set(c) - set(CARD_KEYS) - {"recent", "rounds"}
             if extra:
                 problems.append(f"{c.get('id')}: keys the builder does not keep: {sorted(extra)}")
@@ -100,6 +109,8 @@ def check_site(site: Path, proof: dict | None = None) -> list[str]:
                 problems.append(f"{c.get('id')}: recent carries {sorted(set(c['recent']) - set(RECENT_KEYS))}")
         if proof is not None:
             problems += differences(cards, proof)
+        if self_proof is not None:
+            problems += [f"self-scout {d}" for d in differences(mine, self_proof)]
     except (OSError, ValueError) as e:
         problems.append(f"static/data.js: {e}")
         data = {}
@@ -196,7 +207,8 @@ def main(argv=None) -> int:
     ap.add_argument("--live", metavar="URL", help="the live checker's tunnel address (python -m proveit.public)")
     a = ap.parse_args(argv)
     proof = json.loads((PROOF_DIR / "demo.json").read_text(encoding="utf-8"))
-    problems = check_site(a.site, proof)
+    self_proof = json.loads((PROOF_DIR / "self_scout.json").read_text(encoding="utf-8"))
+    problems = check_site(a.site, proof, self_proof)
     if problems:
         print("not uploaded:")
         print("\n".join(f"  {p}" for p in problems))

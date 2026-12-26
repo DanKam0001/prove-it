@@ -20,8 +20,22 @@ const EXAMPLE = [
   "- Their Sova recons early on attack.",
 ].join("\n");
 
+// The self-scout (proveit/proof.py SELF_DOC): lines a rival might write about Cloud9, read as what they get right.
+const SELF = [
+  "# Cloud9",
+  "- Their Breach uses Fault Line early on attack.",
+  "- Their Sova recons early on defense.",
+  "- They are strong on attack.",
+  "- They go B on attack.",
+  "- They always have an Operator on defense.",
+  "- They save after losing the pistol.",
+  "- They win the pistol on defense.",
+  "- They fake A then hit B on Lotus.",
+].join("\n");
+
 let cards = [];
 let current = null;
+let shown = null; // the last sheet drawn, [res, note], so the self-view switch can redraw it
 let fields = STATIC ? STATIC.fields : null;
 
 function stampClass(s) {
@@ -38,6 +52,9 @@ const CALL_CLASS = {
   "CAN'T TELL YET": "c-tell", "CHECK THE VOD": "c-vod",
 };
 const callOf = (c) => c.call || c.stamp;
+// "Notes about my own team": the same calls and numbers, each action worded as what a rival can read about you.
+const selfView = () => Boolean($("self-view") && $("self-view").checked);
+const actionOf = (c) => (selfView() && c.self_prepare) || c.prepare;
 const callRank = (c) => { const i = CALL_ORDER.indexOf(callOf(c)); return i < 0 ? CALL_ORDER.length : i; };
 
 function bar(c) {
@@ -77,7 +94,7 @@ function cardHtml(c) {
   const call = callOf(c);
   const evidence = c.stamp && c.stamp !== call ? `<span class="evidence">evidence: <b>${esc(c.stamp)}</b></span>` : "";
   let mid = `<p class="quote">“${esc(c.line)}”</p>`;
-  if (c.prepare) mid += `<p class="action">${esc(c.prepare)}</p>`;
+  if (actionOf(c)) mid += `<p class="action">${esc(actionOf(c))}</p>`;
   if (c.scope) mid += `<p class="scope">${esc(c.headline || "")} · ${esc(c.scope)}</p>`;
   if (c.why) mid += `<p class="reason">${esc(c.why)}</p>`;
   if (c.stamp === "CAN'T OBSERVE") mid += `<p class="reason">${esc(c.what || "")}: ${esc(c.reason)}.</p>`;
@@ -95,11 +112,13 @@ function teamOf(list) {
 function planText(list) {
   const team = teamOf(list);
   const NL = "\n";
-  let t = `Game plan${team ? ` vs ${team}` : ""} (Prove It, ${list.length} line${list.length === 1 ? "" : "s"} checked)` + NL;
+  const what = selfView() ? `Self-scout${team ? ` of ${team}` : ""}: what a rival's notes get right` :
+    `Game plan${team ? ` vs ${team}` : ""}`;
+  let t = `${what} (Prove It, ${list.length} line${list.length === 1 ? "" : "s"} checked)` + NL;
   CALL_ORDER.concat(["DATA ERROR"]).forEach((call) => {
     const these = list.filter((c) => callOf(c) === call);
     if (!these.length) return;
-    t += NL + call + NL + these.map((c) => `- "${c.line}"` + NL + `  ${c.prepare || c.message || ""}`).join(NL) + NL;
+    t += NL + call + NL + these.map((c) => `- "${c.line}"` + NL + `  ${actionOf(c) || c.message || ""}`).join(NL) + NL;
   });
   return t;
 }
@@ -108,12 +127,17 @@ function planHead(list) {
   const team = teamOf(list);
   const counts = CALL_ORDER.map((call) => [call, list.filter((c) => callOf(c) === call).length]).filter(([, n]) => n);
   const pills = counts.map(([call, n]) => `<span class="pill ${CALL_CLASS[call]}"><b>${n}</b> ${esc(call)}</span>`).join("");
-  return `<div class="planhead"><div><h2>Game plan${team ? ` vs ${esc(team)}` : ""}</h2>` +
+  const title = selfView() ? `Self-scout: what a rival's notes on ${esc(team || "you")} get right` :
+    `Game plan${team ? ` vs ${esc(team)}` : ""}`;
+  const sub = selfView() ? '<p class="selfnote">Read each call as the rival\'s: PLAN FOR IT is a habit they can ' +
+    "plan for, WRONG is a note on you the rounds disprove, CAN'T TELL YET is too few rounds for them to read.</p>" : "";
+  return `<div class="planhead"><div><h2>${title}</h2>${sub}` +
     `<div class="pills">${pills}</div></div><button id="copyplan" class="ghost" type="button">Copy plan</button></div>`;
 }
 
 function renderSheet(res, note) {
   const sheet = $("sheet");
+  shown = [res, note];
   if (res.empty || res.error) {
     sheet.innerHTML = `<div class="banner">${esc(res.message || res.error)}</div>`;
     return;
@@ -165,8 +189,19 @@ async function api(path, body) {
 
 // The hosted copy without a live answer: the proof run's example cards, with why they are shown.
 function showFrozen(note) {
-  renderSheet({ cards: STATIC.cards }, note);
-  $("timer").textContent = STATIC.timer || "";
+  const me = Boolean(STATIC.self) && $("doc").value.trim() === STATIC.self.doc.trim();
+  renderSheet({ cards: me ? STATIC.self.cards : STATIC.cards }, note);
+  $("timer").textContent = (me ? STATIC.self.timer : STATIC.timer) || "";
+}
+
+// The self-scout: a rival's notes on Cloud9, worded as what they get right about you. The hosted copy shows the proof
+// run's cards for it (the same numbers the live checker gives), so it works with the PC off too.
+function scoutSelf() {
+  $("doc").value = STATIC ? STATIC.self.doc : SELF;
+  $("self-view").checked = true;
+  $("act-note").hidden = true;
+  if (STATIC) showFrozen("");
+  else check();
 }
 
 async function check() {
@@ -430,18 +465,27 @@ async function init() {
   $("copysql").addEventListener("click", copySql);
   $("doc").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) check(); });
   showForward();
+  $("self-view").addEventListener("change", () => { if (shown && cards.length) renderSheet(...shown); });
   if (STATIC) {
     $("doc").value = STATIC.doc;
     ["rerun", "datagrip"].forEach((id) => { $(id).disabled = true; $(id).hidden = true; });
     renderSheet({ cards: STATIC.cards });
     $("timer").textContent = STATIC.timer || "";
     $("check").addEventListener("click", check);
-    $("example").addEventListener("click", () => { $("doc").value = STATIC.doc; $("act-note").hidden = true; showFrozen(""); });
+    $("example").addEventListener("click", () => {
+      $("doc").value = STATIC.doc; $("self-view").checked = false; $("act-note").hidden = true; showFrozen("");
+    });
+    if (STATIC.self) $("self-scout").addEventListener("click", scoutSelf);
+    else $("self-scout").hidden = true;
     goLive();
+    if (location.hash === "#self" && STATIC.self) scoutSelf();
     return;
   }
   $("check").addEventListener("click", check);
-  $("example").addEventListener("click", () => { $("doc").value = EXAMPLE; $("act-note").hidden = true; check(); });
+  $("example").addEventListener("click", () => {
+    $("doc").value = EXAMPLE; $("self-view").checked = false; $("act-note").hidden = true; check();
+  });
+  $("self-scout").addEventListener("click", scoutSelf);
   $("rerun").addEventListener("click", () => {
     const c = cards[current];
     rerun({ id: c.id, line: c.line, reading: c.reading, sql: $("sql").value });
@@ -452,6 +496,7 @@ async function init() {
     fields = await r.json();
   } catch (e) { fields = null; }
   if (location.hash === "#example") { $("doc").value = EXAMPLE; check(); }
+  if (location.hash === "#self") scoutSelf();
   secondAct();
 }
 

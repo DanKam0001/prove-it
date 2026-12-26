@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.second_act (POST /api/check)",
- "made_at": "2026-12-26T18:18:17+00:00",
+ "made_at": "2026-12-26T18:27:05+00:00",
  "model": "claude-sonnet-5-5",
  "generated_on": "2026-12-08",
  "how": "made elsewhere from prompt.txt, pasted into a file and frozen with --freeze",
@@ -200,7 +200,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "No special plan: it is true (81%), but the league's 82% (9054 of 11080) is inside this team's 90% range 79%-83%, so plan for it as for any team.",
    "unit": "round",
-   "ms": 296.3,
+   "ms": 282.3,
    "reading": {
     "observable": true,
     "team": "Cloud9",
