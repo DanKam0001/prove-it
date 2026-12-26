@@ -5,7 +5,8 @@
 The hosted page (Vercel) rewrites its /api/* to this app through a tunnel, under a secret path prefix kept in
 runs/public/prefix.txt (gitignored), so the tunnel address alone answers nothing. What goes out is what a card on
 the hosted copy shows (static.trim): stamp, call, counts, interval, league rate, the reading and its SQL text, and a
-strip of at most STRIP_MAX counted rounds (map, round number, site, buy, won). Nothing else touches the store:
+strip of at most STRIP_MAX counted rounds (map, round number, site, buy, won), and for up to CHARTS_MAX utility or
+Operator claims the binned map chart (charts.py: shaded cells, never a position). Nothing else touches the store:
 - three routes only: /api/health, /api/check, /api/second-act (the frozen LLM report, already in the repo);
 - no SQL can be sent (the reading comes from the parser), and the store opens read-only with a SELECT-only
   authoriser (engine.connect);
@@ -31,12 +32,13 @@ from pydantic import BaseModel
 from . import app as local
 from . import second_act
 from .config import RUNS_DIR
-from .static import trim
+from .static import trim, with_charts
 
 PREFIX_FILE = RUNS_DIR / "public" / "prefix.txt"
 MAX_CHARS = 4000
 MAX_LINES = 40
 STRIP_MAX = 40
+CHARTS_MAX = 4  # map charts per check (charts.py), the slowest part of a card
 PER_MINUTE = 10
 PER_DAY = 120
 DAY_CAP = 600
@@ -101,7 +103,8 @@ def check(text: str) -> dict:
     res = local.check_text(text)
     if res.get("empty"):
         return res
-    return {"cards": [public_card(c) for c in res["cards"]], "ms": res["ms"], "live": True}
+    cards = with_charts([public_card(c) for c in res["cards"]], most=CHARTS_MAX)
+    return {"cards": cards, "ms": res["ms"], "live": True}
 
 
 def make_app(prefix: str = "", limiter: Limiter | None = None) -> FastAPI:

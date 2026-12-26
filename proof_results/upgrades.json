@@ -1,6 +1,6 @@
 {
  "made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)",
- "made_at": "2026-12-26T17:31:26+00:00",
+ "made_at": "2026-12-26T17:57:46+00:00",
  "doc": "# G2 Esports\n- Their Sova recons early on attack.\n- They smoke in the buy phase on defense.\n- Their Viper mollies after the plant.\n- They force after losing a round.\n- They get a lot of thrifties.\n",
  "error": null,
  "cards": [
@@ -24,7 +24,7 @@
    "why": "the whole interval is at or above 0.5",
    "prepare": "Plan for it: their Sova used Recon Bolt in the first 20 s in 141 of 169 rounds (83%), against the league's 75% (2061 of 2741).",
    "unit": "round",
-   "ms": 114.2,
+   "ms": 103.9,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -1114,6 +1114,11 @@
       "rounds_placed": 9
      }
     ]
+   },
+   "chart": {
+    "map": "ascent",
+    "held": 56,
+    "rounds": 72
    }
   },
   {
@@ -1136,7 +1141,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Don't plan for it: used a smoke in the buy phase in 242 of 760 rounds (32%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 288.2,
+   "ms": 272.9,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -5802,6 +5807,11 @@
       "rounds_placed": 1
      }
     ]
+   },
+   "chart": {
+    "map": "lotus",
+    "held": 128,
+    "rounds": 146
    }
   },
   {
@@ -5824,7 +5834,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Don't plan for it: their Viper used Snake Bite after the plant in 17 of 241 rounds (7%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 115.8,
+   "ms": 116.7,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -7341,6 +7351,11 @@
       "rounds_placed": 3
      }
     ]
+   },
+   "chart": {
+    "map": "lotus",
+    "held": 4,
+    "rounds": 88
    }
   },
   {
@@ -7363,7 +7378,7 @@
    "why": "the whole interval is below 0.5",
    "prepare": "Don't plan for it: were on a semi-eco/semi-buy in 205 of 596 rounds (34%), not \"usually\" (at least 50%).",
    "unit": "round",
-   "ms": 47.4,
+   "ms": 42.5,
    "reading": {
     "observable": true,
     "team": "G2 Esports",
@@ -11061,7 +11076,7 @@
    "why": "the interval still straddles 0.35",
    "prepare": "Can't tell yet: won in 23 of 81 rounds (28%); the 90% range 21%-37% still includes 35%.",
    "unit": "round",
-   "ms": 24.4,
+   "ms": 23.9,
    "reading": {
     "observable": true,
     "team": "G2 Esports",

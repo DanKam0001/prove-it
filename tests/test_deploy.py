@@ -7,7 +7,7 @@ import synth
 from proveit import app as app_mod
 from proveit import deploy, engine, static
 
-DOC = "# Alpha\n- They go B on attack.\n- They are strong on Haven.\n- They lurk a lot"
+DOC = "# Alpha\n- They go B on attack.\n- They are strong on Haven.\n- They lurk a lot\n- Their Sova recons early on attack."
 
 
 @pytest.fixture
@@ -55,6 +55,15 @@ def test_a_round_id_a_date_or_a_position_in_the_data_stops_it(site):
         assert what in text
 
 
+def test_a_cards_sql_may_name_columns_and_its_chart_passes_but_ids_elsewhere_do_not(site):
+    data = deploy._load_js(site / "static" / "data.js", "PROVEIT_STATIC")
+    recon = data["cards"][-1]
+    assert "game_id" in recon["sql"] and recon["chart"]["svg"].startswith("<svg")
+    assert deploy.check_site(site) == []
+    _edit_data(site, lambda d: d["cards"][-1]["chart"].update(note="game_id 7"))
+    assert any("contains game_id" in p for p in deploy.check_site(site))
+
+
 def test_the_recent_window_start_and_the_timer_are_the_only_dates_allowed(site):
     def recent(data):
         data["cards"][0]["recent"] = {"since": "2025-06-02", "x": 1, "n": 2, "stamp": "TOO FEW ROUNDS"}
@@ -77,6 +86,8 @@ def test_cards_must_still_equal_the_proof_run(site):
     cards = deploy._load_js(site / "static" / "data.js", "PROVEIT_STATIC")["cards"]
     proof = {"cards": [{"id": c["id"], "line": c["line"], "stamp": c["stamp"], "x": c.get("x"), "n": c.get("n"),
                         "base_x": c.get("base_x"), "base_n": c.get("base_n"),
+                        "chart": c["chart"] and {k: c["chart"][k] for k in ("map", "held", "rounds")}
+                        if "chart" in c else None,
                         "counted": [{"map": r["map"], "round": r.get("round_num"), "hit": bool(r["hit"])}
                                     for r in c.get("rounds", [])]} for c in cards]}
     assert deploy.check_site(site, proof) == []

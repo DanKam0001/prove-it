@@ -33,6 +33,7 @@ from datetime import datetime, timezone
 
 from . import engine, second_act, stamps
 from .abilities import OWNER
+from . import charts
 from .minimap import UNIT
 from .config import DB_PATH, PROOF_DIR, ROOT
 from .rules import load_rules
@@ -44,6 +45,7 @@ DEMO_DOC = """# G2 Esports
 - They go B after winning the pistol on attack.
 - They win most pistol rounds against Cloud9.
 - They love to fake A before hitting B.
+- Their Sova recons early on attack.
 """
 # claims only the ability casts and the previous-round columns can check (rules.md sections 1, 2 and 3b)
 UPGRADE_DOC = """# G2 Esports
@@ -257,8 +259,11 @@ def run_product() -> tuple[dict, dict, dict, dict]:
         for c in res.get("cards", []):
             cards.append(_card(c))
             if c.get("n") is not None and c["stamp"] not in ("CAN'T OBSERVE", "DATA ERROR"):  # as app.js asks
-                cards[-1]["minimap"] = _drawn(client.post("/api/minimap", json={
-                    "id": c["id"], "line": c["line"], "reading": c["reading"]}).json())
+                drawn = client.post("/api/minimap", json={"id": c["id"], "line": c["line"],
+                                                          "reading": c["reading"]}).json()
+                cards[-1]["minimap"] = _drawn(drawn)
+                if charts.wanted(c):  # the binned chart the hosted copy shows for this card: its counts only
+                    cards[-1]["chart"] = charts.counts(charts.chart_of(drawn))
         return {"made_by": "python -m proveit.proof (POST /api/check, POST /api/minimap)", "made_at": _now(),
                 "doc": doc, "error": res.get("error"), "cards": cards,
                 "stamps": [c["stamp"] for c in res.get("cards", [])]}

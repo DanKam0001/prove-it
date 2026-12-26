@@ -60,12 +60,15 @@ def _load_js(path: Path, var: str) -> dict:
     return json.loads(text[len(head):-1])
 
 
-def _sheet_text(data: dict) -> str:
+def _sheet_text(data: dict, sql: bool = True) -> str:
     """The sheet's data as text, minus the dates it shows on purpose: the timer line (when the proof run was made)
-    and each card's recent-form window start (the store's last day minus the rule's days, not a match date)."""
+    and each card's recent-form window start (the store's last day minus the rule's days, not a match date). With
+    sql=False the cards' SQL text goes too: a query names columns such as game_id to join on, which is not data."""
     data = {k: v for k, v in data.items() if k != "timer"}
     data["cards"] = [{**c, "recent": {k: v for k, v in c["recent"].items() if k != "since"}} if c.get("recent") else c
                      for c in data.get("cards", [])]
+    if not sql:
+        data["cards"] = [{k: v for k, v in c.items() if k != "sql"} for c in data["cards"]]
     return json.dumps(data, ensure_ascii=False)
 
 
@@ -80,7 +83,7 @@ def check_site(site: Path, proof: dict | None = None) -> list[str]:
         problems.append(f"files differ from the builder's: extra {extra}, missing {missing}")
     size = sum((site / f).stat().st_size for f in files)
     if size > MAX_BYTES:
-        problems.append(f"{size} bytes, more than the {MAX_BYTES} a page of five cards needs")
+        problems.append(f"{size} bytes, more than the {MAX_BYTES} a page of a few cards needs")
 
     try:
         data = _load_js(site / "static" / "data.js", "PROVEIT_STATIC")
@@ -107,12 +110,13 @@ def check_site(site: Path, proof: dict | None = None) -> list[str]:
         path = site / f
         text = path.read_text(encoding="utf-8", errors="replace")
         leaks = dict(LEAKS)
+        words = text
         if f == "static/data.js" and data:
-            text = _sheet_text(data)
+            text, words = _sheet_text(data), _sheet_text(data, sql=False)
         elif f == "static/eval-data.js":
             leaks.pop("a date")  # the eval page shows when the labels and the parser were committed: our dates
         if f in DATA_FILES:  # the page code names fields the local app uses; only the data must not carry them
-            problems += [f"{f}: contains {w}" for w in FORBIDDEN_WORDS if w in text]
+            problems += [f"{f}: contains {w}" for w in FORBIDDEN_WORDS if w in words]
         for what, pattern in leaks.items():
             m = pattern.search(text)
             if m:

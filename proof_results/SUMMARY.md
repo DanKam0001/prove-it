@@ -1,6 +1,6 @@
 # Proof results
 
-Made by `python -m proveit.proof` on 2026-12-26T17:31:10+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
+Made by `python -m proveit.proof` on 2026-12-26T17:57:32+00:00 (UTC). Every number below is copied from the JSON file named in its section heading.
 
 ## Data scale (data_scale.json)
 
@@ -53,6 +53,7 @@ Health: `{"ok": true, "app": "Prove It", "store": true, "team_rounds": 80556, "r
 | They go B after winning the pistol on attack. | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
 | They win most pistol rounds against Cloud9. | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
 | They love to fake A before hitting B. | CAN'T OBSERVE | | | | not in the data |
+| Their Sova recons early on attack. | SUPPORTED | 141 of 169 rounds | 0.834 | 0.782-0.876 | 0.752 (2061 of 2741) |
 
 Empty paste: 0 cards, message "Nothing to check: paste one or more scouting lines.".
 
@@ -80,6 +81,7 @@ Empty paste: 0 cards, message "Nothing to check: paste one or more scouting line
 | They go B after winning the pistol on attack. | Where the spike went down, in the counted rounds that had a plant | 34 of 34 | 34 (12) | 34 of 34 | 11 |
 | They win most pistol rounds against Cloud9. | Where the spike went down, in the counted rounds that had a plant | 9 of 14 | 9 (7) | 9 of 9 | 6 |
 | They love to fake A before hitting B. | not drawn (CAN'T OBSERVE) | | | | |
+| Their Sova recons early on attack. | Where the caster stood for each cast that made the claim hold (not where it landed) | 141 of 169 | 141 (141) | 136 of 141 | 6 |
 | Their Sova recons early on attack. | Where the caster stood for each cast that made the claim hold (not where it landed) | 141 of 169 | 141 (141) | 136 of 141 | 6 |
 | They smoke in the buy phase on defense. | Where the caster stood for each cast that made the claim hold (not where it landed) | 242 of 760 | 261 (261) | 261 of 261 | 11 |
 | Their Viper mollies after the plant. | Where the caster stood for each cast that made the claim hold (not where it landed) | 17 of 241 | 17 (17) | 17 of 17 | 5 |
@@ -112,9 +114,9 @@ Written by claude-sonnet-5-5 on 2026-12-08 from `eval/second_act/prompt.txt` (ma
 
 ## Check timings (timings.json)
 
-- Start-up (name tables and grammar): 445.9 ms.
-- First Check of the 6-line doc: 127.6 ms in the server, 144.6 ms round trip.
-- Next 10 Checks: median 92.2 ms in the server (max 109.2 ms), median 110.8 ms round trip.
+- Start-up (name tables and grammar): 427.5 ms.
+- First Check of the 7-line doc: 234.0 ms in the server, 255.6 ms round trip.
+- Next 10 Checks: median 198.9 ms in the server (max 223.4 ms), median 217.4 ms round trip.
 
 ## Parser and stamps against the hand labels (eval.json)
 
@@ -126,8 +128,8 @@ The grammar was written with these lines in view: this is a development set, not
 - Store vs raw-feed counts on the hand readings: 104 of 104 identical.
 - Lines the parser gets wrong: p15, p23, p25, p36, p43, p45, p50, p58.
 - Stamps that disagree with the label (line#reading: label -> stamp given): p15#0: TOO FEW ROUNDS -> SUPPORTED; p25#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p36#0: TOO FEW ROUNDS -> CAN'T OBSERVE; p43#1: TOO FEW ROUNDS -> NO READING; p45#0: CONTRADICTED -> TRUE BUT NOT A TELL; p50#0: TOO FEW ROUNDS -> CAN'T OBSERVE.
-- Cold run (parse + check every line): 3.568 s; this run was cold: 4.038 s.
+- Cold run (parse + check every line): 3.568 s; this run used the cache: 0.012 s.
 
 ## Tests (tests.json)
 
-`201 passed in 9.02s` (exit code 0).
+`218 passed in 9.68s` (exit code 0).

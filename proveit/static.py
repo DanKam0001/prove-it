@@ -18,6 +18,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from . import charts, engine
 from .config import PROOF_DIR, ROOT
 from .proof import DEMO_DOC
 
@@ -25,7 +26,7 @@ SITE_DIR = ROOT / "site"
 WEB = Path(__file__).with_name("web")
 CARD_KEYS = ("id", "line", "call", "stamp", "core_stamp", "headline", "scope", "asserts", "target", "x", "n", "rate",
              "lo", "hi", "base", "base_x", "base_n", "why", "reason", "what", "message", "prepare", "unit", "team",
-             "sql", "reading")
+             "sql", "reading", "chart")
 ROUND_KEYS = ("map", "round_num", "site", "buy", "won", "hit", "league", "maps_won", "maps_lost")
 RECENT_KEYS = ("since", "x", "n", "stamp")
 
@@ -49,7 +50,24 @@ def payload(doc: str = DEMO_DOC) -> dict:
     res = client.post("/api/check", json={"text": doc}).json()
     if res.get("error"):
         raise RuntimeError(res["error"])
-    return {"doc": doc, "cards": [trim(c) for c in res.get("cards", [])], "fields": client.get("/api/fields").json()}
+    cards = [trim(c) for c in res.get("cards", [])]
+    with_charts(cards)
+    return {"doc": doc, "cards": cards, "fields": client.get("/api/fields").json()}
+
+
+def with_charts(cards: list[dict], most: int | None = None) -> list[dict]:
+    """Add the binned map chart (charts.py) to the utility and Operator cards, at most `most` of them."""
+    todo = [c for c in cards if charts.wanted(c)][:most]
+    if todo:
+        con = engine.connect()
+        try:
+            for c in todo:
+                chart = charts.for_card(c, con)
+                if chart:
+                    c["chart"] = chart
+        finally:
+            con.close()
+    return cards
 
 
 def differences(cards: list[dict], proof: dict) -> list[str]:
@@ -66,6 +84,9 @@ def differences(cards: list[dict], proof: dict) -> list[str]:
         ref = [(r.get("map"), r.get("round"), r.get("hit")) for r in w.get("counted", [])]
         if got != ref:
             out.append(f"{w.get('id')}: the counted rounds differ from the proof run")
+        if charts.counts(c.get("chart")) != w.get("chart"):
+            out.append(f"{w.get('id')}: the map chart {charts.counts(c.get('chart'))} here, "
+                       f"{w.get('chart')} in the proof run")
     return out
 
 

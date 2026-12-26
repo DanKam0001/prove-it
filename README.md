@@ -26,9 +26,12 @@ The sheet opens with a scouting doc about G2 Esports. Checked through the app's 
 | They go B after winning the pistol on attack. | WRONG | CONTRADICTED | 12 of 34 rounds | 0.353 | 0.234-0.494 | 0.390 (113 of 290) |
 | They win most pistol rounds against Cloud9. | CAN'T TELL YET | TOO FEW ROUNDS | 10 of 14 rounds | 0.714 | 0.494-0.865 | 0.467 (42 of 90) |
 | They love to fake A before hitting B. | CHECK THE VOD | CAN'T OBSERVE | | | | not in the data |
+| Their Sova recons early on attack. | PLAN FOR IT | SUPPORTED | 141 of 169 rounds | 0.834 | 0.782-0.876 | 0.752 (2061 of 2741) |
 
 10 of 14 looks like "most", but the interval still reaches below half, so the card refuses to call it. A fake is a
-plan, and GRID records what happened, not what a team meant.
+plan, and GRID records what happened, not what a team meant. The Sova line clears the league's 75% (its whole
+interval sits above it), and its card shows where: on Ascent, where Sova stood for the 56 early recon casts in the 72
+rounds counted there, binned on the map.
 
 ## The stamps
 
@@ -94,7 +97,16 @@ middle of their buy-phase casts) is at the bottom, which is not the in-game orie
 not in the data. Derive stores the outlines: 13 maps, each from 1429 to 182539 positions
 ([data_scale.json](proof_results/data_scale.json) `map_frames`). For the demo card "They go B after winning the
 pistol on attack" all 34 counted rounds are placed, and every point falls on the drawn floor; the counts for every
-proof card are in [RESULTS.md](RESULTS.md). The hosted copy has no minimap.
+proof card are in [RESULTS.md](RESULTS.md).
+
+The hosted copy and the live paste box never carry a position. For utility and Operator claims (ability casts, first
+kills and deaths, opening kills with a weapon) they show a binned chart instead (`proveit/charts.py`): the map with the
+most counted rounds, the floor and the rounds where the claim held both binned into 24 cells across, each cell shaded
+by how many of those rounds fell in it, plus site letters and the attack spawn on the same cells. It is drawn on the
+PC that holds the store and leaves it as shaded squares, a chart in the licence's sense, from which no round's
+position can be read back. The proof run records each chart's map and counts ([demo.json](proof_results/demo.json)
+`chart`), and the hosted build refuses to upload a chart whose counts differ. For the Sova card: Ascent, 56 casts
+that made the claim hold, in the 72 rounds counted there.
 
 ## Second act: a chat model's scouting report, line by line
 
@@ -189,17 +201,18 @@ rounds by reference, to label and hand to whoever writes the detector.
 .venv\Scripts\python.exe -m proveit.static        # writes site/ (gitignored): index.html and static/
 ```
 
-It sends the example doc through `/api/check` on your store and keeps what the five cards show: the stamps, counts,
-intervals, league rates, readings and SQL, and for each counted round only its strip tile (map, round number, site,
-buy, won or lost). No series ids, opponents, dates, positions, round table or database, so no minimap and no second
-act. It refuses to build unless every card equals [proof_results/demo.json](proof_results/demo.json). The page
+It sends the example doc through `/api/check` on your store and keeps what the six cards show: the stamps, counts,
+intervals, league rates, readings and SQL, for each counted round only its strip tile (map, round number, site, buy,
+won or lost), and the Sova card's binned map chart. No series ids, opponents, dates, positions, round table or
+database, so no schematic with points and no second act. It refuses to build unless every card equals [proof_results/demo.json](proof_results/demo.json). The page
 cannot run a query of its own. Its eval page shows [proof_results/eval.json](proof_results/eval.json) as it is.
 
 The paste box is live: [prove-it-brown.vercel.app](https://prove-it-brown.vercel.app) sends pasted notes to
 `python -m proveit.public`, a second small app on the PC that holds the store, through a tunnel. The GRID licence
 lets results and charts be shown to judges and in demos but not the data or anything that rebuilds it, so the rows
 never leave that PC. The live app has three routes (`/api/health`, `/api/check`, `/api/second-act`), takes no SQL,
-returns the same card keys as the hosted copy with the strip cut to the latest 40 counted rounds, caps a paste at 40
+returns the same card keys as the hosted copy with the strip cut to the latest 40 counted rounds and binned map charts
+for up to 4 utility or Operator claims, caps a paste at 40
 lines, and limits each address to 10 checks a minute and 120 a day (600 a day overall). The pasted text is not kept.
 When the PC is off, the page says so and shows the frozen example instead.
 
@@ -271,6 +284,7 @@ to any model or outside service, and claims stay about teams, sides, agents and 
 - `proveit/parse/`: the deterministic claim grammar. The same paste always gives the same chips.
 - `proveit/engine.py`, `proveit/stamps.py`: the SQL, the Wilson interval, the base rate and the stamp.
   `proveit/minimap.py`: the map outlines and where a card's rounds happened.
+  `proveit/charts.py`: the binned map chart the hosted copy and the live paste box show instead of positions.
 - `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/static.py`: its hosted copy. `proveit/public.py`:
   the live paste box behind it.
   `proveit/mcp_server.py`: the MCP tools.

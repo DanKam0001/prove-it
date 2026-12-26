@@ -142,7 +142,9 @@ Every plant point falls on the drawn floor; 5 of the 141 Sova cast points fall j
 The outlines are not map images. Derive draws each map's floor from the store's own kill and buy-phase cast
 positions: 13 maps, each from 1429 to 182539 positions ([data_scale.json](proof_results/data_scale.json)
 `map_frames`). The attackers' spawn is at the bottom, which is not the in-game orientation, and walls, doors and
-heights are not in the data. The hosted copy carries no minimap and no position (`tests/test_static.py`).
+heights are not in the data. The hosted copy carries no minimap and no position (`tests/test_static.py`). For cast,
+first-duel and opening-weapon cards it shows a binned chart instead (`proveit/charts.py`, `tests/test_charts.py`):
+shaded cells on a 24-cell grid of the card's top map; the proof run keeps its map and counts (`chart` on each card).
 
 ## 8. Speed
 

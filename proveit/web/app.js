@@ -17,6 +17,7 @@ const EXAMPLE = [
   "- They go B after winning the pistol on attack.",
   "- They win most pistol rounds against Cloud9.",
   "- They love to fake A before hitting B.",
+  "- Their Sova recons early on attack.",
 ].join("\n");
 
 let cards = [];
@@ -224,9 +225,22 @@ function strip(c) {
 
 let mapSeq = 0;
 
+// The hosted copy carries no position: for utility and Operator claims it shows the binned chart (charts.py).
+function heatChart(c) {
+  const el = $("minimap"), title = $("map-title"), ch = c.chart;
+  el.hidden = title.hidden = !ch;
+  el.innerHTML = "";
+  if (!ch) return;
+  title.innerHTML = `Where <span class="hint">it happened, in shaded cells (darker = more)</span>`;
+  el.innerHTML = `<figure class="mm hm">${ch.svg}<figcaption><b>${esc(ch.map)}</b> ${ch.rounds} rounds counted ` +
+    `there</figcaption></figure><p class="note">${esc(ch.note)} Drawn from the store's own positions on the PC ` +
+    "that holds the data; only the shaded cells leave it. Not the in-game minimap: no walls, doors or heights.</p>";
+}
+
 async function minimap(c) {
   const el = $("minimap"), title = $("map-title"), seq = ++mapSeq;
-  const show = !STATIC && c.n != null && c.stamp !== "CAN'T OBSERVE" && c.stamp !== "DATA ERROR";
+  if (STATIC) { heatChart(c); return; }
+  const show = c.n != null && c.stamp !== "CAN'T OBSERVE" && c.stamp !== "DATA ERROR";
   el.hidden = title.hidden = !show;
   el.innerHTML = "";
   if (!show) return;

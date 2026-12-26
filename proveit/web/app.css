@@ -162,7 +162,7 @@ main.show-detail .detail { display: grid; grid-template-rows: auto 1fr; min-heig
 .minimap > .note { flex-basis: 100%; margin: 0; }
 .mm { margin: 0; width: 190px; }
 .mm svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--paper); }
-.mm .floor { fill: var(--soft); stroke: var(--line); stroke-width: 0.5; }
+.mm .floor { fill: #262a33; stroke: #333844; stroke-width: 0.5; }
 .mm circle { fill: var(--paper); stroke: var(--ink); stroke-width: 0.8; }
 .mm circle.hit { fill: var(--accent); stroke: var(--accent); fill-opacity: 0.75; }
 .mm .site { font: 700 16px/1 system-ui, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central;
@@ -170,6 +170,13 @@ main.show-detail .detail { display: grid; grid-template-rows: auto 1fr; min-heig
 .mm .spawn { font: 600 9px/1 system-ui, sans-serif; fill: var(--muted); text-anchor: middle;
   dominant-baseline: central; }
 .mm figcaption { font-size: 11.5px; color: var(--muted); padding-top: 2px; }
+.mm.hm { width: 300px; }
+.heat .fl { fill: #262a33; }
+.heat .hc { fill: var(--accent); }
+.heat .st { font: 700 14px/1 system-ui, sans-serif; fill: var(--ink); text-anchor: middle;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.heat .sp { font: 700 8px/1 system-ui, sans-serif; fill: var(--ink); text-anchor: middle;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 2.5px; }
 .mm figcaption b { color: var(--ink); text-transform: capitalize; }
 
 footer { padding: 8px 32px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
