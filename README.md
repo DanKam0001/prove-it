@@ -94,7 +94,7 @@ middle of their buy-phase casts) is at the bottom, which is not the in-game orie
 not in the data. Derive stores the outlines: 13 maps, each from 1429 to 182539 positions
 ([data_scale.json](proof_results/data_scale.json) `map_frames`). For the demo card "They go B after winning the
 pistol on attack" all 34 counted rounds are placed, and every point falls on the drawn floor; the counts for every
-proof card are in [RESULTS.md](RESULTS.md). The hosted read-only copy has no minimap.
+proof card are in [RESULTS.md](RESULTS.md). The hosted copy has no minimap.
 
 ## Second act: a chat model's scouting report, line by line
 
@@ -183,7 +183,7 @@ card's SQL to `queries/<claim-id>.sql` and opens it in DataGrip when it is insta
 reason is "in the data, no detector yet" can write `tasks/<claim-id>.md`: the claim, the fields, and the team's latest
 rounds by reference, to label and hand to whoever writes the detector.
 
-## The hosted read-only copy
+## The hosted copy, with a live paste box
 
 ```bash
 .venv\Scripts\python.exe -m proveit.static        # writes site/ (gitignored): index.html and static/
@@ -193,8 +193,20 @@ It sends the example doc through `/api/check` on your store and keeps what the f
 intervals, league rates, readings and SQL, and for each counted round only its strip tile (map, round number, site,
 buy, won or lost). No series ids, opponents, dates, positions, round table or database, so no minimap and no second
 act. It refuses to build unless every card equals [proof_results/demo.json](proof_results/demo.json). The page
-cannot run a query; it says "Run it locally to edit claims, chips or SQL". Its eval page shows
-[proof_results/eval.json](proof_results/eval.json) as it is.
+cannot run a query of its own. Its eval page shows [proof_results/eval.json](proof_results/eval.json) as it is.
+
+The paste box is live: [prove-it-brown.vercel.app](https://prove-it-brown.vercel.app) sends pasted notes to
+`python -m proveit.public`, a second small app on the PC that holds the store, through a tunnel. The GRID licence
+lets results and charts be shown to judges and in demos but not the data or anything that rebuilds it, so the rows
+never leave that PC. The live app has three routes (`/api/health`, `/api/check`, `/api/second-act`), takes no SQL,
+returns the same card keys as the hosted copy with the strip cut to the latest 40 counted rounds, caps a paste at 40
+lines, and limits each address to 10 checks a minute and 120 a day (600 a day overall). The pasted text is not kept.
+When the PC is off, the page says so and shows the frozen example instead.
+
+```bash
+.venv\Scripts\python.exe -m proveit.public --port 8766                 # the live checker, on 127.0.0.1
+.venv\Scripts\python.exe -m proveit.deploy --prod --live https://HOST  # point the hosted page at its tunnel
+```
 
 ```bash
 .venv\Scripts\python.exe -m proveit.deploy             # check site/ and stage it; uploads nothing
@@ -259,7 +271,8 @@ to any model or outside service, and claims stay about teams, sides, agents and 
 - `proveit/parse/`: the deterministic claim grammar. The same paste always gives the same chips.
 - `proveit/engine.py`, `proveit/stamps.py`: the SQL, the Wilson interval, the base rate and the stamp.
   `proveit/minimap.py`: the map outlines and where a card's rounds happened.
-- `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/static.py`: its hosted read-only copy.
+- `proveit/app.py`, `proveit/web/`: the verdict sheet. `proveit/static.py`: its hosted copy. `proveit/public.py`:
+  the live paste box behind it.
   `proveit/mcp_server.py`: the MCP tools.
 - `proveit/eval.py`, `eval/`, `proveit/web/eval.*`: the frozen lines, the hand labels, the scorer and its page.
   `proveit/proof.py`: the proof run. `proveit/second_act.py`, `eval/second_act/`: the frozen model report.

@@ -44,7 +44,7 @@ def test_the_pages_load_their_data_before_the_app(data, tmp_path):
     page = (out / "index.html").read_text(encoding="utf-8")
     assert page.index("static/data.js") < page.index("static/app.js")
     assert (out / "static" / "data.js").read_text(encoding="utf-8").startswith("window.PROVEIT_STATIC = {")
-    assert "Run it locally to edit" in page and 'href="eval.html"' in page
+    assert "chips and SQL edits need a local copy" in page and 'href="eval.html"' in page
     ev = (out / "eval.html").read_text(encoding="utf-8")
     assert ev.index("static/eval-data.js") < ev.index("static/eval.js")
     assert sorted(p.name for p in out.rglob("*") if p.is_file()) == [

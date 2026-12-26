@@ -1,7 +1,11 @@
 "use strict";
-// The verdict sheet. Talks to the local app (/api/...) or, in the hosted copy, reads window.PROVEIT_STATIC.
+// The verdict sheet. Talks to the local app (/api/...). The hosted copy starts from window.PROVEIT_STATIC (the proof
+// run's example cards) and sends pastes to the live checker on the PC that holds the data, when it answers.
 
 const STATIC = window.PROVEIT_STATIC || null;
+let LIVE = false;
+const OFFLINE = "The live checker is off right now: it runs on the builder's PC, because the GRID data may not " +
+  "leave it. Below is the frozen proof run of the example notes.";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f3 = (v) => (v == null ? "–" : v.toFixed(3));
@@ -107,7 +111,7 @@ function planHead(list) {
     `<div class="pills">${pills}</div></div><button id="copyplan" class="ghost" type="button">Copy plan</button></div>`;
 }
 
-function renderSheet(res) {
+function renderSheet(res, note) {
   const sheet = $("sheet");
   if (res.empty || res.error) {
     sheet.innerHTML = `<div class="banner">${esc(res.message || res.error)}</div>`;
@@ -120,7 +124,7 @@ function renderSheet(res) {
   }
   // plan order, stable within a call, so the detail view's index follows the sheet
   cards = cards.map((c, i) => [c, i]).sort((a, b) => callRank(a[0]) - callRank(b[0]) || a[1] - b[1]).map(([c]) => c);
-  sheet.innerHTML = planHead(cards);
+  sheet.innerHTML = (note ? `<div class="banner">${esc(note)}</div>` : "") + planHead(cards);
   cards.forEach((c, i) => {
     const b = document.createElement("button");
     b.className = "card";
@@ -146,26 +150,44 @@ async function copyPlan() {
   setTimeout(() => { if ($("copyplan")) $("copyplan").textContent = "Copy plan"; }, 1600);
 }
 
+function timeout(ms) {
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
+
 async function api(path, body) {
-  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body), signal: timeout(STATIC ? 20000 : 120000) });
   return r.json();
 }
 
+// The hosted copy without a live answer: the proof run's example cards, with why they are shown.
+function showFrozen(note) {
+  renderSheet({ cards: STATIC.cards }, note);
+  $("timer").textContent = STATIC.timer || "";
+}
+
 async function check() {
-  if (STATIC) return;
   const text = $("doc").value;
+  if (STATIC && !LIVE) { showFrozen(OFFLINE); return; }
   $("check").disabled = true;
   $("timer").textContent = "checking…";
   const t0 = performance.now();
   try {
     const res = await api("api/check", { text });
+    if (STATIC && res.error) { showFrozen(res.error); return; }
     renderSheet(res);
     const n = (res.cards || []).length;
     $("timer").textContent = res.empty ? "" :
-      `Checked ${n} claim${n === 1 ? "" : "s"} in ${Math.round(performance.now() - t0)} ms (server ${res.ms} ms)`;
+      `Checked ${n} claim${n === 1 ? "" : "s"} in ${Math.round(performance.now() - t0)} ms (server ${res.ms} ms)` +
+      (STATIC ? " · live, on the full store" : "");
   } catch (e) {
-    renderSheet({ error: "DATA ERROR: the app did not answer. Is it running?" });
-    $("timer").textContent = "";
+    if (STATIC) showFrozen(OFFLINE);
+    else {
+      renderSheet({ error: "DATA ERROR: the app did not answer. Is it running?" });
+      $("timer").textContent = "";
+    }
   } finally {
     $("check").disabled = false;
   }
@@ -178,8 +200,10 @@ function strip(c) {
   const rows = c.rounds || [];
   el.classList.toggle("dense", rows.length > 240);
   const unit = c.unit === "pool" ? "pool maps" : c.unit === "map" ? "maps" : "rounds";
+  const counted = c.rounds_cut ? `the latest ${rows.length} of ${c.rounds_cut} ${unit} counted (the hosted copy shows ` +
+    `${rows.length})` : `${rows.length} ${unit} counted`;
   $("strip-title").innerHTML = c.n != null && c.stamp !== "CAN'T OBSERVE"
-    ? `${rows.length} ${unit} counted <span class="strip-key"><i class="hit"></i>claim held <i></i>did not</span>`
+    ? `${counted} <span class="strip-key"><i class="hit"></i>claim held <i></i>did not</span>`
     : "No rounds: nothing to count";
   el.innerHTML = rows.map((r) => {
     if (c.unit === "pool") {
@@ -390,13 +414,15 @@ async function copySql() {
 async function init() {
   $("back").addEventListener("click", closeDetail);
   $("copysql").addEventListener("click", copySql);
+  $("doc").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) check(); });
   if (STATIC) {
     $("doc").value = STATIC.doc;
-    $("doc").readOnly = true;
-    $("readonly").hidden = false;
-    ["check", "example", "rerun", "datagrip"].forEach((id) => { $(id).disabled = true; $(id).hidden = id !== "check"; });
+    ["rerun", "datagrip"].forEach((id) => { $(id).disabled = true; $(id).hidden = true; });
     renderSheet({ cards: STATIC.cards });
     $("timer").textContent = STATIC.timer || "";
+    $("check").addEventListener("click", check);
+    $("example").addEventListener("click", () => { $("doc").value = STATIC.doc; $("act-note").hidden = true; showFrozen(""); });
+    goLive();
     return;
   }
   $("check").addEventListener("click", check);
@@ -406,7 +432,6 @@ async function init() {
     rerun({ id: c.id, line: c.line, reading: c.reading, sql: $("sql").value });
   });
   $("datagrip").addEventListener("click", datagrip);
-  $("doc").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) check(); });
   try {
     const r = await fetch("api/fields");
     fields = await r.json();
@@ -415,10 +440,34 @@ async function init() {
   secondAct();
 }
 
-// ------------------------------------------------------------ the frozen LLM report (local app only)
+// ------------------------------------------------------------ the hosted copy: is the live checker on?
+
+async function goLive() {
+  const note = $("readonly");
+  $("doc").readOnly = true;
+  $("check").disabled = true;
+  note.textContent = "Looking for the live checker…";
+  note.hidden = false;
+  let h = null;
+  try {
+    h = await (await fetch("api/health", { signal: timeout(8000) })).json();
+  } catch (e) { h = null; }
+  $("check").disabled = false;
+  if (h && h.live && h.store) {
+    LIVE = true;
+    $("doc").readOnly = false;
+    note.textContent = "Live: paste your own notes and press Check my plan. They are checked on the PC that holds " +
+      "the GRID data (it never leaves that PC) and the text is not kept. Chips and SQL edits need a local copy.";
+    secondAct();
+    if (location.hash === "#paste") { $("doc").value = ""; $("doc").focus(); }
+  } else {
+    note.textContent = OFFLINE + " Run Prove It locally to paste your own notes.";
+  }
+}
+
+// ------------------------------------------------------------ the frozen LLM report
 
 async function secondAct() {
-  if (STATIC) return;
   let a;
   try {
     a = await (await fetch("api/second-act")).json();

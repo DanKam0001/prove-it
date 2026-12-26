@@ -101,3 +101,12 @@ def test_urls_are_read_with_or_without_the_scheme():
     out = ('{"message": "Deployment prove-bsr9jxyvx-team.vercel.app ready."}\n'
            "  Aliases\n    https://prove-it-brown.vercel.app\n    https://prove-bsr9jxyvx-team.vercel.app")
     assert deploy._urls(out) == ["https://prove-bsr9jxyvx-team.vercel.app", "https://prove-it-brown.vercel.app"]
+
+
+def test_live_staging_proxies_the_api_under_the_prefix_only_in_the_staged_file(site, tmp_path):
+    dest = deploy.stage(site, tmp_path / "prove-it", live="https://tunnel.example:10000/", prefix="k3y")
+    cfg = json.loads((dest / "vercel.json").read_text(encoding="utf-8"))
+    assert cfg["rewrites"] == [{"source": "/api/:path*", "destination": "https://tunnel.example:10000/k3y/api/:path*"}]
+    assert {"key": "X-Robots-Tag", "value": "noindex, nofollow"} in cfg["headers"][0]["headers"]
+    assert not any("tunnel.example" in (dest / f).read_text(encoding="utf-8") for f in deploy.FILES)
+    assert "rewrites" not in deploy.vercel_json()

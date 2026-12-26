@@ -3,6 +3,7 @@
     python -m proveit.deploy              # check site/ and stage it; uploads nothing
     python -m proveit.deploy --preview    # upload to a Vercel preview (behind Vercel login on a new project)
     python -m proveit.deploy --prod       # the public copy; only with the submission
+    python -m proveit.deploy --prod --live https://HOST:PORT   # and send the paste box to the live checker
 
 Build site/ first with `python -m proveit.static`. The check refuses to upload unless:
 - site/ holds exactly the seven files the builder writes;
@@ -11,6 +12,10 @@ Build site/ first with `python -m proveit.static`. The check refuses to upload u
   like a key or token.
 It then copies site/ to runs/deploy/prove-it/ (gitignored) with a vercel.json that asks search engines not to index
 the page, and runs the Vercel CLI from there, so the Vercel project is called prove-it.
+
+With --live, the staged vercel.json also rewrites /api/* to the live checker (python -m proveit.public) at that
+tunnel address under its secret prefix (runs/public/prefix.txt). The address and prefix go only into the staged
+vercel.json, which is uploaded to Vercel but never committed; the browser sees the vercel.app address only.
 """
 from __future__ import annotations
 
@@ -115,7 +120,30 @@ def check_site(site: Path, proof: dict | None = None) -> list[str]:
     return problems
 
 
-def stage(site: Path, dest: Path = STAGE) -> Path:
+def vercel_json(live: str | None = None, prefix: str = "") -> dict:
+    """The staged vercel.json: noindex everywhere, and with a live checker, /api/* proxied to it."""
+    out = json.loads(json.dumps(VERCEL_JSON))
+    if live:
+        base = live.rstrip("/") + (f"/{prefix.strip('/')}" if prefix.strip("/") else "")
+        out["rewrites"] = [{"source": "/api/:path*", "destination": f"{base}/api/:path*"}]
+        out["headers"].append({"source": "/api/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store"}]})
+    return out
+
+
+def live_health(live: str, prefix: str) -> str | None:
+    """None when the live checker answers through the tunnel, else what went wrong."""
+    import urllib.request
+
+    url = live.rstrip("/") + f"/{prefix.strip('/')}/api/health"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            h = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001 - reported, the upload stops
+        return f"the live checker did not answer: {type(e).__name__}"
+    return None if h.get("live") and h.get("store") else f"the live checker answered without its store: {h}"
+
+
+def stage(site: Path, dest: Path = STAGE, live: str | None = None, prefix: str = "") -> Path:
     """Copy the checked site to dest with its vercel.json; keep dest/.vercel (the project link) between runs."""
     dest.mkdir(parents=True, exist_ok=True)
     for p in dest.iterdir():
@@ -125,7 +153,7 @@ def stage(site: Path, dest: Path = STAGE) -> Path:
     for f in FILES:
         (dest / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(site / f, dest / f)
-    (dest / "vercel.json").write_text(json.dumps(VERCEL_JSON, indent=1) + "\n", encoding="utf-8")
+    (dest / "vercel.json").write_text(json.dumps(vercel_json(live, prefix), indent=1) + "\n", encoding="utf-8")
     return dest
 
 
@@ -161,6 +189,7 @@ def main(argv=None) -> int:
     where = ap.add_mutually_exclusive_group()
     where.add_argument("--preview", action="store_true", help="upload to a Vercel preview")
     where.add_argument("--prod", action="store_true", help="upload the public copy (with the submission only)")
+    ap.add_argument("--live", metavar="URL", help="the live checker's tunnel address (python -m proveit.public)")
     a = ap.parse_args(argv)
     proof = json.loads((PROOF_DIR / "demo.json").read_text(encoding="utf-8"))
     problems = check_site(a.site, proof)
@@ -168,7 +197,17 @@ def main(argv=None) -> int:
         print("not uploaded:")
         print("\n".join(f"  {p}" for p in problems))
         return 1
-    dest = stage(a.site)
+    prefix = ""
+    if a.live:
+        from .public import prefix as public_prefix
+
+        prefix = public_prefix(make=False)
+        why = live_health(a.live, prefix)
+        if why:
+            print(f"not uploaded: {why}")
+            return 1
+        print("the live checker answers through the tunnel; the paste box will use it")
+    dest = stage(a.site, live=a.live, prefix=prefix)
     print(f"checked {a.site}: {len(FILES)} files, cards equal the proof run of {proof['made_at']}; staged in {dest}")
     if not (a.preview or a.prod):
         print("nothing uploaded (pass --preview or --prod)")
